@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect x="96" y="32" width="320" height="448" rx="24" fill="#ffffff"/>
+  <rect x="96" y="32" width="320" height="448" rx="24" fill="none" stroke="#286b70" stroke-width="20"/>
+  <rect x="96" y="32" width="320" height="88" rx="24" fill="#286b70"/>
+  <rect x="96" y="96" width="320" height="24" fill="#286b70"/>
+  <text x="256" y="92" font-family="Tahoma, Arial, sans-serif" font-size="44" font-weight="bold" fill="#ffffff" text-anchor="middle">A4</text>
+  <line x1="152" y1="180" x2="360" y2="180" stroke="#286b70" stroke-width="16" stroke-linecap="round"/>
+  <line x1="152" y1="232" x2="360" y2="232" stroke="#286b70" stroke-width="16" stroke-linecap="round"/>
+  <line x1="152" y1="284" x2="300" y2="284" stroke="#286b70" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="200" cy="372" r="52" fill="none" stroke="#2e9e6b" stroke-width="20"/>
+  <polyline points="176,372 196,394 228,352" fill="none" stroke="#2e9e6b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="288" y1="356" x2="360" y2="356" stroke="#286b70" stroke-width="16" stroke-linecap="round"/>
+  <line x1="288" y1="392" x2="360" y2="392" stroke="#286b70" stroke-width="16" stroke-linecap="round"/>
+</svg>
