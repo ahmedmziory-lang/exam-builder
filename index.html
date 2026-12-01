@@ -7191,12 +7191,19 @@ try {
   /* النوافذ */
   html:root:root body .question-modal,
   html:root:root body .draw-modal-content,
-  html:root:root body .auth-card,
-  html:root:root body .math-formula-modal-content {
+  html:root:root body .auth-card {
     border-radius: 22px !important;
     border: 1px solid var(--pr-line) !important;
     box-shadow: 0 36px 90px -24px rgba(13, 19, 34, .55) !important;
     overflow: hidden !important;
+  }
+  /* نافذة الصيغ: نفس الشكل لكن مع تمرير عمودي — وإلا اختفت الرموز السفلية بلا شريط تمرير */
+  html:root:root body .math-formula-modal-content {
+    border-radius: 22px !important;
+    border: 1px solid var(--pr-line) !important;
+    box-shadow: 0 36px 90px -24px rgba(13, 19, 34, .55) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
   }
   html:root:root body .question-modal-header {
     background: linear-gradient(120deg, #0b4f4a, var(--pr-teal)) !important;
