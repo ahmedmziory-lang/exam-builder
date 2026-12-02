@@ -7086,17 +7086,6 @@ try {
     border-color: rgba(94, 200, 189, .22) !important;
   }
 
-  /* إصلاح: عنوان نافذة إضافة سؤال كان يأخذ خلفية فاتحة من تنسيق h2 في الشريط الجانبي (النافذة داخل الشريط) فصار النص الأبيض غير مقروء — هذه القاعدة بعدها في الملف لتبطلها */
-  html:root:root body .question-modal-header h2 {
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    box-shadow: none !important;
-    font-size: 19px !important;
-  }
-
   /* التسميات والحقول */
   html:root:root body .editor-sidebar .form-group > label {
     font-size: 12.5px !important;
@@ -10644,14 +10633,12 @@ function openQuestionDialog(t = false) {
     matchingDraftItems = [{ left: "", right: "" }];
     renderMatchingBuilder();
     applyQuestionPreset();
-    const o = document.getElementById("addBtn");
-    o.innerText = i18n[currentLang].addBtn;
-    o.style.background = "var(--accent)";
+    const n = document.getElementById("addBtn");
+    n.innerText = i18n[currentLang].addBtn;
+    n.style.background = "var(--accent)";
   }
   e.style.display = "flex";
   document.body.classList.add("dialog-open");
-  const n = document.querySelector(".question-modal-body");
-  if (n) n.scrollTop = 0;
   requestAnimationFrame(() => document.getElementById("qTitle").focus());
 }
 function closeQuestionDialog() {
