@@ -7433,16 +7433,6 @@ try {
 </head>
 <body>
 
-<div id="authOverlay" class="auth-overlay" hidden>
-    <form class="auth-card" onsubmit="loginOnline(event)">
-        <h2 id="authTitle">الدخول إلى نظام الامتحانات</h2>
-        <p id="authDescription">أدخل كلمة المرور التي أُعدّت للنظام للوصول إلى الامتحانات المحفوظة.</p>
-        <label for="authPassword" id="authPasswordLabel">كلمة مرور النظام</label>
-        <input type="password" id="authPassword" autocomplete="current-password" required>
-        <button class="btn" id="authLoginButton" type="submit">دخول</button>
-        <div id="authError" class="auth-error" role="alert"></div>
-    </form>
-</div>
 
 <div class="preview-toolbar system-preview-toolbar"><div><strong id="previewToolbarTitle">معاينة مباشرة</strong><small id="previewToolbarSubtitle">أنشئ امتحانك، نسّقه، واطبعه في دقائق</small></div><button type="button" class="user-guide-trigger" id="btnOpenUserGuide" onclick="openUserGuide()" aria-label="دليل استخدام النظام" title="دليل استخدام النظام"><span aria-hidden="true">📘</span><span id="lblUserGuide">دليل استخدام النظام</span></button><div class="header-language-control"><label id="lblLangSelect">🌐 لغة النظام:</label><button type="button" id="langToggleButton" class="lang-toggle-button" onclick="toggleLanguage()" aria-label="تبديل لغة الواجهة"><span class="lang-toggle-globe">🌐</span><span id="langToggleLabel">کوردی (بادینی)</span><span class="lang-toggle-arrows">⇄</span></button><select id="langSelect" aria-hidden="true" tabindex="-1" hidden><option value="ku">کوردی (بادینی)</option><option value="ar">العربية</option><option value="en">English</option></select></div><button type="button" id="themeToggleButton" class="theme-toggle-button" onclick="toggleTheme()" aria-pressed="false" aria-label="الوضع الداكن" title="الوضع الداكن / تاریک">🌙</button><button type="button" id="installAppButton" class="install-app-button">تثبيت التطبيق</button><span class="preview-format-badge"><span class="preview-live-dot"></span><span id="previewFormatText">ورقة امتحان A4</span></span><span class="preview-format-badge"><span aria-hidden="true">📄</span><span id="pageCountText">ورقة واحدة</span></span><button type="button" class="page-view-toggle" id="pageViewToggle" onclick="togglePageView()">✏️ تحرير</button></div>
 
@@ -7521,7 +7511,7 @@ try {
                 <p>پەڕا ئەزموونێ بۆ Word یان Excel هەناردە بکە، پرسیاران بۆ فلاش ميمۆری هەناردە بکە، یان پرسیاران ژ Word یان پەڕگەیا JSON ئینە.</p>
 
                 <h3>7️⃣ پاشەکەفتنا ئەزموونان</h3>
-                <p>ل سەر <strong>«💾 پاشەکەفتکرنا ئەزموونێ د بنکەیێ داتايان دا»</strong> بکە دا کارێ خۆ بپارێزی. ژ لیستێ ئەزموونەکێ هەلبژێرە و <strong>ئینان</strong> بکە بۆ ڤەکرنا وێ، یان <strong>ژێبرن</strong> بکە بۆ لابردنا وێ. ئەڤ کارە ب گرێدانا بنکەیا داتایان پێدڤی یە.</p>
+                <p>ل سەر <strong>«💾 پاشەکەوتکرنا ئەزموونێ ب ناڤەکی»</strong> بکە و ناڤەکێ بۆ ئەزموونێ بنڤێسە دا ل سەر ئامێرێ خۆ بپارێزی. ژ لیستێ ئەزموونەکێ هەلبژێرە و <strong>ئینان</strong> بکە بۆ ڤەکرنا وێ، یان <strong>ژێبرن</strong> بکە بۆ لابردنا وێ. ئەزموون ل سەر ئامێرێ تە دهێنە پاراستن، بێ گرێدانا ئینتەرنێتێ.</p>
 
                 <h3>8️⃣ ئامرازێن زێدە</h3>
                 <ul>
@@ -7605,7 +7595,7 @@ try {
                 <p>يمكنك تصدير ورقة الامتحان إلى Word أو Excel، وتصدير الأسئلة إلى الفلاش ميموري، أو استيرادها من Word أو ملف JSON.</p>
 
                 <h3>7️⃣ حفظ الامتحانات</h3>
-                <p>اضغط <strong>«💾 حفظ الامتحان في قاعدة البيانات»</strong> لحفظ عملك، ثم اختر امتحانًا من القائمة واضغط <strong>تحميل</strong> لفتحه أو <strong>حذف</strong> لإزالته. يتطلب ذلك اتصال قاعدة البيانات.</p>
+                <p>اضغط <strong>«💾 حفظ الامتحان باسم»</strong> واكتب اسمًا للامتحان ليُحفظ على جهازك، ثم اختر امتحانًا من القائمة واضغط <strong>تحميل</strong> لفتحه أو <strong>حذف</strong> لإزالته. تُحفظ الامتحانات على جهازك دون الحاجة إلى الإنترنت.</p>
 
                 <h3>8️⃣ أدوات إضافية</h3>
                 <ul>
@@ -7689,7 +7679,7 @@ try {
                 <p>Export the exam sheet to Word or Excel, export questions to a USB drive, or import questions from Word or a JSON file.</p>
 
                 <h3>7️⃣ Saving exams</h3>
-                <p>Select <strong>“💾 Save exam to database”</strong> to save your work. Choose an exam from the list and select <strong>Load</strong> to open it or <strong>Delete</strong> to remove it. A database connection is required.</p>
+                <p>Select <strong>“💾 Save exam with a name”</strong> and type a name to save it on your device. Choose an exam from the list and select <strong>Load</strong> to open it or <strong>Delete</strong> to remove it. Exams are stored on your device, no internet needed.</p>
 
                 <h3>8️⃣ Additional tools</h3>
                 <ul>
@@ -7712,14 +7702,14 @@ try {
             </div>
         </dialog>
         <div class="form-group" style="background: #f1f5f9; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1;">
-            <label id="lblDbHeader" style="color: var(--primary);">☁️ الاتصال بقاعدة البيانات (FastAPI):</label>
-            <button type="button" class="btn" id="btnSaveDb" style="background: #16a34a; margin-top: 6px;" onclick="saveExamToBackend()">💾 حفظ الامتحان في قاعدة البيانات</button>
+            <label id="lblDbHeader" style="color: var(--primary);">💾 الامتحانات المحفوظة:</label>
+            <button type="button" class="btn" id="btnSaveDb" style="background: #16a34a; margin-top: 6px;" onclick="saveNamedExam()">💾 حفظ الامتحان باسم</button>
             <div style="display: flex; gap: 5px; margin-top: 6px;">
                 <select id="dbExamSelect" style="flex: 1;">
                     <option value="" id="optSelectDefault">-- اختر امتحاناً محفوظاً --</option>
                 </select>
-                <button type="button" class="math-btn btn-shapes" id="btnLoadDb" onclick="loadExamFromBackend()">تحميل</button>
-                <button type="button" class="math-btn" id="btnDeleteDb" style="background: #dc2626; color: #fff; border: none; cursor: pointer;" onclick="deleteExamFromBackend()">حذف</button>
+                <button type="button" class="math-btn btn-shapes" id="btnLoadDb" onclick="loadNamedExam()">تحميل</button>
+                <button type="button" class="math-btn" id="btnDeleteDb" style="background: #dc2626; color: #fff; border: none; cursor: pointer;" onclick="deleteNamedExam()">حذف</button>
             </div>
         </div>
 
@@ -8287,11 +8277,20 @@ const i18n = {
     questionUnitPlaceholder: "\u0646\u0645\u0648\u0648\u0646\u06D5: \u062E\u0627\u0646\u06D5\u06CC\u0627 \u0631\u0648\u06D5\u06A9\u06CC",
     closeQuestion: "\u06AF\u0631\u062A\u0646\u0627 \u067E\u06D5\u0646\u062C\u06D5\u0631\u06D5\u06CC \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE",
     questionTypeAria: "\u062C\u06C6\u0631\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE",
-    dbHeader: "\u2601\uFE0F \u06AF\u0631\u06CE\u062F\u0627\u0646 \u0628 \u0628\u0646\u06A9\u06D5\u06CC\u06CE \u062F\u0627\u062A\u0627\u064A\u0627\u0646 (FastAPI):",
-    btnSaveDb: "\u{1F4BE} \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE \u062F \u0628\u0646\u06A9\u06D5\u06CC\u06CE \u062F\u0627\u062A\u0627\u064A\u0627\u0646 \u062F\u0627",
+    dbHeader: "\u{1F4BE} \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE\u0646 \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u06CC:",
+    btnSaveDb: "\u{1F4BE} \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE \u0628 \u0646\u0627\u06A4\u06D5\u06A9\u06CC",
     selectDefault: "-- \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06D5\u06A9\u0627 \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u06CC \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5 --",
     btnLoadDb: "\u0626\u06CC\u0646\u0627\u0646",
     btnDeleteDb: "\u0698\u06CE\u0628\u0631\u0646",
+    saveExamNamePrompt: "\u0646\u0627\u06A4\u06CE \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE \u0628\u0646\u06A4\u06CE\u0633\u06D5:",
+    saveExamOverwrite: "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06D5\u06A9 \u0628 \u06A4\u06CC \u0646\u0627\u06A4\u06CC \u0647\u06D5\u06CC\u06D5. \u0626\u06D5\u0631\u06CE \u062A\u06C6 \u062F\u062E\u0648\u0627\u0632\u06CC \u0644\u0633\u06D5\u0631 \u0648\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06CC\u061F",
+    saveExamSuccess: "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u0647\u0627\u062A\u06D5 \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646!",
+    saveExamStorageError: "\u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646 \u0686\u06CE\u0646\u06D5\u0628\u0648\u0648. \u0647\u0646\u062F\u06D5\u06A9 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE\u0646 \u06A9\u06D5\u06A4\u0646 \u0698\u06CE\u0628\u0628\u06D5.",
+    loadExamConfirm: "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u0627 \u0646\u0648\u06A9\u06D5 \u062F\u06CE \u0628\u0647\u06CE\u062A\u06D5 \u06AF\u0648\u0647\u06C6\u0695\u06CC\u0646. \u0628\u06D5\u0631\u062F\u06D5\u0648\u0627\u0645 \u0628\u0628\u06D5\u061F",
+    loadExamSuccess: "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u0647\u0627\u062A\u06D5 \u0626\u06CC\u0646\u0627\u0646!",
+    deleteExamConfirm: "\u0626\u06D5\u0631\u06CE \u062A\u06C6 \u067E\u0634\u062A\u0631\u0650\u0627\u0633\u062A\u06CC \u0698 \u0698\u06CE\u0628\u0631\u0646\u0627 \u06A4\u06CE \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE\u061F",
+    deleteExamSuccess: "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u0647\u0627\u062A\u06D5 \u0698\u06CE\u0628\u0631\u0646!",
+    selectExamFirst: "\u0647\u06CC\u06A4\u064A\u06CC\u06D5 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06D5\u06A9\u06CE \u0698 \u0644\u06CC\u0633\u062A\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5.",
     headerSection: "\u0632\u0627\u0646\u06CC\u0627\u0631\u06CC\u06CE\u0646 \u0633\u0647\u200C\u0631\u067E\u0647\u200C\u0695\u06CC",
     paperFormatSection: "\u0695\u06CE\u06A9\u062E\u0633\u062A\u0646\u0627 \u067E\u06D5\u0695\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE",
     headerHide: "\u06A4\u06D5\u0634\u0627\u0631\u062A\u0646",
@@ -8468,11 +8467,20 @@ const i18n = {
     questionUnitPlaceholder: "\u0645\u062B\u0627\u0644: \u0627\u0644\u062E\u0644\u064A\u0629 \u0627\u0644\u0646\u0628\u0627\u062A\u064A\u0629",
     closeQuestion: "\u0625\u063A\u0644\u0627\u0642 \u0646\u0627\u0641\u0630\u0629 \u0625\u0636\u0627\u0641\u0629 \u0627\u0644\u0633\u0624\u0627\u0644",
     questionTypeAria: "\u0646\u0648\u0639 \u0627\u0644\u0633\u0624\u0627\u0644",
-    dbHeader: "\u2601\uFE0F \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A (FastAPI):",
-    btnSaveDb: "\u{1F4BE} \u062D\u0641\u0638 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0641\u064A \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A",
+    dbHeader: "\u{1F4BE} \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629:",
+    btnSaveDb: "\u{1F4BE} \u062D\u0641\u0638 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0627\u0633\u0645",
     selectDefault: "-- \u0627\u062E\u062A\u0631 \u0627\u0645\u062A\u062D\u0627\u0646\u0627\u064B \u0645\u062D\u0641\u0648\u0638\u0627\u064B --",
     btnLoadDb: "\u062A\u062D\u0645\u064A\u0644",
     btnDeleteDb: "\u062D\u0630\u0641",
+    saveExamNamePrompt: "\u0627\u0643\u062A\u0628 \u0627\u0633\u0645 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646:",
+    saveExamOverwrite: "\u064A\u0648\u062C\u062F \u0627\u0645\u062A\u062D\u0627\u0646 \u0645\u062D\u0641\u0648\u0638 \u0628\u0647\u0630\u0627 \u0627\u0644\u0627\u0633\u0645. \u0647\u0644 \u062A\u0631\u064A\u062F \u0627\u0644\u0643\u062A\u0627\u0628\u0629 \u0641\u0648\u0642\u0647\u061F",
+    saveExamSuccess: "\u062A\u0645 \u062D\u0641\u0638 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0646\u062C\u0627\u062D!",
+    saveExamStorageError: "\u062A\u0639\u0630\u0651\u0631 \u0627\u0644\u062D\u0641\u0638 \u2014 \u0645\u0633\u0627\u062D\u0629 \u0627\u0644\u062A\u062E\u0632\u064A\u0646 \u0645\u0645\u062A\u0644\u0626\u0629. \u0627\u062D\u0630\u0641 \u0628\u0639\u0636 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A \u0627\u0644\u0642\u062F\u064A\u0645\u0629.",
+    loadExamConfirm: "\u0633\u064A\u062A\u0645 \u0627\u0633\u062A\u0628\u062F\u0627\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u062D\u0627\u0644\u064A \u0628\u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0645\u062D\u0641\u0648\u0638. \u0647\u0644 \u062A\u0631\u064A\u062F \u0627\u0644\u0645\u062A\u0627\u0628\u0639\u0629\u061F",
+    loadExamSuccess: "\u062A\u0645 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0646\u062C\u0627\u062D!",
+    deleteExamConfirm: "\u0647\u0644 \u0623\u0646\u062A \u0645\u062A\u0623\u0643\u062F \u0645\u0646 \u062D\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u061F",
+    deleteExamSuccess: "\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0627\u0644\u0645\u062D\u0641\u0648\u0638!",
+    selectExamFirst: "\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0645\u062A\u062D\u0627\u0646 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0623\u0648\u0644\u0627\u064B.",
     headerSection: "\u0628\u064A\u0627\u0646\u0627\u062A \u0627\u0644\u062A\u0631\u0648\u064A\u0633\u0629",
     paperFormatSection: "\u062A\u0646\u0633\u064A\u0642 \u0627\u0644\u0648\u0631\u0642\u0629",
     headerHide: "\u0625\u062E\u0641\u0627\u0621",
@@ -8649,11 +8657,20 @@ const i18n = {
     questionUnitPlaceholder: "Example: Plant cell",
     closeQuestion: "Close add question window",
     questionTypeAria: "Question type",
-    dbHeader: "\u2601\uFE0F Database connection (FastAPI):",
-    btnSaveDb: "\u{1F4BE} Save exam to database",
+    dbHeader: "\u{1F4BE} Saved exams:",
+    btnSaveDb: "\u{1F4BE} Save exam with a name",
     selectDefault: "-- Select a saved exam --",
     btnLoadDb: "Load",
     btnDeleteDb: "Delete",
+    saveExamNamePrompt: "Enter a name for this exam:",
+    saveExamOverwrite: "An exam with this name already exists. Overwrite it?",
+    saveExamSuccess: "Exam saved successfully!",
+    saveExamStorageError: "Could not save \u2014 storage is full. Delete some old exams.",
+    loadExamConfirm: "The current exam will be replaced by the saved exam. Continue?",
+    loadExamSuccess: "Exam loaded successfully!",
+    deleteExamConfirm: "Are you sure you want to delete this saved exam?",
+    deleteExamSuccess: "Saved exam deleted!",
+    selectExamFirst: "Please select an exam from the list first.",
     headerSection: "Header information",
     paperFormatSection: "Paper formatting",
     headerHide: "Hide",
@@ -8885,7 +8902,6 @@ function switchLanguage(t) {
     n.dir = t === "en" ? "ltr" : "rtl";
   });
   const e = new Proxy(i18n[t], { get: (n, o) => n[o] ?? i18n.ar[o] });
-  updateAuthLanguage();
   document.getElementById("lblLangSelect").innerText = e.langSelect;
   document.title = e.documentTitle;
   document.getElementById("creatorCreditLabel").innerText = e.creatorLabel;
@@ -9239,7 +9255,7 @@ window.onload = function() {
   setupQuestionDragAndDrop();
   setupDirectPaperEditing();
   lastSelectedExamModel = document.getElementById("modelInput").value || "A";
-  fetchExamsList();
+  refreshSavedExamsList();
   canvas = document.getElementById("drawCanvas");
   ctx = canvas.getContext("2d");
   ctx.lineWidth = 2;
@@ -9250,105 +9266,165 @@ window.onload = function() {
   canvas.addEventListener("pointercancel", stopDrawing);
   canvas.addEventListener("pointerleave", stopDrawing);
 };
-function showOnlineLogin(t = "") {
-  document.getElementById("authOverlay").hidden = false;
-  document.getElementById("authError").innerText = t;
-  setTimeout(() => document.getElementById("authPassword").focus(), 0);
-}
-function updateAuthLanguage() {
-  const t = currentLang === "ku";
-  document.getElementById("authTitle").innerText = t ? "\u0686\u0648\u0648\u0646\u06D5 \u0698 \u0628\u06C6 \u0633\u06CC\u0633\u062A\u06D5\u0645\u06CE \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u0627\u0646" : "\u0627\u0644\u062F\u062E\u0648\u0644 \u0625\u0644\u0649 \u0646\u0638\u0627\u0645 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A";
-  document.getElementById("authDescription").innerText = t ? "\u0698 \u0628\u06C6 \u06AF\u06D5\u0647\u0634\u062A\u0646\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE\u0646 \u067E\u0627\u0631\u0627\u0633\u062A\u06CC\u060C \u067E\u06D5\u06CC\u06A4\u0627 \u0646\u0647\u06CE\u0646\u06CC \u0628\u0646\u06A4\u06CE\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0638\u0627\u0645 \u0644\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646\u0627\u062A \u0627\u0644\u0645\u062D\u0641\u0648\u0638\u0629.";
-  document.getElementById("authPasswordLabel").innerText = t ? "\u067E\u06D5\u06CC\u06A4\u0627 \u0646\u0647\u06CE\u0646\u06CC \u06CC\u0627 \u0633\u06CC\u0633\u062A\u06D5\u0645\u06CE" : "\u0643\u0644\u0645\u0629 \u0645\u0631\u0648\u0631 \u0627\u0644\u0646\u0638\u0627\u0645";
-  document.getElementById("authLoginButton").innerText = t ? "\u0686\u0648\u0648\u0646\u06D5\u0698\u0648\u0648\u0631" : "\u062F\u062E\u0648\u0644";
-}
-async function loginOnline(t) {
-  t.preventDefault();
-  const e = document.getElementById("authLoginButton");
-  e.disabled = true;
+const NAMED_EXAMS_KEY = "savedExams";
+function readNamedExams() {
   try {
-    const n = await fetch("/api/auth/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ password: document.getElementById("authPassword").value })
-    });
-    const o = await n.json();
-    if (!n.ok) {
-      showOnlineLogin(currentLang === "ku" ? "\u067E\u06D5\u06CC\u06A4\u0627 \u0646\u0647\u06CE\u0646\u06CC \u0646\u06D5 \u062F\u0631\u0648\u0633\u062A\u06D5\u060C \u062F\u06CE \u062C\u0627\u0631\u06D5\u06A9\u0627 \u062F\u06CC \u062A\u0627\u0642\u06CC \u0628\u06A9\u06D5." : "\u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u063A\u064A\u0631 \u0635\u062D\u064A\u062D\u0629\u060C \u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.");
-      document.getElementById("authPassword").select();
-      return;
-    }
-    sessionStorage.setItem("examSystemToken", o.access_token);
-    document.getElementById("authOverlay").hidden = true;
-    document.getElementById("authPassword").value = "";
-    document.getElementById("authError").innerText = "";
-    await fetchExamsList();
-  } catch (n) {
-    showOnlineLogin(currentLang === "ku" ? "\u06AF\u0631\u06CE\u062F\u0627\u0646 \u0628 \u0633\u06CC\u0631\u0641\u06D5\u0631\u06CC \u0646\u06D5\u0647\u0627\u062A\u06D5 \u06A9\u0631\u0646." : "\u062A\u0639\u0630\u0631 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u062E\u0627\u062F\u0645.");
-  } finally {
-    e.disabled = false;
+    const t = localStorage.getItem(NAMED_EXAMS_KEY);
+    if (!t) return {};
+    const e = JSON.parse(t);
+    return e && typeof e === "object" && !Array.isArray(e) ? e : {};
+  } catch (t) {
+    return {};
   }
 }
-async function apiFetch(t, e = {}) {
-  const n = new Headers(e.headers || {});
-  const o = sessionStorage.getItem("examSystemToken");
-  if (o) n.set("Authorization", `Bearer ${o}`);
-  const a = await fetch(t, { ...e, headers: n });
-  if (a.status === 401) {
-    sessionStorage.removeItem("examSystemToken");
-    showOnlineLogin(currentLang === "ku" ? "\u062F\u06D5\u0645\u06CE \u0686\u0648\u0648\u0646\u06D5\u0698\u0648\u0648\u0631\u06CE \u062A\u06D5 \u062A\u06D5\u0645\u0627\u0645 \u0628\u0648\u0648. \u067E\u06D5\u06CC\u06A4\u0627 \u0646\u0647\u06CE\u0646\u06CC \u062F\u0648\u0628\u0627\u0631\u06D5 \u0628\u0646\u06A4\u06CE\u0633\u06D5." : "\u0627\u0646\u062A\u0647\u062A \u062C\u0644\u0633\u0629 \u0627\u0644\u062F\u062E\u0648\u0644. \u0623\u062F\u062E\u0644 \u0643\u0644\u0645\u0629 \u0627\u0644\u0645\u0631\u0648\u0631 \u0645\u062C\u062F\u062F\u064B\u0627.");
+function writeNamedExams(t) {
+  try {
+    localStorage.setItem(NAMED_EXAMS_KEY, JSON.stringify(t));
+    return true;
+  } catch (e) {
+    return false;
   }
-  return a;
 }
-async function saveExamToBackend() {
-  const t = { ...collectExamHeaderData(), questions: [] };
+function formatSavedExamDate(t) {
+  const e = new Date(t);
+  if (isNaN(e.getTime())) return "";
+  const n = (o) => String(o).padStart(2, "0");
+  return e.getFullYear() + "-" + n(e.getMonth() + 1) + "-" + n(e.getDate()) + " " + n(e.getHours()) + ":" + n(e.getMinutes());
+}
+function collectNamedExamSnapshot() {
+  const t = [];
   document.querySelectorAll(".question-item").forEach((e) => {
     const n = e.querySelector(".question-title span:first-child");
     const o = n.innerText;
-    const a = n.getAttribute("data-auto-num") === "true";
+    const a = n.getAttribute("data-auto-num");
     const i = e.querySelector(".question-title span:last-child").innerText;
-    const r = parseInt(normalizeDigitsToLatin(i).replace(/[^0-9]/g, "")) || 0;
+    const r = parseScoreValue(i);
     const s = e.querySelector(".question-body").innerHTML;
     const l = e.querySelector(".answer-body");
     const c = l ? l.innerText.replace(/^(الإجابة النموذجية:\n|بەرسڤا منموونەیی:\n)/, "") : "";
-    t.questions.push({ title: o, score: r, body: s, ans: c, isAuto: a, questionType: e.dataset.questionType || "", difficulty: e.dataset.difficulty || "medium", unit: e.dataset.unit || "", modelOrders: e.dataset.modelOrders || "", matchingModelOrders: e.dataset.matchingModelOrders || "" });
+    t.push({ title: o, score: r, body: s, ans: c, isAuto: a, questionType: e.dataset.questionType || "", difficulty: e.dataset.difficulty || "medium", unit: e.dataset.unit || "", modelOrders: e.dataset.modelOrders || "", matchingModelOrders: e.dataset.matchingModelOrders || "" });
   });
-  try {
-    const e = await apiFetch("/api/exams/save", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(t)
-    });
-    const n = await e.json();
-    if (e.ok) {
-      const o = currentLang === "ku" ? `\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u062F \u0628\u0646\u06A9\u06D5\u06CC\u06CE \u062F\u0627\u062A\u0627\u064A\u0627\u0646 \u062F\u0627 \u0647\u0627\u062A\u06D5 \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646! (\u0698\u0645\u0627\u0631\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE: ${n.exam_id})` : `\u062A\u0645 \u062D\u0641\u0638 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0646\u062C\u0627\u062D \u0628\u062F\u0627\u062E\u0644 \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A! (\u0645\u0639\u0631\u0641 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646: ${n.exam_id})`;
-      alert(o);
-      fetchExamsList();
-    } else {
-      alert(currentLang === "ku" ? "\u062E\u06D5\u0644\u06D5\u062A\u06CC\u06D5\u06A9 \u0686\u06CE\u0628\u0648\u0648 \u0644 \u062F\u06D5\u0645\u06CE \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646\u06CE." : "\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062D\u0641\u0638.");
+  return {
+    header: collectExamHeaderData(),
+    questions: t,
+    settings: {
+      examMarginRight: readAppSetting("examMarginRight", "1"),
+      examMarginLeft: readAppSetting("examMarginLeft", "1"),
+      examFont: readAppSetting("examFont", "tahoma"),
+      examLineSpacing: readAppSetting("examLineSpacing", "1.6"),
+      pageViewMode: readAppSetting("pageViewMode", "pages")
     }
-  } catch (e) {
-    console.error("Error:", e);
-    alert(currentLang === "ku" ? "\u06AF\u0631\u06CE\u062F\u0627\u0646 \u0628 \u0633\u064A\u0631\u0641\u06D5\u0631\u06CC \u0686\u06CE\u0646\u0628\u06C6! \u067E\u0634\u062A\u0695\u0627\u0633\u062A \u0628\u0628\u06D5 \u0698 \u067E\u06CE\u06A9\u0631\u0646\u0627 uvicorn." : "\u062A\u0639\u0630\u0631 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064A\u0631\u0641\u0631! \u062A\u0623\u0643\u062F \u0645\u0646 \u062A\u0634\u063A\u064A\u0644 uvicorn.");
-  }
+  };
 }
-async function fetchExamsList() {
-  try {
-    const t = await apiFetch("/api/exams");
-    if (!t.ok) return;
-    const e = await t.json();
-    const n = document.getElementById("dbExamSelect");
-    const o = i18n[currentLang].selectDefault;
-    n.innerHTML = `<option value="">${o}</option>`;
-    e.forEach((a) => {
-      const i = document.createElement("option");
-      i.value = a.id;
-      i.textContent = a.title;
-      n.appendChild(i);
-    });
-  } catch (t) {
-    console.error("\u0644\u0645 \u064A\u062A\u0645 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064A\u0631\u0641\u0631 \u0627\u0644\u0645\u062D\u0644\u064A:", t);
+function applyNamedExamSnapshot(t) {
+  if (t.header) applyExamHeaderData(t.header);
+  const e = document.getElementById("questionsContainer");
+  e.innerHTML = "";
+  if (Array.isArray(t.questions)) renderQuestionList(t.questions, e);
+  const n = t.settings || {};
+  if (n.examMarginRight !== void 0) {
+    saveAppSetting("examMarginRight", String(n.examMarginRight));
+    const o = document.getElementById("examMarginRight");
+    if (o) o.value = String(n.examMarginRight);
   }
+  if (n.examMarginLeft !== void 0) {
+    saveAppSetting("examMarginLeft", String(n.examMarginLeft));
+    const o = document.getElementById("examMarginLeft");
+    if (o) o.value = String(n.examMarginLeft);
+  }
+  if (n.examFont !== void 0) updateExamFont(n.examFont);
+  if (n.examLineSpacing !== void 0) updateExamLineSpacing(String(n.examLineSpacing));
+  updatePaperLayout(false);
+  if (n.pageViewMode !== void 0) {
+    saveAppSetting("pageViewMode", n.pageViewMode);
+    document.body.classList.toggle("paginated", n.pageViewMode !== "single");
+    updatePageViewToggleLabel();
+  }
+  updateHeader();
+  recalculate();
+  updatePageCount();
+  saveData();
+}
+function refreshSavedExamsList(t) {
+  const e = document.getElementById("dbExamSelect");
+  if (!e) return;
+  const n = readNamedExams();
+  const o = t !== void 0 ? t : e.value;
+  const a = i18n[currentLang].selectDefault;
+  e.innerHTML = "";
+  const i = document.createElement("option");
+  i.value = "";
+  i.id = "optSelectDefault";
+  i.textContent = a;
+  e.appendChild(i);
+  Object.keys(n).sort((r, s) => {
+    const l = n[r] && n[r].savedAt ? new Date(n[r].savedAt).getTime() : 0;
+    const c = n[s] && n[s].savedAt ? new Date(n[s].savedAt).getTime() : 0;
+    return c - l;
+  }).forEach((r) => {
+    const s = document.createElement("option");
+    s.value = r;
+    const l = n[r] && n[r].savedAt ? " \u2014 " + formatSavedExamDate(n[r].savedAt) : "";
+    s.textContent = r + l;
+    e.appendChild(s);
+  });
+  if (o && n[o]) e.value = o;
+}
+function saveNamedExam() {
+  const t = i18n[currentLang];
+  const e = (document.getElementById("subjectInput").value || "").trim();
+  const n = /* @__PURE__ */ new Date();
+  const o = (l) => String(l).padStart(2, "0");
+  const a = e ? e + " " + n.getFullYear() + "-" + o(n.getMonth() + 1) + "-" + o(n.getDate()) : "";
+  const i = prompt(t.saveExamNamePrompt, a);
+  if (i === null) return;
+  const r = i.trim();
+  if (!r) return;
+  const s = readNamedExams();
+  if (s[r] && !confirm(t.saveExamOverwrite)) return;
+  s[r] = Object.assign({ savedAt: (/* @__PURE__ */ new Date()).toISOString() }, collectNamedExamSnapshot());
+  if (!writeNamedExams(s)) {
+    alert(t.saveExamStorageError);
+    return;
+  }
+  refreshSavedExamsList(r);
+  alert(t.saveExamSuccess);
+}
+function loadNamedExam() {
+  const t = i18n[currentLang];
+  const e = document.getElementById("dbExamSelect").value;
+  if (!e) {
+    alert(t.selectExamFirst);
+    return;
+  }
+  const n = readNamedExams();
+  const o = n[e];
+  if (!o) {
+    refreshSavedExamsList();
+    alert(t.selectExamFirst);
+    return;
+  }
+  if (!confirm(t.loadExamConfirm)) return;
+  applyNamedExamSnapshot(o);
+  refreshSavedExamsList(e);
+  alert(t.loadExamSuccess);
+}
+function deleteNamedExam() {
+  const t = i18n[currentLang];
+  const e = document.getElementById("dbExamSelect").value;
+  if (!e) {
+    alert(t.selectExamFirst);
+    return;
+  }
+  if (!confirm(t.deleteExamConfirm)) return;
+  const n = readNamedExams();
+  delete n[e];
+  if (!writeNamedExams(n)) {
+    alert(t.saveExamStorageError);
+    return;
+  }
+  refreshSavedExamsList();
+  alert(t.deleteExamSuccess);
 }
 function applyExamHeaderData(t, e = false) {
   const n = (o, a) => {
@@ -9722,50 +9798,6 @@ function updatePageCount() {
   e.addEventListener("load", schedulePageCountUpdate, true);
   updatePageCount();
 })();
-async function loadExamFromBackend() {
-  const t = document.getElementById("dbExamSelect").value;
-  if (!t) {
-    alert(currentLang === "ku" ? "\u0647\u06CC\u06A4\u064A\u06CC\u06D5 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06D5\u06A9\u06CE \u0698 \u0644\u06CC\u0633\u062A\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5." : "\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0645\u062A\u062D\u0627\u0646 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0623\u0648\u0644\u0627\u064B.");
-    return;
-  }
-  try {
-    const e = await apiFetch(`/api/exams/${t}`);
-    if (!e.ok) return alert(currentLang === "ku" ? "\u0626\u06CC\u0646\u0627\u0646\u0627 \u062F\u0627\u062A\u0627\u064A\u0627\u0646 \u0686\u06CE\u0646\u0628\u06C6." : "\u062A\u0639\u0630\u0631 \u062C\u0644\u0628 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A.");
-    const n = await e.json();
-    applyExamHeaderData(n);
-    const o = document.getElementById("questionsContainer");
-    o.innerHTML = "";
-    if (n.questions) renderQuestionList(n.questions, o);
-    recalculate();
-    alert(currentLang === "ku" ? "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u0698 PostgreSQL \u0647\u0627\u062A\u06D5 \u0626\u06CC\u0646\u0627\u0646!" : "\u062A\u0645 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0646\u062C\u0627\u062D \u0645\u0646 PostgreSQL!");
-  } catch (e) {
-    alert(currentLang === "ku" ? "\u062E\u06D5\u0644\u06D5\u062A\u06CC\u06D5\u06A9 \u0686\u06CE\u0628\u0648\u0648 \u0644 \u062F\u06D5\u0645\u06CE \u0626\u06CC\u0646\u0627\u0646\u0627 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE." : "\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u062A\u062D\u0645\u064A\u0644 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646.");
-  }
-}
-async function deleteExamFromBackend() {
-  const t = document.getElementById("dbExamSelect").value;
-  if (!t) {
-    alert(currentLang === "ku" ? "\u0647\u06CC\u06A4\u064A\u06CC\u06D5 \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06D5\u06A9\u06CE \u0698 \u0644\u06CC\u0633\u062A\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5." : "\u064A\u0631\u062C\u0649 \u0627\u062E\u062A\u064A\u0627\u0631 \u0627\u0645\u062A\u062D\u0627\u0646 \u0645\u0646 \u0627\u0644\u0642\u0627\u0626\u0645\u0629 \u0623\u0648\u0644\u0627\u064B.");
-    return;
-  }
-  const e = currentLang === "ku" ? "\u0626\u06D5\u0631\u06CE \u062A\u06C6 \u067E\u0634\u062A\u0631\u0650\u0627\u0633\u062A\u06CC \u0698 \u0698\u06CE\u0628\u0631\u0646\u0627 \u06A4\u06CE \u0626\u06D5\u0632\u0645\u0648\u0648\u0646\u06CE \u0698 \u0628\u0646\u06A9\u06D5\u06CC\u06CE \u062F\u0627\u062A\u0627\u064A\u0627\u0646\u061F" : "\u0647\u0644 \u0623\u0646\u062A \u062A\u0623\u0643\u062F \u0645\u0646 \u062D\u0630\u0641 \u0647\u0630\u0627 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0646\u0647\u0627\u0626\u064A\u0627\u064B \u0645\u0646 \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A\u061F";
-  if (!confirm(e)) return;
-  try {
-    const n = await apiFetch(`/api/exams/${t}`, {
-      method: "DELETE"
-    });
-    if (n.ok) {
-      alert(currentLang === "ku" ? "\u0626\u06D5\u0632\u0645\u0648\u0648\u0646 \u0628 \u0633\u06D5\u0631\u06A9\u06D5\u0641\u062A\u0646\u06CC \u0647\u0627\u062A\u06D5 \u0698\u06CE\u0628\u0631\u0646!" : "\u062A\u0645 \u062D\u0630\u0641 \u0627\u0644\u0627\u0645\u062A\u062D\u0627\u0646 \u0628\u0646\u062C\u0627\u062D \u0645\u0646 \u0642\u0627\u0639\u062F\u0629 \u0627\u0644\u0628\u064A\u0627\u0646\u0627\u062A!");
-      fetchExamsList();
-      clearExamData();
-    } else {
-      alert(currentLang === "ku" ? "\u062E\u06D5\u0644\u06D5\u062A\u06CC\u06D5\u06A9 \u0686\u06CE\u0628\u0648\u0648 \u0644 \u062F\u06D5\u0645\u06CE \u0698\u06CE\u0628\u0631\u0646\u06CE." : "\u062D\u062F\u062B \u062E\u0637\u0623 \u0623\u062B\u0646\u0627\u0621 \u0639\u0645\u0644\u064A\u0629 \u0627\u0644\u062D\u0630\u0641.");
-    }
-  } catch (n) {
-    console.error("Error:", n);
-    alert(currentLang === "ku" ? "\u06AF\u0631\u06CE\u062F\u0627\u0646 \u0628 \u0633\u064A\u0631\u0641\u06D5\u0631\u06CC \u0686\u06CE\u0646\u0628\u06C6!" : "\u062A\u0639\u0630\u0631 \u0627\u0644\u0627\u062A\u0635\u0627\u0644 \u0628\u0627\u0644\u0633\u064A\u0631\u0641\u0631!");
-  }
-}
 function insertFractionInteractive() {
   const t = currentLang === "ku" ? "\u0698\u0645\u0627\u0631\u0627 \u0633\u06D5\u0631\u06CC \u0628 \u0646\u06A4\u06CE\u0633\u06D5:" : "\u0623\u062F\u062E\u0644 \u0627\u0644\u0628\u0633\u0637 (\u0627\u0644\u0631\u0642\u0645 \u0623\u0648 \u0627\u0644\u0645\u062A\u063A\u064A\u0631 \u0627\u0644\u0639\u0644\u0648\u064A):";
   const e = currentLang === "ku" ? "\u0698\u0645\u0627\u0631\u0627 \u0698\u06CE\u0631\u06CC \u0628 \u0646\u06A4\u06CE\u0633\u06D5:" : "\u0623\u062F\u062E\u0644 \u0627\u0644\u0645\u0642\u0627\u0645 (\u0627\u0644\u0631\u0642\u0645 \u0623\u0648 \u0627\u0644\u0645\u062A\u063A\u064A\u0631 \u0627\u0644\u0633\u0641\u0644\u064A):";
@@ -10872,9 +10904,9 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
           let f = d.slice();
           for (let I = 0; I < 80; I++) {
             f = d.slice();
-            for (let A = f.length - 1; A > 0; A--) {
-              const B = Math.floor(Math.random() * (A + 1));
-              [f[A], f[B]] = [f[B], f[A]];
+            for (let S = f.length - 1; S > 0; S--) {
+              const B = Math.floor(Math.random() * (S + 1));
+              [f[S], f[B]] = [f[B], f[S]];
             }
             if (!p.has(f.join("|"))) break;
           }
@@ -11201,8 +11233,8 @@ function prepareDailyExamModelCopies() {
       m.setAttribute("dir", "rtl");
       const p = m.insertRow();
       d.forEach((f, I) => {
-        const A = f.innerHTML.replace(new RegExp(`^\\s*(?:(?:<span\\b[^>]*>)?\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(?:<\\/span>)?\\s*)`, "i"), "").trim();
-        f.innerHTML = `<span class="mcq-option-label">${b[I]}</span>${A ? ` ${A}` : " ________"}`;
+        const S = f.innerHTML.replace(new RegExp(`^\\s*(?:(?:<span\\b[^>]*>)?\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(?:<\\/span>)?\\s*)`, "i"), "").trim();
+        f.innerHTML = `<span class="mcq-option-label">${b[I]}</span>${S ? ` ${S}` : " ________"}`;
         f.style.cssText = "display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box;line-height:1.2";
         f.style.setProperty("font-size", `${c}pt`, "important");
         const B = p.insertCell();
@@ -11419,21 +11451,21 @@ function printAnswerSheet() {
     const p = b.querySelector(".question-body");
     if (m === "mcq") {
       p.querySelectorAll(".mcq-question").forEach((f, I) => {
-        const A = (f.querySelector(".mcq-stem")?.innerText || "").replace(/^\s*\d+\s*[)）.]\s*/, "").trim();
-        const B = [...f.querySelectorAll(".mcq-option")].map((S) => {
-          const w = S.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
+        const S = (f.querySelector(".mcq-stem")?.innerText || "").replace(/^\s*\d+\s*[)）.]\s*/, "").trim();
+        const B = [...f.querySelectorAll(".mcq-option")].map((A) => {
+          const w = A.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
           return getQuestionOptionLabels()[getMCQLabelIndex(w)];
         }).filter(Boolean);
-        o.push({ number: `${d + 1}-${I + 1}`, text: A || `${e.answer} ${I + 1}`, type: "mcq", choices: B.length ? B : getQuestionOptionLabels().slice(0, 4) });
+        o.push({ number: `${d + 1}-${I + 1}`, text: S || `${e.answer} ${I + 1}`, type: "mcq", choices: B.length ? B : getQuestionOptionLabels().slice(0, 4) });
       });
     } else if (m === "tf") {
       const f = [...p.querySelectorAll(".sub-question-line")].map((I) => I.innerText.trim()).filter(Boolean);
       if (!f.length && p.innerText.trim()) f.push(...p.innerText.split(/\n+/).map((I) => I.trim()).filter(Boolean));
-      f.forEach((I, A) => o.push({ number: `${d + 1}-${A + 1}`, text: I.replace(/^\s*\d+\s*[)）.]\s*/, "").replace(/\s*\((?:صح\s*\/\s*خطأ|ڕاست\s*\/\s*خەلەت)\)\s*$/, ""), type: "tf" }));
+      f.forEach((I, S) => o.push({ number: `${d + 1}-${S + 1}`, text: I.replace(/^\s*\d+\s*[)）.]\s*/, "").replace(/\s*\((?:صح\s*\/\s*خطأ|ڕاست\s*\/\s*خەلەت)\)\s*$/, ""), type: "tf" }));
     } else {
-      const f = [...p.querySelectorAll(".sub-question-line")].map((A) => A.innerText.trim()).filter(Boolean);
+      const f = [...p.querySelectorAll(".sub-question-line")].map((S) => S.innerText.trim()).filter(Boolean);
       const I = f.length ? f : [p.innerText.trim()];
-      I.filter(Boolean).forEach((A, B) => o.push({ number: f.length ? `${d + 1}-${B + 1}` : `${d + 1}`, text: A.replace(/^\s*\d+\s*[)）.]\s*/, ""), type: "written" }));
+      I.filter(Boolean).forEach((S, B) => o.push({ number: f.length ? `${d + 1}-${B + 1}` : `${d + 1}`, text: S.replace(/^\s*\d+\s*[)）.]\s*/, ""), type: "written" }));
     }
   });
   const a = 6;
@@ -11543,11 +11575,11 @@ async function bulkReadXlsx(t) {
     const p = n.getUint32(r + 20, true);
     const f = n.getUint16(r + 28, true);
     const I = n.getUint16(r + 30, true);
-    const A = n.getUint16(r + 32, true);
+    const S = n.getUint16(r + 32, true);
     const B = n.getUint32(r + 42, true);
-    const S = o.decode(new Uint8Array(t, r + 46, f));
-    s[S] = { method: m, compSize: p, localOff: B };
-    r += 46 + f + I + A;
+    const A = o.decode(new Uint8Array(t, r + 46, f));
+    s[A] = { method: m, compSize: p, localOff: B };
+    r += 46 + f + I + S;
   }
   async function l(d) {
     const m = s[d];
@@ -11555,12 +11587,12 @@ async function bulkReadXlsx(t) {
     const p = m.localOff;
     const f = n.getUint16(p + 26, true);
     const I = n.getUint16(p + 28, true);
-    const A = p + 30 + f + I;
-    const B = e.slice(A, A + m.compSize);
+    const S = p + 30 + f + I;
+    const B = e.slice(S, S + m.compSize);
     if (m.method === 0) return B;
     if (m.method === 8) {
-      const S = new Blob([B]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      return new Uint8Array(await new Response(S).arrayBuffer());
+      const A = new Blob([B]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(A).arrayBuffer());
     }
     throw new Error("zip-method");
   }
@@ -11576,10 +11608,10 @@ async function bulkReadXlsx(t) {
       const p = new DOMParser();
       const f = p.parseFromString(d, "text/xml");
       const I = f.querySelector("sheet");
-      const A = I && I.getAttribute("r:id");
+      const S = I && I.getAttribute("r:id");
       const B = p.parseFromString(m, "text/xml");
-      const S = A && [...B.querySelectorAll("Relationship")].find((T) => T.getAttribute("Id") === A);
-      const w = S && S.getAttribute("Target");
+      const A = S && [...B.querySelectorAll("Relationship")].find((T) => T.getAttribute("Id") === S);
+      const w = A && A.getAttribute("Target");
       if (w) u = w.charAt(0) === "/" ? w.slice(1) : "xl/" + w;
     }
   } catch (d) {
@@ -11605,20 +11637,20 @@ async function bulkReadXlsx(t) {
     const m = [];
     d.querySelectorAll("c").forEach((f) => {
       const I = f.getAttribute("r") || "";
-      const A = bulkColIndex(I.replace(/[0-9]/g, ""));
+      const S = bulkColIndex(I.replace(/[0-9]/g, ""));
       const B = f.getAttribute("t");
-      let S = "";
+      let A = "";
       if (B === "s") {
         const w = f.querySelector("v");
-        S = w ? h[parseInt(w.textContent, 10)] || "" : "";
+        A = w ? h[parseInt(w.textContent, 10)] || "" : "";
       } else if (B === "inlineStr") {
         const w = f.querySelector("is");
-        S = w ? w.textContent : "";
+        A = w ? w.textContent : "";
       } else {
         const w = f.querySelector("v");
-        S = w ? w.textContent : "";
+        A = w ? w.textContent : "";
       }
-      m[A] = S;
+      m[S] = A;
     });
     const p = m.map((f) => (f == null ? "" : String(f)).trim());
     while (p.length && p[p.length - 1] === "") p.pop();
@@ -12099,8 +12131,8 @@ function setupQuestionDragAndDrop() {
       d.preventDefault();
       const f = [...t.children];
       const I = f.indexOf(e);
-      const A = f.indexOf(p);
-      let B = A + (p.classList.contains("drop-after") ? 1 : 0);
+      const S = f.indexOf(p);
+      let B = S + (p.classList.contains("drop-after") ? 1 : 0);
       if (I < B) B--;
       t.insertBefore(e, f[B] || null);
       recalculate();
@@ -12220,17 +12252,17 @@ function bindDirectPaperQuestion(t) {
         if (p && d >= 0 && m >= 0) {
           const f = p.innerText.replace(/\r/g, "");
           const I = f.match(/^(الإجابة النموذجية:|بەرسڤا منموونەیی:|Model answer:)/i);
-          const A = I?.[1] || "";
-          const B = A ? f.slice(A.length).replace(/^\s*\n?/, "") : f;
-          const S = B.split(/\r?\n/).filter((q) => q.trim());
+          const S = I?.[1] || "";
+          const B = S ? f.slice(S.length).replace(/^\s*\n?/, "") : f;
+          const A = B.split(/\r?\n/).filter((v) => v.trim());
           const w = getQuestionOptionLabels();
           const T = w[m];
-          S.forEach((q, v) => {
-            if (!new RegExp(`^\\s*${d + 1}\\s*[)\uFF09.]\\s*${T}\\s*`).test(q)) return;
-            S[v] = `${d + 1}) ${T} ${g.textContent.trim()}`;
+          A.forEach((v, q) => {
+            if (!new RegExp(`^\\s*${d + 1}\\s*[)\uFF09.]\\s*${T}\\s*`).test(v)) return;
+            A[q] = `${d + 1}) ${T} ${g.textContent.trim()}`;
           });
-          p.innerText = A ? `${A}
-${S.join("\n")}` : S.join("\n");
+          p.innerText = S ? `${S}
+${A.join("\n")}` : A.join("\n");
         }
         saveData();
       });
@@ -12635,7 +12667,7 @@ function exportExamToWord() {
   downloadExport(new Blob(["\uFEFF", a], { type: "application/msword;charset=utf-8" }), exportFileName("doc"));
 }
 function exportExamToExcel() {
-  const t = (B) => String(B ?? "").replace(/[&<>"']/g, (S) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[S]);
+  const t = (B) => String(B ?? "").replace(/[&<>"']/g, (A) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[A]);
   const e = (B) => t(formatDigits(B)).replace(/\r?\n/g, "<br>");
   const n = currentLang === "ku";
   const o = getExamFontSize();
@@ -12652,16 +12684,16 @@ function exportExamToExcel() {
     [i.classLabel, "................", "", "", "", ""],
     [i.date, document.getElementById("dispExamDate").innerText, "", "", "", ""]
   ];
-  const y = u.map((B) => `<tr>${B.map((S, w) => `<td class="${w % 2 === 0 ? "meta-label" : "meta-value"}">${e(S)}</td>`).join("")}</tr>`).join("");
-  const x = r.map((B, S) => {
-    const w = B.querySelector(".question-title span:first-child")?.innerText || `${i.question} ${S + 1}`;
+  const y = u.map((B) => `<tr>${B.map((A, w) => `<td class="${w % 2 === 0 ? "meta-label" : "meta-value"}">${e(A)}</td>`).join("")}</tr>`).join("");
+  const x = r.map((B, A) => {
+    const w = B.querySelector(".question-title span:first-child")?.innerText || `${i.question} ${A + 1}`;
     const T = B.querySelector(".question-title span:last-child")?.innerText || "";
-    const q = B.querySelector(".question-body");
-    const v = q?.innerText || "";
-    const C = [...q?.querySelectorAll(".answer-lines") || []].reduce((L, $) => L + Math.round(parseFloat($.style.height || "0") / 28), 0);
+    const v = B.querySelector(".question-body");
+    const q = v?.innerText || "";
+    const C = [...v?.querySelectorAll(".answer-lines") || []].reduce((L, $) => L + Math.round(parseFloat($.style.height || "0") / 28), 0);
     const M = C ? '<div class="answer-lines" style="height:' + C * 28 + 'px"></div>' : "";
     const k = B.querySelector(".answer-body")?.innerText || "";
-    return `<tr class="question-title-row"><th colspan="5">${e(w)}</th><th>${e(T)}</th></tr><tr><td class="question-content" colspan="6">${e(v)}${M}</td></tr>${s && k.trim() ? `<tr><td class="answer-content" colspan="6"><b>${t(i.answer)}:</b><br>${e(k)}</td></tr>` : ""}`;
+    return `<tr class="question-title-row"><th colspan="5">${e(w)}</th><th>${e(T)}</th></tr><tr><td class="question-content" colspan="6">${e(q)}${M}</td></tr>${s && k.trim() ? `<tr><td class="answer-content" colspan="6"><b>${t(i.answer)}:</b><br>${e(k)}</td></tr>` : ""}`;
   }).join("");
   const E = `<tr class="student-fold-row"><td colspan="6"><b>${t(i.student)}:</b> ______________________________ <small>${t(i.foldNote)}</small></td></tr>`;
   const h = Number(normalizeDigitsToLatin(document.getElementById("totalScoreDisp").innerText).replace(/[^0-9.]/g, "")) || 0;
@@ -12670,16 +12702,16 @@ function exportExamToExcel() {
   const d = document.getElementById("teacherInput").value.trim();
   const m = d ? `<tr><td class="meta-label" colspan="2">${t(i.teacher)}</td><td colspan="2">${e(d)}</td><td class="meta-label">${t(i.sign)}</td><td></td></tr>` : "";
   const p = document.getElementById("committeeInput").value.split(/\r?\n/).map((B) => B.trim()).filter(Boolean).map((B) => `<tr><td class="meta-label" colspan="2">${t(i.committee)}</td><td colspan="2">${e(B)}</td><td class="meta-label">${t(i.sign)}</td><td></td></tr>`).join("");
-  const f = c ? "" : `<tr class="grading-header-row"><th>${t(n ? "\u0698\u0645\u0627\u0631\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : "\u0631\u0642\u0645 \u0627\u0644\u0633\u0624\u0627\u0644")}</th><th>${t(n ? "\u0646\u0645\u0631\u06D5 \u0628 \u0698\u0645\u0627\u0631\u06D5" : "\u0627\u0644\u062F\u0631\u062C\u0629")}</th><th colspan="2">${t(n ? "\u0646\u06A4\u06CC\u0633\u06CC\u0646" : "\u0643\u062A\u0627\u0628\u0629")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u0686\u0627\u06A4\u062F\u06CE\u0631\u06CC" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0635\u062D\u062D")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u067E\u0634\u06A9\u0646\u06D5\u0631" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u062F\u0642\u0642")}</th></tr>${r.map((B, S) => `<tr class="grading-score-row"><td>${e(`${n ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${formatDigits(S + 1)}`)}</td><td></td><td colspan="2"></td><td></td><td></td></tr>`).join("")}<tr class="grading-total-row"><th>${t(n ? "\u06A9\u06C6" : "\u0627\u0644\u0645\u062C\u0645\u0648\u0639")}</th><td></td><td colspan="2"></td><td></td><td></td></tr>`;
+  const f = c ? "" : `<tr class="grading-header-row"><th>${t(n ? "\u0698\u0645\u0627\u0631\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : "\u0631\u0642\u0645 \u0627\u0644\u0633\u0624\u0627\u0644")}</th><th>${t(n ? "\u0646\u0645\u0631\u06D5 \u0628 \u0698\u0645\u0627\u0631\u06D5" : "\u0627\u0644\u062F\u0631\u062C\u0629")}</th><th colspan="2">${t(n ? "\u0646\u06A4\u06CC\u0633\u06CC\u0646" : "\u0643\u062A\u0627\u0628\u0629")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u0686\u0627\u06A4\u062F\u06CE\u0631\u06CC" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0635\u062D\u062D")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u067E\u0634\u06A9\u0646\u06D5\u0631" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u062F\u0642\u0642")}</th></tr>${r.map((B, A) => `<tr class="grading-score-row"><td>${e(`${n ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${formatDigits(A + 1)}`)}</td><td></td><td colspan="2"></td><td></td><td></td></tr>`).join("")}<tr class="grading-total-row"><th>${t(n ? "\u06A9\u06C6" : "\u0627\u0644\u0645\u062C\u0645\u0648\u0639")}</th><td></td><td colspan="2"></td><td></td><td></td></tr>`;
   const I = c ? "" : `<tr><th class="exam-title" colspan="6">${e(l)}</th></tr>`;
-  const A = `<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>
+  const S = `<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>
             @page{size:A4 portrait;margin:1mm}body{direction:rtl;font-family:${getSelectedExamFontStack()};font-size:${o}pt;color:${a}}table{width:100%;border-collapse:collapse;table-layout:fixed}
             td,th{border:1px solid #555;padding:7px;vertical-align:top;white-space:normal}.exam-title{font-size:18pt;font-weight:bold;text-align:center;background:#e8eff4}.grading-header-row th:nth-child(1){width:12%}.grading-header-row th:nth-child(2){width:12%}.grading-header-row th:nth-child(3){width:32%}.grading-header-row th:nth-child(4){width:22%}.grading-header-row th:nth-child(5){width:22%}.grading-header-row th,.grading-score-row td,.grading-total-row td,.grading-total-row th{white-space:nowrap}.grading-score-row td,.grading-total-row td,.grading-total-row th{height:22px;padding:3px}
             .meta-label{font-weight:bold;background:#edf2f4;width:13%}.meta-value{width:20%}.student-row td{height:30px}.student-fold-row td{height:25px;border-bottom:2px dashed #555}.student-fold-row small{font-weight:normal;font-size:7pt;margin-right:8px}
             .question-title-row th{background:#e9f0f0;text-align:right;font-weight:bold}.question-title-row th:last-child{text-align:center;width:12%}
             .question-content{line-height:${document.getElementById("examLineSpacing").value || "1.6"};height:auto}.answer-lines{background-image:radial-gradient(circle at 50% 27px,#777 1px,transparent 1.5px);background-size:8px 28px}.answer-content{background:#f2f8fa;line-height:1.6}.page-footer{text-align:center;border:0;padding-top:10px}
         </style></head><body dir="${currentLang === "en" ? "ltr" : "rtl"}"><table>${I}${E}${y}${b}${x || `<tr><td colspan="6">${currentLang === "en" ? "No questions have been added." : n ? "\u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." : "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F."}</td></tr>`}${f}${m}${p}<tr><td class="page-footer" colspan="6">${e(document.getElementById("dispFooter").innerText || "")}</td></tr></table></body></html>`;
-  downloadExport(new Blob(["\uFEFF", A], { type: "application/vnd.ms-excel;charset=utf-8" }), exportFileName("xls"));
+  downloadExport(new Blob(["\uFEFF", S], { type: "application/vnd.ms-excel;charset=utf-8" }), exportFileName("xls"));
 }
 function exportExamToFile() {
   const t = collectExamHeaderData();
@@ -12722,8 +12754,8 @@ async function extractTextFromDocx(t) {
     const p = n.getUint16(g + 30, true);
     const f = n.getUint16(g + 32, true);
     const I = n.getUint32(g + 42, true);
-    const A = i.decode(e.subarray(g + 46, g + 46 + m));
-    if (A === "word/document.xml") {
+    const S = i.decode(e.subarray(g + 46, g + 46 + m));
+    if (S === "word/document.xml") {
       a = { method: b, compressedSize: d, localOffset: I };
       break;
     }
