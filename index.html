@@ -154,13 +154,13 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     micro: "\xB5",
     ohm: "\u03A9"
   };
-  const j = { sum: "\u2211", prod: "\u220F", coprod: "\u2210", int: "\u222B", iint: "\u222C", iiint: "\u222D", oint: "\u222E", bigcup: "\u22C3", bigcap: "\u22C2", bigoplus: "\u2A01", bigotimes: "\u2A02", bigvee: "\u22C1", bigwedge: "\u22C0" };
-  const V = /* @__PURE__ */ new Set(["sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "coth", "log", "ln", "lg", "exp", "lim", "limsup", "liminf", "max", "min", "sup", "inf", "det", "dim", "gcd", "lcm", "mod", "arg", "deg", "ker", "Pr", "hom"]);
-  const X = /* @__PURE__ */ new Set(["lim", "limsup", "liminf", "max", "min", "sup", "inf"]);
-  const F = { bar: "\xAF", overline: "\u203E", vec: "\u2192", hat: "^", widehat: "^", tilde: "~", widetilde: "~", dot: "\u02D9", ddot: "\xA8", overrightarrow: "\u2192", overleftarrow: "\u2190", acute: "\xB4", grave: "`", check: "\u02C7", breve: "\u02D8" };
+  const F = { sum: "\u2211", prod: "\u220F", coprod: "\u2210", int: "\u222B", iint: "\u222C", iiint: "\u222D", oint: "\u222E", bigcup: "\u22C3", bigcap: "\u22C2", bigoplus: "\u2A01", bigotimes: "\u2A02", bigvee: "\u22C1", bigwedge: "\u22C0" };
+  const X = /* @__PURE__ */ new Set(["sin", "cos", "tan", "cot", "sec", "csc", "arcsin", "arccos", "arctan", "sinh", "cosh", "tanh", "coth", "log", "ln", "lg", "exp", "lim", "limsup", "liminf", "max", "min", "sup", "inf", "det", "dim", "gcd", "lcm", "mod", "arg", "deg", "ker", "Pr", "hom"]);
+  const Z = /* @__PURE__ */ new Set(["lim", "limsup", "liminf", "max", "min", "sup", "inf"]);
+  const B = { bar: "\xAF", overline: "\u203E", vec: "\u2192", hat: "^", widehat: "^", tilde: "~", widetilde: "~", dot: "\u02D9", ddot: "\xA8", overrightarrow: "\u2192", overleftarrow: "\u2190", acute: "\xB4", grave: "`", check: "\u02C7", breve: "\u02D8" };
   const I = { ",": 0.17, ":": 0.22, ";": 0.28, "!": -0.17, quad: 1, qquad: 2, " ": 0.28, enspace: 0.5 };
   const x = { "(": "(", ")": ")", "[": "[", "]": "]", "|": "|", ".": "", "/": "/", "\\{": "{", "\\}": "}", "\\|": "\u2016", "\\langle": "\u27E8", "\\rangle": "\u27E9", "\\lfloor": "\u230A", "\\rfloor": "\u230B", "\\lceil": "\u2308", "\\rceil": "\u2309", "\\vert": "|", "\\Vert": "\u2016", "\\lbrace": "{", "\\rbrace": "}" };
-  const w = (n, r, t, i) => (s) => {
+  const y = (n, r, t, i) => (s) => {
     const c = s.codePointAt(0);
     if (i && i[s]) return i[s];
     if (c >= 65 && c <= 90) return String.fromCodePoint(n + c - 65);
@@ -168,21 +168,21 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     if (c >= 48 && c <= 57 && t) return String.fromCodePoint(t + c - 48);
     return s;
   };
-  const B = {
-    mathbf: w(119808, 119834, 120782),
-    boldsymbol: w(119808, 119834, 120782),
-    textbf: w(119808, 119834, 120782),
-    mathbb: w(120120, 120146, 120792, { C: "\u2102", H: "\u210D", N: "\u2115", P: "\u2119", Q: "\u211A", R: "\u211D", Z: "\u2124" }),
-    mathcal: w(119964, 0, 0, { B: "\u212C", E: "\u2130", F: "\u2131", H: "\u210B", I: "\u2110", L: "\u2112", M: "\u2133", R: "\u211B" }),
-    mathscr: w(119964, 0, 0, { B: "\u212C", E: "\u2130", F: "\u2131", H: "\u210B", I: "\u2110", L: "\u2112", M: "\u2133", R: "\u211B" })
+  const z = {
+    mathbf: y(119808, 119834, 120782),
+    boldsymbol: y(119808, 119834, 120782),
+    textbf: y(119808, 119834, 120782),
+    mathbb: y(120120, 120146, 120792, { C: "\u2102", H: "\u210D", N: "\u2115", P: "\u2119", Q: "\u211A", R: "\u211D", Z: "\u2124" }),
+    mathcal: y(119964, 0, 0, { B: "\u212C", E: "\u2130", F: "\u2131", H: "\u210B", I: "\u2110", L: "\u2112", M: "\u2133", R: "\u211B" }),
+    mathscr: y(119964, 0, 0, { B: "\u212C", E: "\u2130", F: "\u2131", H: "\u210B", I: "\u2110", L: "\u2112", M: "\u2133", R: "\u211B" })
   };
-  const Z = /* @__PURE__ */ new Set(["mathrm", "operatorname", "rm", "mathsf", "mathtt"]);
-  const k = (n) => String(n).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const y = (n, r) => `<mi${r ? ' mathvariant="normal"' : ""}>${k(n)}</mi>`;
-  const u = (n, r) => `<mo${r || ""}>${k(n)}</mo>`;
-  const Y = (n) => `<mn>${k(n)}</mn>`;
+  const Y = /* @__PURE__ */ new Set(["mathrm", "operatorname", "rm", "mathsf", "mathtt"]);
+  const N = (n) => String(n).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const w = (n, r) => `<mi${r ? ' mathvariant="normal"' : ""}>${N(n)}</mi>`;
+  const u = (n, r) => `<mo${r || ""}>${N(n)}</mo>`;
+  const J = (n) => `<mn>${N(n)}</mn>`;
   const b = (n) => n.length === 1 ? n[0] : `<mrow>${n.join("")}</mrow>`;
-  function J(n) {
+  function K(n) {
     const r = [];
     let t = 0;
     while (t < n.length) {
@@ -221,8 +221,8 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     }
     return r;
   }
-  function K(n) {
-    const r = J(n);
+  function Q(n) {
+    const r = K(n);
     let t = 0;
     const i = () => r[t];
     const s = () => r[t++];
@@ -241,7 +241,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       const e = i();
       if (!e) c("missing argument");
       if (e.t === "{") return p();
-      const a = G();
+      const a = V();
       return a;
     }
     function T() {
@@ -273,11 +273,11 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       c("missing } in text");
       return a;
     }
-    function M() {
+    function j() {
       const e = i();
       if (!e || e.t !== "{") {
         const m = s();
-        return `<mtext>${k(m ? m.v || "" : "")}</mtext>`;
+        return `<mtext>${N(m ? m.v || "" : "")}</mtext>`;
       }
       let a = 0, o = t;
       for (let m = t; m < r.length; m++) {
@@ -292,15 +292,15 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       }
       const l = T();
       void o;
-      return `<mtext>${k(l)}</mtext>`;
+      return `<mtext>${N(l)}</mtext>`;
     }
-    function C(e, a) {
+    function M(e, a) {
       return a.replace(/<mi>([^<]*)<\/mi>/g, (o, l) => `<mi mathvariant="normal">${[...l].map(e).join("")}</mi>`).replace(/<mn>([^<]*)<\/mn>/g, (o, l) => `<mn>${[...l].map(e).join("")}</mn>`);
     }
-    function E(e) {
+    function C(e) {
       return e.replace(/<mi>/g, '<mi mathvariant="normal">');
     }
-    function q() {
+    function E() {
       const e = s();
       let a = "";
       const o = s();
@@ -315,7 +315,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       const h = m.t === "cmd" ? x["\\" + m.v] ?? x[m.v] ?? v[m.v] ?? "" : x[m.v] ?? m.v ?? "";
       return `<mrow>${a ? u(a, ' fence="true" stretchy="true" symmetric="true"') : ""}${l.join("")}${h ? u(h, ' fence="true" stretchy="true" symmetric="true"') : ""}</mrow>`;
     }
-    function rt() {
+    function q() {
       s();
       const e = T().trim();
       if (["array", "alignedat"].includes(e) && i() && i().t === "{") T();
@@ -340,8 +340,8 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
           l = [];
           continue;
         }
-        const N = L((A) => A.t === "&" || A.t === "cmd" && (A.v === "\\" || A.v === "end"));
-        l.push(...N);
+        const k = L((A) => A.t === "&" || A.t === "cmd" && (A.v === "\\" || A.v === "end"));
+        l.push(...k);
       }
       if (l.length || h.length) {
         h.push(l);
@@ -353,12 +353,12 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       s();
       T();
       const g = e === "cases" ? "left" : /^(aligned|align|eqnarray)\*?$/.test(e) ? "right left" : "center";
-      const P = `<mtable columnalign="${g}" rowspacing="0.4em" columnspacing="1em">${m.filter((f) => f.some((N) => N.length) || f.length > 1).map((f) => `<mtr>${f.map((N) => `<mtd>${b(N.length ? N : [b([])])}</mtd>`).join("")}</mtr>`).join("")}</mtable>`;
+      const P = `<mtable columnalign="${g}" rowspacing="0.4em" columnspacing="1em">${m.filter((f) => f.some((k) => k.length) || f.length > 1).map((f) => `<mtr>${f.map((k) => `<mtd>${b(k.length ? k : [b([])])}</mtd>`).join("")}</mtr>`).join("")}</mtable>`;
       const $ = { pmatrix: ["(", ")"], bmatrix: ["[", "]"], Bmatrix: ["{", "}"], vmatrix: ["|", "|"], Vmatrix: ["\u2016", "\u2016"], cases: ["{", ""] }[e];
       if (!$) return P;
       return `<mrow>${$[0] ? u($[0], ' fence="true" stretchy="true" symmetric="true"') : ""}${P}${$[1] ? u($[1], ' fence="true" stretchy="true" symmetric="true"') : ""}</mrow>`;
     }
-    function G() {
+    function V() {
       const e = s();
       if (!e) c("unexpected end");
       switch (e.t) {
@@ -367,7 +367,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
           return p();
         }
         case "num":
-          return Y(e.v);
+          return J(e.v);
         case "&":
           c("unexpected &");
           break;
@@ -386,7 +386,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       return "";
     }
     function nt(e) {
-      if (/[A-Za-z]/.test(e)) return y(e);
+      if (/[A-Za-z]/.test(e)) return w(e);
       if (e === "-") return u("\u2212");
       if (e === "*") return u("\u2217");
       if (e === "'") return u("\u2032");
@@ -394,20 +394,20 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         if ("()[]".includes(e)) return u(e, ' stretchy="false"');
         return u(e);
       }
-      if (/[\p{L}]/u.test(e)) return y(e, true);
+      if (/[\p{L}]/u.test(e)) return w(e, true);
       return u(e);
     }
     function it(e) {
       if (e in v) {
         const a = v[e];
-        return /[α-ωϵϑϖϱςϕΑ-Ω]/.test(a) && !/[Γ-Ω]/.test(a) ? y(a) : /[Γ-Ω]/.test(a) ? y(a, true) : ["\u210F", "\u2113", "\u2135", "\u211C", "\u2111"].includes(a) ? y(a, true) : u(a);
+        return /[α-ωϵϑϖϱςϕΑ-Ω]/.test(a) && !/[Γ-Ω]/.test(a) ? w(a) : /[Γ-Ω]/.test(a) ? w(a, true) : ["\u210F", "\u2113", "\u2135", "\u211C", "\u2111"].includes(a) ? w(a, true) : u(a);
       }
-      if (e in j) return u(j[e], ' largeop="true" movablelimits="true" data-big="1"');
-      if (V.has(e)) return `<mi mathvariant="normal" data-fn="${X.has(e) ? "lim" : "fn"}">${e}</mi>`;
-      if (e in F && !["overline"].includes(e)) {
+      if (e in F) return u(F[e], ' largeop="true" movablelimits="true" data-big="1"');
+      if (X.has(e)) return `<mi mathvariant="normal" data-fn="${Z.has(e) ? "lim" : "fn"}">${e}</mi>`;
+      if (e in B && !["overline"].includes(e)) {
         const a = d();
         const o = ["widehat", "widetilde", "overrightarrow", "overleftarrow"].includes(e);
-        return `<mover accent="true">${a}${u(F[e], o ? ' stretchy="true"' : ' stretchy="false"')}</mover>`;
+        return `<mover accent="true">${a}${u(B[e], o ? ' stretchy="true"' : ' stretchy="false"')}</mover>`;
       }
       switch (e) {
         case "frac":
@@ -446,13 +446,13 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         case "mbox":
         case "textit":
         case "textsf":
-          return M();
+          return j();
         case "left":
           t--;
-          return q();
+          return E();
         case "begin":
           t--;
-          return rt();
+          return q();
         case "overset": {
           const a = d(), o = d();
           return `<mover>${o}${a}</mover>`;
@@ -512,16 +512,16 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       }
       if (e in I) return `<mspace width="${I[e]}em"/>`;
       if (e === "," || e === ";" || e === ":" || e === "!" || e === " ") return `<mspace width="${I[e]}em"/>`;
-      if (B[e]) {
+      if (z[e]) {
         const a = d();
-        return C(B[e], a);
+        return M(z[e], a);
       }
-      if (Z.has(e)) {
+      if (Y.has(e)) {
         const a = d();
-        return E(a);
+        return C(a);
       }
       if (e === "mathit") return d();
-      return y("\\" + e, true);
+      return w("\\" + e, true);
     }
     function L(e) {
       const a = [];
@@ -529,7 +529,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         const o = i();
         if (e && e(o)) break;
         if (o.t === "}") c("unexpected }");
-        let l = G();
+        let l = V();
         let m = null, h = null;
         for (; ; ) {
           const g = i();
@@ -570,8 +570,8 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     if (t < r.length) c("trailing input");
     return at;
   }
-  function z(n, r) {
-    const t = K(String(n || ""));
+  function H(n, r) {
+    const t = Q(String(n || ""));
     return `<math xmlns="http://www.w3.org/1998/Math/MathML" display="${r ? "block" : "inline"}"><mrow>${t.join("")}</mrow></math>`;
   }
   function D(n) {
@@ -579,14 +579,14 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     return String(n || "").replace(/\\frac\{([^{}]*)\}\{([^{}]*)\}/g, "($1)/($2)").replace(/\\sqrt\{([^{}]*)\}/g, "\u221A($1)").replace(/\^\{([^{}]*)\}/g, (t, i) => [...i].map((s) => r[s] || s).join("")).replace(/\^([0-9n+-])/g, (t, i) => r[i] || i).replace(/\\([a-zA-Z]+)/g, (t, i) => v[i] || t).replace(/[{}]/g, "").trim();
   }
   const O = /\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$([^\s$](?:[^$\n]*?[^\s$\\])?|[^\s$])\$(?!\d)/g;
-  function H(n, r) {
+  function U(n, r) {
     const t = document.createElement("span");
     t.className = "math-formula" + (r ? " math-display" : "");
     t.setAttribute("data-latex", n);
     if (r) t.setAttribute("data-display", "1");
     t.setAttribute("contenteditable", "false");
     try {
-      t.innerHTML = z(n, r);
+      t.innerHTML = H(n, r);
     } catch (i) {
       t.classList.add("math-error");
       t.title = String(i.message || i);
@@ -594,7 +594,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     }
     return t;
   }
-  function Q(n) {
+  function tt(n) {
     const r = n.nodeValue;
     if (!r || r.indexOf("$") < 0 && r.indexOf("\\(") < 0 && r.indexOf("\\[") < 0) return false;
     O.lastIndex = 0;
@@ -605,7 +605,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       const d = (t[1] ?? t[2] ?? t[3] ?? t[4] ?? "").trim();
       if (!d) continue;
       if (t.index > i) c.appendChild(document.createTextNode(r.slice(i, t.index)));
-      c.appendChild(H(d, p));
+      c.appendChild(U(d, p));
       i = t.index + t[0].length;
       s = true;
     }
@@ -614,20 +614,20 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     n.parentNode.replaceChild(c, n);
     return true;
   }
-  const tt = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|MATH|NOSCRIPT)$/;
+  const et = /^(SCRIPT|STYLE|TEXTAREA|INPUT|SELECT|OPTION|CODE|PRE|MATH|NOSCRIPT)$/;
   function R(n) {
     if (!n || n.nodeType !== 1 && n.nodeType !== 9 && n.nodeType !== 11) return;
     const r = document.createTreeWalker(n, NodeFilter.SHOW_TEXT, {
       acceptNode(i) {
         for (let s = i.parentNode; s && s !== n.parentNode; s = s.parentNode) {
-          if (s.nodeType === 1 && (tt.test(s.tagName) || s.classList && s.classList.contains("math-formula"))) return NodeFilter.FILTER_REJECT;
+          if (s.nodeType === 1 && (et.test(s.tagName) || s.classList && s.classList.contains("math-formula"))) return NodeFilter.FILTER_REJECT;
         }
         return NodeFilter.FILTER_ACCEPT;
       }
     });
     const t = [];
     while (r.nextNode()) t.push(r.currentNode);
-    t.forEach(Q);
+    t.forEach(tt);
   }
   window.MathJax = {
     startup: { promise: Promise.resolve() },
@@ -648,7 +648,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       }));
     }
   };
-  function U(n) {
+  function W(n) {
     n.querySelectorAll(".math-formula").forEach((r) => {
       const t = r.dataset.display ? "$$" : "$";
       r.replaceWith(document.createTextNode(`${t}${r.dataset.latex || r.textContent}${t}`));
@@ -668,7 +668,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         if (this.querySelector && (this.querySelector(".math-formula") || this.classList && this.classList.contains("math-formula"))) {
           if (this.classList.contains("math-formula")) return `${this.dataset.display ? "$$" : "$"}${this.dataset.latex}${this.dataset.display ? "$$" : "$"}`;
           const n = this.cloneNode(true);
-          U(n);
+          W(n);
           const r = document.createElement("div");
           r.style.cssText = "position:fixed;left:-99999px;top:0;width:900px;white-space:pre-wrap;";
           const t = getComputedStyle(this);
@@ -686,16 +686,17 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       }
     });
   }
-  async function W(n, r) {
+  async function G(n, r) {
     const t = n.getBoundingClientRect();
     if (t.width < 1 || t.height < 1) return null;
     const i = getComputedStyle(n);
     const s = 2;
     const c = Math.ceil(t.width + s * 2), p = Math.ceil(t.height + s * 2);
     const d = n.innerHTML;
-    const T = `<svg xmlns="http://www.w3.org/2000/svg" width="${c}" height="${p}"><foreignObject x="0" y="0" width="${c}" height="${p}"><div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:${s}px;font-family:${i.fontFamily.replace(/"/g, "'")};font-size:${i.fontSize};color:${i.color};line-height:1;display:inline-block;">${d}</div></foreignObject></svg>`;
+    const T = n.classList.contains("math-display") ? "display:block;text-align:center;" : "display:inline-block;";
+    const j = `<svg xmlns="http://www.w3.org/2000/svg" width="${c}" height="${p}"><foreignObject x="0" y="0" width="${c}" height="${p}"><div xmlns="http://www.w3.org/1999/xhtml" style="margin:0;padding:${s}px;font-family:${i.fontFamily.replace(/"/g, "'")};font-size:${i.fontSize};color:${i.color};line-height:1;${T}">${d}</div></foreignObject></svg>`;
     const M = new Image();
-    M.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(T);
+    M.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(j);
     await M.decode();
     const C = document.createElement("canvas");
     const E = r || 3;
@@ -706,11 +707,11 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
     q.drawImage(M, 0, 0, c, p);
     return { dataUrl: C.toDataURL("image/png"), w: t.width, h: t.height };
   }
-  async function et(n, r) {
+  async function rt(n, r) {
     const t = [...n.querySelectorAll(".math-formula")];
     for (const i of t) {
       try {
-        const s = await W(i, r);
+        const s = await G(i, r);
         if (!s) continue;
         const c = document.createElement("img");
         c.src = s.dataUrl;
@@ -723,7 +724,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
       }
     }
   }
-  window.__math = { latexToMathML: z, plainFallback: D, typesetRoot: R, restoreLatex: U, rasterizeFormula: W, rasterizeIn: et, makeFormulaNode: H, SEGMENT_RE: O };
+  window.__math = { latexToMathML: H, plainFallback: D, typesetRoot: R, restoreLatex: W, rasterizeFormula: G, rasterizeIn: rt, makeFormulaNode: U, SEGMENT_RE: O };
   const _ = document.createElement("style");
   _.id = "math-engine-css";
   _.textContent = `
@@ -7085,6 +7086,17 @@ try {
     border-color: rgba(94, 200, 189, .22) !important;
   }
 
+  /* إصلاح: عنوان نافذة إضافة سؤال كان يأخذ خلفية فاتحة من تنسيق h2 في الشريط الجانبي (النافذة داخل الشريط) فصار النص الأبيض غير مقروء — هذه القاعدة بعدها في الملف لتبطلها */
+  html:root:root body .question-modal-header h2 {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    font-size: 19px !important;
+  }
+
   /* التسميات والحقول */
   html:root:root body .editor-sidebar .form-group > label {
     font-size: 12.5px !important;
@@ -10632,12 +10644,14 @@ function openQuestionDialog(t = false) {
     matchingDraftItems = [{ left: "", right: "" }];
     renderMatchingBuilder();
     applyQuestionPreset();
-    const n = document.getElementById("addBtn");
-    n.innerText = i18n[currentLang].addBtn;
-    n.style.background = "var(--accent)";
+    const o = document.getElementById("addBtn");
+    o.innerText = i18n[currentLang].addBtn;
+    o.style.background = "var(--accent)";
   }
   e.style.display = "flex";
   document.body.classList.add("dialog-open");
+  const n = document.querySelector(".question-modal-body");
+  if (n) n.scrollTop = 0;
   requestAnimationFrame(() => document.getElementById("qTitle").focus());
 }
 function closeQuestionDialog() {
@@ -15221,580 +15235,1171 @@ function importExamFromFile(t) {
    ========================================================================== */
 (function() {
   "use strict";
-  const ot = typeof window.exportExamToWord === "function" ? window.exportExamToWord : null;
+  const Ct = typeof window.exportExamToWord === "function" ? window.exportExamToWord : null;
   const R = 0.75;
-  const L = (s) => Math.round(s * 100) / 100;
-  const F = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const A = (s) => F(s).replace(/"/g, "&quot;");
-  const it = (s) => new Promise((c) => setTimeout(c, s));
-  function N(s) {
-    const c = /rgba?\(([^)]+)\)/.exec(s || "");
-    if (!c) return null;
-    const a = c[1].split(/[,\s/]+/).filter(Boolean).map(parseFloat);
-    if (a.length > 3 && a[3] === 0) return null;
-    return "#" + [0, 1, 2].map((d) => Math.max(0, Math.min(255, Math.round(a[d]))).toString(16).padStart(2, "0")).join("");
+  const Z = (o) => Math.round(o * 100) / 100;
+  const Q = (o) => String(o).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const k = (o) => Q(o).replace(/"/g, "&quot;");
+  const Et = (o) => new Promise((e) => setTimeout(e, o));
+  function tt(o) {
+    const e = /rgba?\(([^)]+)\)/.exec(o || "");
+    if (!e) return null;
+    const n = e[1].split(/[,\s/]+/).filter(Boolean).map(parseFloat);
+    if (n.length > 3 && n[3] === 0) return null;
+    return "#" + [0, 1, 2].map((t) => Math.max(0, Math.min(255, Math.round(n[t]))).toString(16).padStart(2, "0")).join("");
   }
-  const rt = { "sans-serif": "Arial", serif: "Times New Roman", monospace: "Courier New", "system-ui": "Segoe UI", cursive: "Comic Sans MS", fantasy: "Impact" };
-  const V = /* @__PURE__ */ new Map();
-  function G(s) {
-    const c = G.ctx || (G.ctx = document.createElement("canvas").getContext("2d"));
-    const a = "abcdefghijklmnopqrstuvwxyz\u0627\u0628\u062A\u062B\u062C\u062D\u062E\u062F\u0630\u0631\u0632\u0633\u0634\u0635\u0636\u0637\u0638\u0639\u063A\u0641\u0642\u0643\u0644\u0645\u0646\u0647\u0648\u064A0123456789";
-    const d = (h) => {
-      c.font = `72px ${h}`;
-      return c.measureText(a).width;
+  const At = { "sans-serif": "Arial", serif: "Times New Roman", monospace: "Courier New", "system-ui": "Segoe UI", cursive: "Comic Sans MS", fantasy: "Impact" };
+  const $t = /* @__PURE__ */ new Map();
+  function xt(o) {
+    const e = xt.ctx || (xt.ctx = document.createElement("canvas").getContext("2d"));
+    const n = "abcdefghijklmnopqrstuvwxyz\u0627\u0628\u062A\u062B\u062C\u062D\u062E\u062F\u0630\u0631\u0632\u0633\u0634\u0635\u0636\u0637\u0638\u0639\u063A\u0641\u0642\u0643\u0644\u0645\u0646\u0647\u0648\u064A0123456789";
+    const t = (r) => {
+      e.font = `72px ${r}`;
+      return e.measureText(n).width;
     };
-    return d(`"${s}",monospace`) !== d("monospace") || d(`"${s}",serif`) !== d("serif");
+    return t(`"${o}",monospace`) !== t("monospace") || t(`"${o}",serif`) !== t("serif");
   }
-  function q(s) {
-    if (V.has(s)) return V.get(s);
-    const c = new Set([...document.fonts].map((d) => d.family.replace(/["']/g, "").toLowerCase()));
-    let a = "Tahoma";
-    for (const d of String(s).split(",")) {
-      const h = d.trim().replace(/^["']|["']$/g, "");
-      const C = h.toLowerCase();
-      if (!h) continue;
-      if (rt[C]) {
-        a = rt[C];
+  function ht(o) {
+    if ($t.has(o)) return $t.get(o);
+    const e = new Set([...document.fonts].map((t) => t.family.replace(/["']/g, "").toLowerCase()));
+    let n = "Tahoma";
+    for (const t of String(o).split(",")) {
+      const r = t.trim().replace(/^["']|["']$/g, "");
+      const a = r.toLowerCase();
+      if (!r) continue;
+      if (At[a]) {
+        n = At[a];
         break;
       }
-      if (c.has(C)) continue;
-      if (G(h)) {
-        a = h;
+      if (e.has(a)) continue;
+      if (xt(r)) {
+        n = r;
         break;
       }
     }
-    V.set(s, a);
-    return a;
+    $t.set(o, n);
+    return n;
   }
-  function J(s) {
-    for (const c of s) {
-      if (c.type === 4 && c.media) {
-        c.media.mediaText = String(c.media.mediaText).split(",").map((a) => {
-          if (/\bscreen\b/i.test(a)) return "not all";
-          if (/\bprint\b/i.test(a)) return a.replace(/\bprint\b/i, "all");
-          return a;
+  function vt(o) {
+    for (const e of o) {
+      if (e.type === 4 && e.media) {
+        e.media.mediaText = String(e.media.mediaText).split(",").map((n) => {
+          if (/\bscreen\b/i.test(n)) return "not all";
+          if (/\bprint\b/i.test(n)) return n.replace(/\bprint\b/i, "all");
+          return n;
         }).join(",");
       }
-      if (c.cssRules && c.type !== 4) {
+      if (e.cssRules && e.type !== 4) {
         try {
-          J(c.cssRules);
-        } catch (a) {
+          vt(e.cssRules);
+        } catch (n) {
         }
-      } else if (c.cssRules) {
+      } else if (e.cssRules) {
         try {
-          J(c.cssRules);
-        } catch (a) {
+          vt(e.cssRules);
+        } catch (n) {
         }
       }
     }
   }
-  async function st(s, c) {
-    const a = document.createElement("iframe");
-    const d = c && c.container;
-    if (d) a.style.cssText = "display:block;width:208mm;height:295mm;border:0;background:#fff;pointer-events:none;";
+  async function Bt(o, e) {
+    const n = document.createElement("iframe");
+    const t = e && e.container;
+    if (t) n.style.cssText = "display:block;width:208mm;height:295mm;border:0;background:#fff;pointer-events:none;";
     else {
-      a.setAttribute("aria-hidden", "true");
-      a.style.cssText = "position:fixed;left:-12000px;top:0;width:208mm;height:297mm;border:0;visibility:hidden;pointer-events:none;";
+      n.setAttribute("aria-hidden", "true");
+      n.style.cssText = "position:fixed;left:-12000px;top:0;width:208mm;height:297mm;border:0;visibility:hidden;pointer-events:none;";
     }
-    (d || document.body).appendChild(a);
-    const h = a.contentDocument;
-    const C = [...document.head.querySelectorAll('style,link[rel="stylesheet"]')].map((M) => M.outerHTML).join("");
-    const g = [];
-    for (let M = s.parentElement; M && M !== document.body; M = M.parentElement) g.unshift(M);
-    const P = g.map((M) => M.cloneNode(false).outerHTML.replace(/<\/[^>]+>$/, "")).join("");
-    const D = g.map((M) => `</${M.tagName.toLowerCase()}>`).reverse().join("");
-    h.open();
-    h.write(`<!doctype html><html lang="${document.documentElement.lang || "ar"}" dir="${document.documentElement.dir || "rtl"}"><head><meta charset="utf-8">${C}</head><body class="${document.body.className}">${P}${s.outerHTML}${D}</body></html>`);
-    h.close();
-    h.documentElement.style.cssText = document.documentElement.style.cssText;
-    h.body.style.cssText = document.body.style.cssText;
-    h.documentElement.setAttribute("data-theme", "light");
-    return a;
+    (t || document.body).appendChild(n);
+    const r = n.contentDocument;
+    const a = [...document.head.querySelectorAll('style,link[rel="stylesheet"]')].map((m) => m.outerHTML).join("");
+    const d = [];
+    for (let m = o.parentElement; m && m !== document.body; m = m.parentElement) d.unshift(m);
+    const $ = d.map((m) => m.cloneNode(false).outerHTML.replace(/<\/[^>]+>$/, "")).join("");
+    const w = d.map((m) => `</${m.tagName.toLowerCase()}>`).reverse().join("");
+    r.open();
+    r.write(`<!doctype html><html lang="${document.documentElement.lang || "ar"}" dir="${document.documentElement.dir || "rtl"}"><head><meta charset="utf-8">${a}</head><body class="${document.body.className}">${$}${o.outerHTML}${w}</body></html>`);
+    r.close();
+    r.documentElement.style.cssText = document.documentElement.style.cssText;
+    r.body.style.cssText = document.body.style.cssText;
+    r.documentElement.setAttribute("data-theme", "light");
+    return n;
   }
-  async function at(s) {
-    const c = s.contentDocument, a = s.contentWindow;
-    for (const d of [...c.styleSheets]) {
+  async function Ft(o) {
+    const e = o.contentDocument, n = o.contentWindow;
+    for (const t of [...e.styleSheets]) {
       try {
-        if (d.media && d.media.mediaText) {
-          d.media.mediaText = String(d.media.mediaText).split(",").map((h) => /\bscreen\b/i.test(h) ? "not all" : /\bprint\b/i.test(h) ? h.replace(/\bprint\b/i, "all") : h).join(",");
+        if (t.media && t.media.mediaText) {
+          t.media.mediaText = String(t.media.mediaText).split(",").map((r) => /\bscreen\b/i.test(r) ? "not all" : /\bprint\b/i.test(r) ? r.replace(/\bprint\b/i, "all") : r).join(",");
         }
-        J(d.cssRules);
-      } catch (h) {
+        vt(t.cssRules);
+      } catch (r) {
       }
     }
     try {
-      await c.fonts.ready;
-    } catch (d) {
+      await e.fonts.ready;
+    } catch (t) {
     }
-    await new Promise((d) => a.requestAnimationFrame(() => a.requestAnimationFrame(d)));
-    await it(120);
+    await new Promise((t) => n.requestAnimationFrame(() => n.requestAnimationFrame(t)));
+    await Et(120);
   }
-  async function gt(s, c, a) {
-    const d = c.document;
-    const h = [];
-    const C = /* @__PURE__ */ new Map();
-    const g = (t) => c.getComputedStyle(t);
-    function P(t) {
-      if (a === "inline") return t;
-      if (C.has(t)) return C.get(t);
-      const e = /^data:([^;,]+)(;base64)?,(.*)$/s.exec(t);
-      if (!e) return t;
-      const n = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" }[e[1]] || "png";
-      const o = `image${String(h.length + 1).padStart(3, "0")}.${n}`;
-      const i = e[2] ? e[3] : btoa(unescape(decodeURIComponent(e[3])));
-      h.push({ name: o, mime: e[1], base64: i });
-      C.set(t, o);
-      return o;
+  async function Ht(o, e, n) {
+    const t = e.document;
+    const r = [];
+    const a = /* @__PURE__ */ new Map();
+    const d = (i) => e.getComputedStyle(i);
+    function $(i) {
+      if (n === "inline") return i;
+      if (a.has(i)) return a.get(i);
+      const s = /^data:([^;,]+)(;base64)?,(.*)$/s.exec(i);
+      if (!s) return i;
+      const l = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" }[s[1]] || "png";
+      const c = `image${String(r.length + 1).padStart(3, "0")}.${l}`;
+      const p = s[2] ? s[3] : btoa(unescape(decodeURIComponent(s[3])));
+      r.push({ name: c, mime: s[1], base64: p });
+      a.set(i, c);
+      return c;
     }
-    const D = /* @__PURE__ */ new Map();
-    for (const t of s.querySelectorAll("svg")) {
-      const e = t.getBoundingClientRect();
-      if (e.width < 1 || e.height < 1 || g(t).display === "none") continue;
+    const w = /* @__PURE__ */ new Map();
+    for (const i of o.querySelectorAll("svg")) {
+      const s = i.getBoundingClientRect();
+      if (s.width < 1 || s.height < 1 || d(i).display === "none") continue;
       try {
-        const n = t.cloneNode(true);
-        n.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-        if (!n.getAttribute("viewBox")) {
-          const b = parseFloat(t.getAttribute("width")) || e.width, p = parseFloat(t.getAttribute("height")) || e.height;
-          n.setAttribute("viewBox", `0 0 ${b} ${p}`);
+        const l = i.cloneNode(true);
+        l.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        if (!l.getAttribute("viewBox")) {
+          const M = parseFloat(i.getAttribute("width")) || s.width, v = parseFloat(i.getAttribute("height")) || s.height;
+          l.setAttribute("viewBox", `0 0 ${M} ${v}`);
         }
-        n.setAttribute("width", e.width);
-        n.setAttribute("height", e.height);
-        const o = N(g(t).color) || "#000000";
-        const i = new XMLSerializer().serializeToString(n).replace(/currentColor/g, o);
-        const l = new Image();
-        l.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(i);
-        await l.decode();
-        const r = document.createElement("canvas");
-        r.width = Math.ceil(e.width * 2);
-        r.height = Math.ceil(e.height * 2);
-        r.getContext("2d").drawImage(l, 0, 0, r.width, r.height);
-        D.set(t, r.toDataURL("image/png"));
-      } catch (n) {
+        l.setAttribute("width", s.width);
+        l.setAttribute("height", s.height);
+        const c = tt(d(i).color) || "#000000";
+        const p = new XMLSerializer().serializeToString(l).replace(/currentColor/g, c);
+        const u = new Image();
+        u.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p);
+        await u.decode();
+        const f = document.createElement("canvas");
+        f.width = Math.ceil(s.width * 2);
+        f.height = Math.ceil(s.height * 2);
+        f.getContext("2d").drawImage(u, 0, 0, f.width, f.height);
+        w.set(i, f.toDataURL("image/png"));
+      } catch (l) {
       }
     }
-    const M = /* @__PURE__ */ new WeakMap();
-    function I(t) {
-      if (M.has(t)) return M.get(t);
-      let e = 1;
-      for (let n = t; n && n.nodeType === 1; n = n.parentElement) {
-        const o = parseFloat(n.style.zoom || g(n).zoom);
-        if (o && o !== 1) e *= o;
+    const m = /* @__PURE__ */ new WeakMap();
+    function g(i) {
+      if (m.has(i)) return m.get(i);
+      let s = 1;
+      for (let l = i; l && l.nodeType === 1; l = l.parentElement) {
+        const c = parseFloat(l.style.zoom || d(l).zoom);
+        if (c && c !== 1) s *= c;
       }
-      M.set(t, e);
-      return e;
+      m.set(i, s);
+      return s;
     }
-    const E = (t) => `${L(t * R)}pt`;
-    const H = ["Top", "Right", "Bottom", "Left"];
-    function X(t, e) {
-      const n = q(t.fontFamily);
-      const o = L(parseFloat(t.fontSize) * e * R);
-      const i = t.lineHeight === "normal" ? "normal" : `${L(parseFloat(t.lineHeight) * e * R)}pt`;
-      const l = t.direction;
-      let r = t.textAlign;
-      if (r === "start") r = l === "rtl" ? "right" : "left";
-      else if (r === "end") r = l === "rtl" ? "left" : "right";
-      else if (r === "-webkit-center") r = "center";
-      else if (r === "match-parent") r = "left";
-      const b = parseInt(t.fontWeight, 10) >= 600 ? "bold" : "normal";
-      const p = N(t.color) || "#000000";
-      const u = t.textDecorationLine && t.textDecorationLine !== "none" ? `text-decoration:${t.textDecorationLine};` : "";
-      const $ = `font-family:'${A(n)}';mso-ascii-font-family:'${A(n)}';mso-hansi-font-family:'${A(n)}';mso-bidi-font-family:'${A(n)}';`;
-      return `${$}font-size:${o}pt;mso-bidi-font-size:${o}pt;font-weight:${b};mso-bidi-font-weight:${b};font-style:${t.fontStyle};mso-bidi-font-style:${t.fontStyle};color:${p};line-height:${i};text-align:${r};direction:${l};${u}`;
+    const x = (i) => `${Z(i * R)}pt`;
+    const D = ["Top", "Right", "Bottom", "Left"];
+    function A(i, s) {
+      const l = ht(i.fontFamily);
+      const c = Z(parseFloat(i.fontSize) * s * R);
+      const p = i.lineHeight === "normal" ? "normal" : `${Z(parseFloat(i.lineHeight) * s * R)}pt`;
+      const u = i.direction;
+      let f = i.textAlign;
+      if (f === "start") f = u === "rtl" ? "right" : "left";
+      else if (f === "end") f = u === "rtl" ? "left" : "right";
+      else if (f === "-webkit-center") f = "center";
+      else if (f === "match-parent") f = "left";
+      const M = parseInt(i.fontWeight, 10) >= 600 ? "bold" : "normal";
+      const v = tt(i.color) || "#000000";
+      const T = i.textDecorationLine && i.textDecorationLine !== "none" ? `text-decoration:${i.textDecorationLine};` : "";
+      const F = `font-family:'${k(l)}';mso-ascii-font-family:'${k(l)}';mso-hansi-font-family:'${k(l)}';mso-bidi-font-family:'${k(l)}';`;
+      return `${F}font-size:${c}pt;mso-bidi-font-size:${c}pt;font-weight:${M};mso-bidi-font-weight:${M};font-style:${i.fontStyle};mso-bidi-font-style:${i.fontStyle};color:${v};line-height:${p};text-align:${f};direction:${u};${T}`;
     }
-    function U(t, e) {
-      const n = H.map((i) => {
-        const l = t[`border${i}Style`];
-        const r = l === "none" || l === "hidden" ? 0 : parseFloat(t[`border${i}Width`]) * e;
-        return { w: r, style: l, color: N(t[`border${i}Color`]) || "#000000" };
+    function L(i, s) {
+      const l = D.map((p) => {
+        const u = i[`border${p}Style`];
+        const f = u === "none" || u === "hidden" ? 0 : parseFloat(i[`border${p}Width`]) * s;
+        return { w: f, style: u, color: tt(i[`border${p}Color`]) || "#000000" };
       });
-      const o = H.map((i) => parseFloat(t[`padding${i}`]) * e);
-      return { b: n, p: o, bg: N(t.backgroundColor) };
+      const c = D.map((p) => parseFloat(i[`padding${p}`]) * s);
+      return { b: l, p: c, bg: tt(i.backgroundColor) };
     }
-    const Z = (t) => t.map((e, n) => e.w > 0.3 ? `border-${H[n].toLowerCase()}:${Math.max(0.5, L(e.w * R))}pt ${e.style === "dashed" || e.style === "dotted" || e.style === "double" ? e.style : "solid"} ${e.color};` : `border-${H[n].toLowerCase()}:none;`).join("");
-    const $t = (t) => `<tr style="height:${Math.max(1, L(t * R))}pt;"><td style="height:${Math.max(1, L(t * R))}pt;padding:0;border:none;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</td></tr>`;
-    const K = (t, e) => {
-      if (t.length === 1 && !(t[0].gap > 1.5)) return t[0].html;
-      const n = t.map((o) => (o.gap > 1.5 ? $t(o.gap) : "") + (o.html ? `<tr><td style="padding:0;border:none;vertical-align:top;">${o.html}</td></tr>` : "")).join("");
-      return `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(e)}" style="width:${E(e)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">${n}</table>`;
+    const z = (i) => i.map((s, l) => s.w > 0.3 ? `border-${D[l].toLowerCase()}:${Math.max(0.5, Z(s.w * R))}pt ${s.style === "dashed" || s.style === "dotted" || s.style === "double" ? s.style : "solid"} ${s.color};` : `border-${D[l].toLowerCase()}:none;`).join("");
+    const lt = (i) => `<tr style="height:${Math.max(1, Z(i * R))}pt;"><td style="height:${Math.max(1, Z(i * R))}pt;padding:0;border:none;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</td></tr>`;
+    const b = (i, s) => {
+      if (i.length === 1 && !(i[0].gap > 1.5)) return i[0].html;
+      const l = i.map((c) => (c.gap > 1.5 ? lt(c.gap) : "") + (c.html ? `<tr><td style="padding:0;border:none;vertical-align:top;">${c.html}</td></tr>` : "")).join("");
+      return `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(s)}" style="width:${x(s)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">${l}</table>`;
     };
-    const _ = (t, e) => {
-      const n = t.left - e.left, o = e.left + e.width - t.right;
-      if (n < 2 && o < 2) return "full";
-      if (Math.abs(n - o) < 3) return "center";
-      return n < o ? "left" : "right";
+    const h = (i, s) => {
+      const l = i.left - s.left, c = s.left + s.width - i.right;
+      if (l < 2 && c < 2) return "full";
+      if (Math.abs(l - c) < 3) return "center";
+      return l < c ? "left" : "right";
     };
-    const Y = (t, e) => `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(t)}" ${e && e !== "full" ? `align="${e}"` : ""} style="width:${E(t)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">`;
-    const dt = (t) => [...t.childNodes].some((e) => e.nodeType === 3 && /\S/.test(e.nodeValue));
-    function mt(t) {
-      if (t.nodeType === 3) return /\S/.test(t.nodeValue) ? "inline" : "ws";
-      if (t.nodeType !== 1) return "skip";
-      const e = t.tagName;
-      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|CANVAS|VIDEO|AUDIO|INPUT|BUTTON|SELECT|TEXTAREA)$/.test(e)) return "skip";
-      if (e === "BR") return "inline";
-      const n = g(t);
-      if (n.display === "none" || n.visibility === "hidden") return "skip";
-      if (n.position === "absolute" || n.position === "fixed") return "skip";
-      const o = t.getBoundingClientRect();
-      if ((e === "IMG" || e === "svg") && (o.width < 1 || o.height < 1)) return "skip";
-      if (e === "IMG" && t.classList.contains("math-formula-img") && n.display !== "block" && t.parentElement && dt(t.parentElement)) return "inline";
-      if (e === "IMG" || e === "svg") {
-        const i = t.parentElement;
-        if (n.display === "inline" && i && dt(i)) return "inline";
+    const j = (i, s) => `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(i)}" ${s && s !== "full" ? `align="${s}"` : ""} style="width:${x(i)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">`;
+    const S = (i) => [...i.childNodes].some((s) => s.nodeType === 3 && /\S/.test(s.nodeValue));
+    function N(i) {
+      if (i.nodeType === 3) return /\S/.test(i.nodeValue) ? "inline" : "ws";
+      if (i.nodeType !== 1) return "skip";
+      const s = i.tagName;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|CANVAS|VIDEO|AUDIO|INPUT|BUTTON|SELECT|TEXTAREA)$/.test(s)) return "skip";
+      if (s === "BR") return "inline";
+      const l = d(i);
+      if (l.display === "none" || l.visibility === "hidden") return "skip";
+      if (l.position === "absolute" || l.position === "fixed") return "skip";
+      const c = i.getBoundingClientRect();
+      if ((s === "IMG" || s === "svg") && (c.width < 1 || c.height < 1)) return "skip";
+      if (s === "IMG" && i.classList.contains("math-formula-img") && l.display !== "block" && i.parentElement && S(i.parentElement)) return "inline";
+      if (s === "IMG" || s === "svg") {
+        const p = i.parentElement;
+        if (l.display === "inline" && p && S(p)) return "inline";
         return "box";
       }
-      if (e === "MJX-CONTAINER") return n.display === "block" ? "box" : "inline";
-      if (n.display === "inline" || n.display === "contents") return "inline";
-      if (o.width < 0.5 && o.height < 0.5) return "skip";
+      if (s === "MJX-CONTAINER") return l.display === "block" ? "box" : "inline";
+      if (l.display === "inline" || l.display === "contents") return "inline";
+      if (c.width < 0.5 && c.height < 0.5) return "skip";
       return "box";
     }
-    function xt(t) {
-      const e = t.parentElement ? g(t.parentElement) : null;
-      const n = e ? e.whiteSpace : "normal";
-      let o = t.nodeValue;
-      if (/pre/.test(n)) {
-        o = F(o).replace(/\r?\n/g, "<br>").replace(/ {2,}/g, (i) => "&nbsp;".repeat(i.length));
+    function E(i) {
+      const s = i.parentElement ? d(i.parentElement) : null;
+      const l = s ? s.whiteSpace : "normal";
+      let c = i.nodeValue;
+      if (/pre/.test(l)) {
+        c = Q(c).replace(/\r?\n/g, "<br>").replace(/ {2,}/g, (p) => "&nbsp;".repeat(p.length));
       } else {
-        o = F(o.replace(/[ \t\r\n\f]+/g, " "));
+        c = Q(c.replace(/[ \t\r\n\f]+/g, " "));
       }
-      return o;
+      return c;
     }
-    function Mt(t, e) {
-      const n = t.tagName;
-      if (n === "BR") return "<br>";
-      if (n === "IMG") return Q(t, false);
-      if (n === "svg") return Q(t, false);
-      if (n === "MJX-CONTAINER") {
-        const p = t.querySelector("mjx-assistive-mml");
-        return F((p ? p.textContent : t.textContent) || "");
+    function W(i, s) {
+      const l = i.tagName;
+      if (l === "BR") return "<br>";
+      if (l === "IMG") return Y(i, false);
+      if (l === "svg") return Y(i, false);
+      if (l === "MJX-CONTAINER") {
+        const v = i.querySelector("mjx-assistive-mml");
+        return Q((v ? v.textContent : i.textContent) || "");
       }
-      const o = g(t);
-      const i = I(t);
-      const l = pt([...t.childNodes], o);
-      if (/^(B|STRONG)$/.test(n)) return `<b>${l}</b>`;
-      if (/^(I|EM)$/.test(n)) return `<i>${l}</i>`;
-      if (n === "U") return `<u>${l}</u>`;
-      if (n === "SUB") return `<sub>${l}</sub>`;
-      if (n === "SUP") return `<sup>${l}</sup>`;
-      const r = [];
-      if (o.color !== e.color) r.push(`color:${N(o.color) || "#000000"}`);
-      if (o.fontSize !== e.fontSize) {
-        const p = L(parseFloat(o.fontSize) * i * R);
-        r.push(`font-size:${p}pt`, `mso-bidi-font-size:${p}pt`);
+      const c = d(i);
+      const p = g(i);
+      const u = et([...i.childNodes], c);
+      if (/^(B|STRONG)$/.test(l)) return `<b>${u}</b>`;
+      if (/^(I|EM)$/.test(l)) return `<i>${u}</i>`;
+      if (l === "U") return `<u>${u}</u>`;
+      if (l === "SUB") return `<sub>${u}</sub>`;
+      if (l === "SUP") return `<sup>${u}</sup>`;
+      const f = [];
+      if (c.color !== s.color) f.push(`color:${tt(c.color) || "#000000"}`);
+      if (c.fontSize !== s.fontSize) {
+        const v = Z(parseFloat(c.fontSize) * p * R);
+        f.push(`font-size:${v}pt`, `mso-bidi-font-size:${v}pt`);
       }
-      if (o.fontWeight !== e.fontWeight) {
-        const p = parseInt(o.fontWeight, 10) >= 600 ? "bold" : "normal";
-        r.push(`font-weight:${p}`, `mso-bidi-font-weight:${p}`);
+      if (c.fontWeight !== s.fontWeight) {
+        const v = parseInt(c.fontWeight, 10) >= 600 ? "bold" : "normal";
+        f.push(`font-weight:${v}`, `mso-bidi-font-weight:${v}`);
       }
-      if (o.fontStyle !== e.fontStyle) r.push(`font-style:${o.fontStyle}`);
-      if (o.fontFamily !== e.fontFamily) {
-        const p = q(o.fontFamily);
-        r.push(`font-family:'${A(p)}'`, `mso-ascii-font-family:'${A(p)}'`, `mso-bidi-font-family:'${A(p)}'`);
+      if (c.fontStyle !== s.fontStyle) f.push(`font-style:${c.fontStyle}`);
+      if (c.fontFamily !== s.fontFamily) {
+        const v = ht(c.fontFamily);
+        f.push(`font-family:'${k(v)}'`, `mso-ascii-font-family:'${k(v)}'`, `mso-bidi-font-family:'${k(v)}'`);
       }
-      if (o.textDecorationLine !== e.textDecorationLine && o.textDecorationLine !== "none") r.push(`text-decoration:${o.textDecorationLine}`);
-      const b = N(o.backgroundColor);
-      if (b) r.push(`background:${b}`);
-      return r.length ? `<span style="${r.join(";")};">${l}</span>` : l;
+      if (c.textDecorationLine !== s.textDecorationLine && c.textDecorationLine !== "none") f.push(`text-decoration:${c.textDecorationLine}`);
+      const M = tt(c.backgroundColor);
+      if (M) f.push(`background:${M}`);
+      return f.length ? `<span style="${f.join(";")};">${u}</span>` : u;
     }
-    function pt(t, e) {
-      return t.map((n) => {
-        const o = mt(n);
-        if (o === "inline" || o === "ws") return n.nodeType === 3 ? xt(n) : Mt(n, e);
-        if (o === "box") return Et(n);
+    function et(i, s) {
+      return i.map((l) => {
+        const c = N(l);
+        if (c === "inline" || c === "ws") return l.nodeType === 3 ? E(l) : W(l, s);
+        if (c === "box") return _(l);
         return "";
       }).join("");
     }
-    function Et(t) {
-      const e = t.getBoundingClientRect();
-      return tt(t, { content: { left: e.left, top: e.top, width: e.width } });
+    function _(i) {
+      const s = i.getBoundingClientRect();
+      return rt(i, { content: { left: s.left, top: s.top, width: s.width } });
     }
-    function Q(t, e, n) {
-      const o = t.getBoundingClientRect();
-      let i;
-      if (t.tagName === "svg") i = D.get(t);
-      else i = t.currentSrc || t.getAttribute("src");
-      if (!i) return "";
-      const l = P(i);
-      const r = `<img src="${A(l)}" width="${Math.round(o.width)}" height="${Math.round(o.height)}" alt="" style="width:${E(o.width)};height:${E(o.height)};">`;
-      if (!e || !n) return r;
-      const b = _(o, n.content);
-      return b === "full" ? `<div style="margin:0;">${r}</div>` : `<div style="margin:0;text-align:${b};">${r}</div>`;
+    function Y(i, s, l) {
+      const c = i.getBoundingClientRect();
+      let p;
+      if (i.tagName === "svg") p = w.get(i);
+      else p = i.currentSrc || i.getAttribute("src");
+      if (!p) return "";
+      const u = $(p);
+      const f = `<img src="${k(u)}" width="${Math.round(c.width)}" height="${Math.round(c.height)}" alt="" style="width:${x(c.width)};height:${x(c.height)};">`;
+      if (!s || !l) return f;
+      const M = h(c, l.content);
+      return M === "full" ? `<div style="margin:0;">${f}</div>` : `<div style="margin:0;text-align:${M};">${f}</div>`;
     }
-    function Ct(t, e) {
-      const n = t.getBoundingClientRect(), o = I(t);
-      const i = 28 * o;
-      const l = Math.max(1, Math.round(n.height / i));
-      const r = Array.from({ length: l }, () => `<tr style="height:${E(i)};"><td style="height:${E(i)};padding:0;border:none;border-bottom:0.75pt solid #cbd8de;">&nbsp;</td></tr>`).join("");
-      return `${Y(Math.min(n.width, e.content.width), _(n, e.content))}${r}</table>`;
+    function ft(i, s) {
+      const l = i.getBoundingClientRect(), c = g(i);
+      const p = 28 * c;
+      const u = Math.max(1, Math.round(l.height / p));
+      const f = Math.max(0.5, Math.min(2.5, Number(document.getElementById("examAnswerLineWidth")?.value) || 1));
+      const M = Array.from({ length: u }, () => `<tr style="height:${x(p)};"><td style="height:${x(p)};padding:0;border:none;border-bottom:${Z(f)}pt dotted #777;">&nbsp;</td></tr>`).join("");
+      return `${j(Math.min(l.width, s.content.width), h(l, s.content))}${M}</table>`;
     }
-    function St(t, e) {
-      const n = g(t), o = I(t), i = t.getBoundingClientRect();
-      const l = [...t.rows].filter((w) => g(w).display !== "none");
-      const r = /* @__PURE__ */ new Set([Math.round(i.left * 10) / 10, Math.round(i.right * 10) / 10]);
-      l.forEach((w) => [...w.cells].forEach((T) => {
-        const z = T.getBoundingClientRect();
-        r.add(Math.round(z.left * 10) / 10);
-        r.add(Math.round(z.right * 10) / 10);
+    function ct(i, s) {
+      const l = d(i), c = g(i), p = i.getBoundingClientRect();
+      const u = [...i.rows].filter((C) => d(C).display !== "none");
+      const f = /* @__PURE__ */ new Set([Math.round(p.left * 10) / 10, Math.round(p.right * 10) / 10]);
+      u.forEach((C) => [...C.cells].forEach((V) => {
+        const ot = V.getBoundingClientRect();
+        f.add(Math.round(ot.left * 10) / 10);
+        f.add(Math.round(ot.right * 10) / 10);
       }));
-      const b = [...r].sort((w, T) => w - T).filter((w, T, z) => T === 0 || w - z[T - 1] > 1.5);
-      const p = [];
-      for (let w = 1; w < b.length; w++) p.push(b[w] - b[w - 1]);
-      const u = p.map((w) => `<col width="${Math.round(w)}" style="width:${E(w)};">`).join("");
-      const $ = n.borderCollapse === "collapse";
-      const y = $ ? 0 : parseFloat(n.borderSpacing) * o * R;
-      const x = N(n.backgroundColor);
-      let S = "";
-      l.forEach((w) => {
-        const T = w.getBoundingClientRect();
-        const z = [...w.cells].filter((B) => g(B).display !== "none").sort((B, O) => B.getBoundingClientRect().left - O.getBoundingClientRect().left);
-        const Lt = z.map((B) => {
-          const O = g(B), ut = I(B), j = B.getBoundingClientRect(), v = U(O, ut);
-          const At = Math.max(1, b.filter((W) => W > j.left + 1 && W < j.right - 1).length + 1 - 0);
-          const Nt = Math.max(1, b.filter((W) => W >= j.left - 1 && W <= j.right + 1).length - 1);
-          void At;
-          const kt = { left: j.left + v.b[3].w + v.p[3], top: j.top + v.b[0].w + v.p[0], width: Math.max(1, j.width - v.b[1].w - v.b[3].w - v.p[1] - v.p[3]) };
-          const zt = et(B, { content: kt }) || '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
-          const jt = { middle: "middle", bottom: "bottom" }[O.verticalAlign] || "top";
-          const ft = v.bg || x;
-          return `<td width="${Math.round(j.width)}" colspan="${Nt}" ${B.rowSpan > 1 ? `rowspan="${B.rowSpan}"` : ""} dir="${O.direction}" style="box-sizing:border-box;${X(O, ut)}${ft ? `background:${ft};` : ""}${Z(v.b)}padding:${v.p.map((W) => E(W)).join(" ")};vertical-align:${jt};">${zt}</td>`;
+      const M = [...f].sort((C, V) => C - V).filter((C, V, ot) => V === 0 || C - ot[V - 1] > 1.5);
+      const v = [];
+      for (let C = 1; C < M.length; C++) v.push(M[C] - M[C - 1]);
+      const T = v.map((C) => `<col width="${Math.round(C)}" style="width:${x(C)};">`).join("");
+      const F = l.borderCollapse === "collapse";
+      const B = F ? 0 : parseFloat(l.borderSpacing) * c * R;
+      const I = tt(l.backgroundColor);
+      let H = "";
+      u.forEach((C) => {
+        const V = C.getBoundingClientRect();
+        const ot = [...C.cells].filter((J) => d(J).display !== "none").sort((J, pt) => J.getBoundingClientRect().left - pt.getBoundingClientRect().left);
+        const ce = ot.map((J) => {
+          const pt = d(J), Ot = g(J), it = J.getBoundingClientRect(), X = L(pt, Ot);
+          const de = Math.max(1, M.filter((st) => st > it.left + 1 && st < it.right - 1).length + 1 - 0);
+          const pe = Math.max(1, M.filter((st) => st >= it.left - 1 && st <= it.right + 1).length - 1);
+          void de;
+          const me = { left: it.left + X.b[3].w + X.p[3], top: it.top + X.b[0].w + X.p[0], width: Math.max(1, it.width - X.b[1].w - X.b[3].w - X.p[1] - X.p[3]) };
+          const fe = G(J, { content: me }) || '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
+          const ue = { middle: "middle", bottom: "bottom" }[pt.verticalAlign] || "top";
+          const _t = X.bg || I;
+          return `<td width="${Math.round(it.width)}" colspan="${pe}" ${J.rowSpan > 1 ? `rowspan="${J.rowSpan}"` : ""} dir="${pt.direction}" style="box-sizing:border-box;${A(pt, Ot)}${_t ? `background:${_t};` : ""}${z(X.b)}padding:${X.p.map((st) => x(st)).join(" ")};vertical-align:${ue};">${fe}</td>`;
         }).join("");
-        S += `<tr style="height:${E(T.height)};${T.height * R < 250 ? "page-break-inside:avoid;" : ""}">${Lt}</tr>`;
+        H += `<tr style="height:${x(V.height)};${V.height * R < 250 ? "page-break-inside:avoid;" : ""}">${ce}</tr>`;
       });
-      const m = U(n, o);
-      const f = $ ? "" : `border-spacing:${L(y)}pt;`;
-      return `<table dir="ltr" cellpadding="0" cellspacing="${$ ? 0 : Math.round(y)}" ${_(i, e.content) !== "full" ? `align="${_(i, e.content)}"` : ""} width="${Math.round(i.width)}" style="width:${E(i.width)};border-collapse:${$ ? "collapse" : "separate"};${f}table-layout:fixed;${Z(m.b)}"><colgroup>${u}</colgroup>${S}</table>`;
+      const y = L(l, c);
+      const P = F ? "" : `border-spacing:${Z(B)}pt;`;
+      return `<table dir="ltr" cellpadding="0" cellspacing="${F ? 0 : Math.round(B)}" ${h(p, s.content) !== "full" ? `align="${h(p, s.content)}"` : ""} width="${Math.round(p.width)}" style="width:${x(p.width)};border-collapse:${F ? "collapse" : "separate"};${P}table-layout:fixed;${z(y.b)}"><colgroup>${T}</colgroup>${H}</table>`;
     }
-    function Tt(t, e) {
-      const n = g(t), o = I(t), i = t.getBoundingClientRect(), l = U(n, o);
-      const r = l.b.map((f) => f.w);
-      const b = {
-        left: i.left + r[3] + l.p[3],
-        top: i.top + r[0] + l.p[0],
-        width: Math.max(1, i.width - r[1] - r[3] - l.p[1] - l.p[3])
+    function yt(i, s) {
+      const l = d(i), c = g(i), p = i.getBoundingClientRect(), u = L(l, c);
+      const f = u.b.map((P) => P.w);
+      const M = {
+        left: p.left + f[3] + u.p[3],
+        top: p.top + f[0] + u.p[0],
+        width: Math.max(1, p.width - f[1] - f[3] - u.p[1] - u.p[3])
       };
-      let p = et(t, { content: b });
-      if (/^LI$/.test(t.tagName)) {
-        const f = t.parentElement;
-        const w = f ? [...f.children].filter((z) => z.tagName === "LI").indexOf(t) + 1 : 1;
-        const T = f && f.tagName === "OL" ? `${w}. ` : "\u2022 ";
-        p = F(T) + p;
+      let v = G(i, { content: M });
+      if (/^LI$/.test(i.tagName)) {
+        const P = i.parentElement;
+        const C = P ? [...P.children].filter((ot) => ot.tagName === "LI").indexOf(i) + 1 : 1;
+        const V = P && P.tagName === "OL" ? `${C}. ` : "\u2022 ";
+        v = Q(V) + v;
       }
-      const u = r.some((f) => f > 0.3);
-      const $ = l.p.some((f) => f >= 3);
-      const y = i.width < e.content.width - 3;
-      const x = X(n, o);
-      if (!(u || l.bg || $ || y)) {
-        if (!p) return i.height > 2 ? K([{ gap: i.height, html: "" }], Math.min(i.width, e.content.width)) : "";
-        return `<div dir="${n.direction}" style="margin:0;${x}">${p}</div>`;
+      const T = f.some((P) => P > 0.3);
+      const F = u.p.some((P) => P >= 3);
+      const B = p.width < s.content.width - 3;
+      const I = A(l, c);
+      if (!(T || u.bg || F || B)) {
+        if (!v) return p.height > 2 ? b([{ gap: p.height, html: "" }], Math.min(p.width, s.content.width)) : "";
+        return `<div dir="${l.direction}" style="margin:0;${I}">${v}</div>`;
       }
-      const S = _(i, e.content);
-      const m = Math.min(i.width, e.content.width);
-      if (!p) p = '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
-      return `${Y(m, S)}<tr style="height:${E(i.height)};${i.height * R < 250 ? "page-break-inside:avoid;" : ""}"><td width="${Math.round(m)}" dir="${n.direction}" style="box-sizing:border-box;${x}${l.bg ? `background:${l.bg};` : ""}${Z(l.b)}padding:${l.p.map((f) => E(f)).join(" ")};vertical-align:top;">${p}</td></tr></table>`;
+      const H = h(p, s.content);
+      const y = Math.min(p.width, s.content.width);
+      if (!v) v = '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
+      return `${j(y, H)}<tr style="height:${x(p.height)};${p.height * R < 250 ? "page-break-inside:avoid;" : ""}"><td width="${Math.round(y)}" dir="${l.direction}" style="box-sizing:border-box;${I}${u.bg ? `background:${u.bg};` : ""}${z(u.b)}padding:${u.p.map((P) => x(P)).join(" ")};vertical-align:top;">${v}</td></tr></table>`;
     }
-    function tt(t, e) {
-      const n = t.tagName;
-      if (n === "IMG" || n === "svg") return Q(t, true, e);
-      if (n === "TABLE") return St(t, e);
-      if (n === "HR") return "";
-      if (t.classList && t.classList.contains("answer-lines")) return Ct(t, e);
-      if (n === "MJX-CONTAINER") {
-        const o = t.querySelector("mjx-assistive-mml");
-        return `<div style="margin:0;text-align:center;">${F((o ? o.textContent : t.textContent) || "")}</div>`;
+    function rt(i, s) {
+      const l = i.tagName;
+      if (l === "IMG" || l === "svg") return Y(i, true, s);
+      if (l === "TABLE") return ct(i, s);
+      if (l === "HR") return "";
+      if (i.classList && i.classList.contains("answer-lines")) return ft(i, s);
+      if (l === "MJX-CONTAINER") {
+        const c = i.querySelector("mjx-assistive-mml");
+        return `<div style="margin:0;text-align:center;">${Q((c ? c.textContent : i.textContent) || "")}</div>`;
       }
-      return Tt(t, e);
+      return yt(i, s);
     }
-    function vt(t, e) {
-      t.sort((m, f) => m.r.left - f.r.left);
-      const n = e.content;
-      const o = [];
-      const i = t[0].r;
-      if (i.left - n.left > 2) o.push({ w: i.left - n.left });
-      t.forEach((m, f) => {
-        if (f > 0) {
-          const w = m.r.left - t[f - 1].r.right;
-          if (w > 2) o.push({ w });
+    function Pt(i, s) {
+      i.sort((y, P) => y.r.left - P.r.left);
+      const l = s.content;
+      const c = [];
+      const p = i[0].r;
+      if (p.left - l.left > 2) c.push({ w: p.left - l.left });
+      i.forEach((y, P) => {
+        if (P > 0) {
+          const C = y.r.left - i[P - 1].r.right;
+          if (C > 2) c.push({ w: C });
         }
-        o.push({ w: m.r.width, it: m });
+        c.push({ w: y.r.width, it: y });
       });
-      const l = t[t.length - 1].r;
-      const r = n.left + n.width - l.right;
-      if (r > 2) o.push({ w: r });
-      const b = o.reduce((m, f) => m + f.w, 0) || 1;
-      const p = Math.min(...t.map((m) => m.r.top));
-      const u = Math.max(...t.map((m) => m.r.bottom));
-      const $ = (p + u) / 2;
-      const y = t.every((m) => Math.abs((m.r.top + m.r.bottom) / 2 - $) <= 2.5) && t.some((m) => Math.abs(m.r.top - p) > 2.5);
-      const x = o.map((m) => `<col width="${Math.round(m.w)}" style="width:${E(m.w)};">`).join("");
-      void b;
-      const S = o.map((m) => {
-        if (!m.it) return `<td width="${Math.round(m.w)}" style="padding:0;border:none;">&nbsp;</td>`;
-        const f = y ? 0 : m.it.r.top - p;
-        const w = K([{ gap: f, html: tt(m.it.el, { content: { left: m.it.r.left, top: m.it.r.top, width: m.it.r.width } }) }], m.it.r.width);
-        return `<td width="${Math.round(m.w)}" style="padding:0;border:none;vertical-align:${y ? "middle" : "top"};">${w}</td>`;
+      const u = i[i.length - 1].r;
+      const f = l.left + l.width - u.right;
+      if (f > 2) c.push({ w: f });
+      const M = c.reduce((y, P) => y + P.w, 0) || 1;
+      const v = Math.min(...i.map((y) => y.r.top));
+      const T = Math.max(...i.map((y) => y.r.bottom));
+      const F = (v + T) / 2;
+      const B = i.every((y) => Math.abs((y.r.top + y.r.bottom) / 2 - F) <= 2.5) && i.some((y) => Math.abs(y.r.top - v) > 2.5);
+      const I = c.map((y) => `<col width="${Math.round(y.w)}" style="width:${x(y.w)};">`).join("");
+      void M;
+      const H = c.map((y) => {
+        if (!y.it) return `<td width="${Math.round(y.w)}" style="padding:0;border:none;">&nbsp;</td>`;
+        const P = B ? 0 : y.it.r.top - v;
+        const C = b([{ gap: P, html: rt(y.it.el, { content: { left: y.it.r.left, top: y.it.r.top, width: y.it.r.width } }) }], y.it.r.width);
+        return `<td width="${Math.round(y.w)}" style="padding:0;border:none;vertical-align:${B ? "middle" : "top"};">${C}</td>`;
       }).join("");
-      return `${Y(n.width, "full")}<colgroup>${x}</colgroup><tr>${S}</tr></table>`;
+      return `${j(l.width, "full")}<colgroup>${I}</colgroup><tr>${H}</tr></table>`;
     }
-    function et(t, e) {
-      const n = [...t.childNodes];
-      const o = [];
-      let i = null;
-      for (const u of n) {
-        const $ = mt(u);
-        if ($ === "skip") continue;
-        if ($ === "box") {
-          i = null;
-          const y = u.getBoundingClientRect();
-          const x = o[o.length - 1];
-          if (x && x.type === "row" && y.top < x.bottom - 1.5) {
-            x.items.push({ el: u, r: y });
-            x.bottom = Math.max(x.bottom, y.bottom);
-          } else o.push({ type: "row", items: [{ el: u, r: y }], top: y.top, bottom: y.bottom });
+    function G(i, s) {
+      const l = [...i.childNodes];
+      const c = [];
+      let p = null;
+      for (const T of l) {
+        const F = N(T);
+        if (F === "skip") continue;
+        if (F === "box") {
+          p = null;
+          const B = T.getBoundingClientRect();
+          const I = c[c.length - 1];
+          if (I && I.type === "row" && B.top < I.bottom - 1.5) {
+            I.items.push({ el: T, r: B });
+            I.bottom = Math.max(I.bottom, B.bottom);
+          } else c.push({ type: "row", items: [{ el: T, r: B }], top: B.top, bottom: B.bottom });
         } else {
-          if (!i) {
-            i = { type: "run", nodes: [] };
-            o.push(i);
+          if (!p) {
+            p = { type: "run", nodes: [] };
+            c.push(p);
           }
-          i.nodes.push(u);
+          p.nodes.push(T);
         }
       }
-      const l = g(t);
-      let r = e.content.top;
-      const b = [];
-      const p = o.some((u) => u.type === "row");
-      o.forEach((u) => {
-        if (u.type === "run") {
-          const $ = pt(u.nodes, l);
-          if (!/\S/.test($.replace(/<[^>]+>|&nbsp;/g, "")) && !/<img|<br/.test($)) return;
-          let y = 0;
-          if (p) {
+      const u = d(i);
+      let f = s.content.top;
+      const M = [];
+      const v = c.some((T) => T.type === "row");
+      c.forEach((T) => {
+        if (T.type === "run") {
+          const F = et(T.nodes, u);
+          if (!/\S/.test(F.replace(/<[^>]+>|&nbsp;/g, "")) && !/<img|<br/.test(F)) return;
+          let B = 0;
+          if (v) {
             try {
-              const x = d.createRange();
-              x.setStartBefore(u.nodes[0]);
-              x.setEndAfter(u.nodes[u.nodes.length - 1]);
-              const S = x.getBoundingClientRect();
-              if (S.height > 0) {
-                const m = parseFloat(l.lineHeight) || parseFloat(l.fontSize) * 1.4;
-                const f = Math.max(0, (m - S.height) / 2);
-                y = S.top - r - f;
-                r = S.bottom + f;
+              const I = t.createRange();
+              I.setStartBefore(T.nodes[0]);
+              I.setEndAfter(T.nodes[T.nodes.length - 1]);
+              const H = I.getBoundingClientRect();
+              if (H.height > 0) {
+                const y = parseFloat(u.lineHeight) || parseFloat(u.fontSize) * 1.4;
+                const P = Math.max(0, (y - H.height) / 2);
+                B = H.top - f - P;
+                f = H.bottom + P;
               }
-            } catch (x) {
+            } catch (I) {
             }
           }
-          b.push({ gap: y, html: `<div dir="${l.direction}" style="margin:0;${X(l, I(t))}">${$.replace(/^ +| +$/g, "")}</div>` });
+          M.push({ gap: B, html: `<div dir="${u.direction}" style="margin:0;${A(u, g(i))}">${F.replace(/^ +| +$/g, "")}</div>` });
         } else {
-          const $ = u.top - r;
-          const y = u.items.length === 1 ? tt(u.items[0].el, { content: e.content }) : vt(u.items, e);
-          if (y) b.push({ gap: $, html: y });
-          r = u.bottom;
+          const F = T.top - f;
+          const B = T.items.length === 1 ? rt(T.items[0].el, { content: s.content }) : Pt(T.items, s);
+          if (B) M.push({ gap: F, html: B });
+          f = T.bottom;
         }
       });
-      if (!b.length) return "";
-      return K(b, e.content.width);
+      if (!M.length) return "";
+      return b(M, s.content.width);
     }
-    const ht = g(s), Rt = I(s), nt = s.getBoundingClientRect(), k = U(ht, Rt);
-    const Ft = s.id === "dailyExamPrintCopies";
-    const Bt = {
-      left: nt.left + k.b[3].w + k.p[3],
-      top: nt.top + k.b[0].w + k.p[0],
-      width: Math.max(1, nt.width - k.b[1].w - k.b[3].w - k.p[1] - k.p[3])
+    const ut = d(o), St = g(o), wt = o.getBoundingClientRect(), q = L(ut, St);
+    const dt = o.id === "dailyExamPrintCopies";
+    const U = {
+      left: wt.left + q.b[3].w + q.p[3],
+      top: wt.top + q.b[0].w + q.p[0],
+      width: Math.max(1, wt.width - q.b[1].w - q.b[3].w - q.p[1] - q.p[3])
     };
-    const It = et(s, { content: Bt });
+    const nt = G(o, { content: U });
+    const Wt = typeof readPageMargins === "function" ? readPageMargins() : { right: 1, left: 1 };
     return {
-      html: It,
-      images: h,
-      marginMm: 5,
-      dir: ht.direction
+      html: nt,
+      images: r,
+      margins: { top: 1, right: Wt.right, bottom: 1, left: Wt.left },
+      dir: ut.direction
     };
   }
-  const bt = (s) => {
-    const c = new TextEncoder().encode(s);
-    let a = "";
-    for (let d = 0; d < c.length; d += 32768) a += String.fromCharCode.apply(null, c.subarray(d, d + 32768));
-    return btoa(a);
+  const Vt = (o) => {
+    const e = new TextEncoder().encode(o);
+    let n = "";
+    for (let t = 0; t < e.length; t += 32768) n += String.fromCharCode.apply(null, e.subarray(t, t + 32768));
+    return btoa(n);
   };
-  const lt = (s) => (s.match(/.{1,76}/g) || []).join("\r\n");
-  function wt(s, c, a) {
-    const d = Math.round(s.marginMm * 10) / 10;
+  const It = (o) => (o.match(/.{1,76}/g) || []).join("\r\n");
+  function Xt(o, e, n) {
+    const t = o.margins || { top: 1, right: 1, bottom: 1, left: 1 };
+    const r = (a) => Math.round(a * 10) / 10;
     return `<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-<head><meta charset="utf-8"><title>${F(c)}</title>
+<head><meta charset="utf-8"><title>${Q(e)}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
 <style>
-@page WordSection1 { size: 210mm 297mm; margin: ${d}mm ${d}mm ${d}mm ${d}mm; mso-page-orientation: portrait; }
+@page WordSection1 { size: 210mm 297mm; margin: ${r(t.top)}mm ${r(t.right)}mm ${r(t.bottom)}mm ${r(t.left)}mm; mso-page-orientation: portrait; }
 div.WordSection1 { page: WordSection1; }
 body { margin: 0; }
 p, div { margin: 0; }
 table { border-collapse: collapse; mso-table-lspace: 0; mso-table-rspace: 0; }
 td { mso-padding-alt: 0 0 0 0; }
 </style></head>
-<body lang="${a}" dir="${s.dir}"><div class="WordSection1">${s.html}</div></body></html>`;
+<body lang="${n}" dir="${o.dir}"><div class="WordSection1">${o.html}</div></body></html>`;
   }
-  function yt(s, c) {
-    const a = "----=_NextPart_ExamBuilder_" + Date.now().toString(36);
-    const d = [
+  function Gt(o, e) {
+    const n = "----=_NextPart_ExamBuilder_" + Date.now().toString(36);
+    const t = [
       "MIME-Version: 1.0",
-      `Content-Type: multipart/related; boundary="${a}"; type="text/html"`,
+      `Content-Type: multipart/related; boundary="${n}"; type="text/html"`,
       "",
       "This document is a Single File Web Page (MHTML).",
       "",
-      `--${a}`,
+      `--${n}`,
       "Content-Location: file:///C:/ExamBuilder/document.htm",
       "Content-Transfer-Encoding: base64",
       'Content-Type: text/html; charset="utf-8"',
       "",
-      lt(bt(s)),
+      It(Vt(o)),
       ""
     ];
-    c.forEach((h) => {
-      d.push(`--${a}`, `Content-Location: file:///C:/ExamBuilder/${h.name}`, "Content-Transfer-Encoding: base64", `Content-Type: ${h.mime}`, "", lt(h.base64), "");
+    e.forEach((r) => {
+      t.push(`--${n}`, `Content-Location: file:///C:/ExamBuilder/${r.name}`, "Content-Transfer-Encoding: base64", `Content-Type: ${r.mime}`, "", It(r.base64), "");
     });
-    d.push(`--${a}--`, "");
-    return d.join("\r\n");
+    t.push(`--${n}--`, "");
+    return t.join("\r\n");
   }
-  async function ct(s) {
-    const c = document.getElementById("examKindInput")?.value === "daily";
-    try {
-      for (let g = 0; g < 20 && !window.MathJax?.typesetPromise; g++) await it(50);
-      if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([document.querySelector(".paper-page")]);
-    } catch (g) {
+  const qt = 20;
+  const Jt = 9525;
+  const gt = (o) => Math.max(0, Math.round(o * 56.6929));
+  const at = (o) => Math.max(0, Math.round(o * qt));
+  const bt = (o) => Math.max(0, Math.round(o * 15));
+  const Rt = (o) => Math.max(0, Math.round(o * Jt));
+  const Zt = (() => {
+    const o = new Uint32Array(256);
+    for (let e = 0; e < 256; e++) {
+      let n = e;
+      for (let t = 0; t < 8; t++) n = n & 1 ? 3988292384 ^ n >>> 1 : n >>> 1;
+      o[e] = n >>> 0;
     }
-    const a = c && typeof prepareDailyExamModelCopies === "function" ? prepareDailyExamModelCopies() : null;
-    const d = c ? document.getElementById("dailyExamPrintCopies") : document.querySelector(".paper-page");
+    return o;
+  })();
+  function Kt(o) {
+    let e = 4294967295;
+    for (let n = 0; n < o.length; n++) e = Zt[(e ^ o[n]) & 255] ^ e >>> 8;
+    return (e ^ 4294967295) >>> 0;
+  }
+  function Yt(o) {
+    const e = o.reduce((r, a) => r + a.length, 0);
+    const n = new Uint8Array(e);
+    let t = 0;
+    for (const r of o) {
+      n.set(r, t);
+      t += r.length;
+    }
+    return n;
+  }
+  async function Qt(o) {
+    const e = new TextEncoder();
+    const n = typeof CompressionStream === "function";
+    const t = [];
+    const r = [];
+    let a = 0;
+    for (const w of o) {
+      const m = e.encode(w.name);
+      let g = w.data, x = 0;
+      if (n && w.data.length > 0) {
+        try {
+          const L = new CompressionStream("deflate-raw");
+          const z = new Uint8Array(await new Response(new Blob([w.data]).stream().pipeThrough(L)).arrayBuffer());
+          if (z.length < w.data.length) {
+            g = z;
+            x = 8;
+          }
+        } catch (L) {
+        }
+      }
+      const D = Kt(w.data);
+      const A = new DataView(new ArrayBuffer(30));
+      A.setUint32(0, 67324752, true);
+      A.setUint16(4, 20, true);
+      A.setUint16(6, 2048, true);
+      A.setUint16(8, x, true);
+      A.setUint16(10, 0, true);
+      A.setUint16(12, 33, true);
+      A.setUint32(14, D, true);
+      A.setUint32(18, g.length, true);
+      A.setUint32(22, w.data.length, true);
+      A.setUint16(26, m.length, true);
+      A.setUint16(28, 0, true);
+      r.push(new Uint8Array(A.buffer), m, g);
+      t.push({ nameBytes: m, crc: D, method: x, csize: g.length, usize: w.data.length, offset: a });
+      a += 30 + m.length + g.length;
+    }
+    const d = a;
+    for (const w of t) {
+      const m = new DataView(new ArrayBuffer(46));
+      m.setUint32(0, 33639248, true);
+      m.setUint16(4, 20, true);
+      m.setUint16(6, 20, true);
+      m.setUint16(8, 2048, true);
+      m.setUint16(10, w.method, true);
+      m.setUint16(12, 0, true);
+      m.setUint16(14, 33, true);
+      m.setUint32(16, w.crc, true);
+      m.setUint32(20, w.csize, true);
+      m.setUint32(24, w.usize, true);
+      m.setUint16(28, w.nameBytes.length, true);
+      m.setUint16(30, 0, true);
+      m.setUint16(32, 0, true);
+      m.setUint16(34, 0, true);
+      m.setUint16(36, 0, true);
+      m.setUint32(38, 0, true);
+      m.setUint32(42, w.offset, true);
+      r.push(new Uint8Array(m.buffer), w.nameBytes);
+      a += 46 + w.nameBytes.length;
+    }
+    const $ = new DataView(new ArrayBuffer(22));
+    $.setUint32(0, 101010256, true);
+    $.setUint16(4, 0, true);
+    $.setUint16(6, 0, true);
+    $.setUint16(8, t.length, true);
+    $.setUint16(10, t.length, true);
+    $.setUint32(12, a - d, true);
+    $.setUint32(16, d, true);
+    $.setUint16(20, 0, true);
+    r.push(new Uint8Array($.buffer));
+    return new Blob([Yt(r)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  }
+  function K(o) {
+    const e = {};
+    if (!o) return e;
+    for (const n of String(o).split(";")) {
+      const t = n.indexOf(":");
+      if (t < 0) continue;
+      e[n.slice(0, t).trim().toLowerCase()] = n.slice(t + 1).trim();
+    }
+    return e;
+  }
+  function O(o) {
+    if (o == null) return null;
+    const e = /^(-?[\d.]+)\s*(pt|px|mm|cm|in|%)?/.exec(String(o).trim());
+    if (!e) return null;
+    const n = parseFloat(e[1]);
+    const t = e[2] || "pt";
+    if (t === "px") return n * R;
+    if (t === "mm") return n * 2.83465;
+    if (t === "cm") return n * 28.3465;
+    if (t === "in") return n * 72;
+    if (t === "%") return null;
+    return n;
+  }
+  function mt(o) {
+    if (!o) return null;
+    const e = /#([0-9a-f]{6}|[0-9a-f]{3})/i.exec(o);
+    if (!e) return null;
+    let n = e[1];
+    if (n.length === 3) n = n.split("").map((t) => t + t).join("");
+    return n.toUpperCase();
+  }
+  function Ut(o) {
+    if (o == null) return null;
+    const e = String(o).trim().toLowerCase();
+    if (e === "none" || e === "hidden" || e === "0" || e === "0pt") return { style: "nil", w: 0, color: null };
+    let n = null, t = "single", r = null;
+    for (const a of e.split(/\s+/)) {
+      if (/^[\d.]+(pt|px|mm|cm|in)?$/.test(a)) n = O(a);
+      else if (/^(solid|dashed|dotted|double)$/.test(a)) t = a;
+      else {
+        const d = mt(a);
+        if (d) r = d;
+      }
+    }
+    if (n === null) n = 0.75;
+    if (n <= 0) return { style: "nil", w: 0, color: null };
+    return { style: t === "solid" ? "single" : t, w: n, color: r || "000000" };
+  }
+  function zt(o) {
+    const e = { top: null, right: null, bottom: null, left: null };
+    const n = o["border"];
+    if (n) {
+      const t = Ut(n);
+      for (const r of ["top", "right", "bottom", "left"]) e[r] = t;
+    }
+    for (const t of ["top", "right", "bottom", "left"]) {
+      const r = o["border-" + t];
+      if (r !== void 0) e[t] = Ut(r);
+    }
+    return e;
+  }
+  function te(o) {
+    const e = [0, 0, 0, 0];
+    const n = o["padding"];
+    if (n) {
+      const t = n.split(/\s+/).map((r) => O(r) || 0);
+      if (t.length === 1) {
+        e[0] = e[1] = e[2] = e[3] = t[0];
+      } else if (t.length === 2) {
+        e[0] = e[2] = t[0];
+        e[1] = e[3] = t[1];
+      } else if (t.length === 3) {
+        e[0] = t[0];
+        e[1] = e[3] = t[1];
+        e[2] = t[2];
+      } else if (t.length >= 4) {
+        e[0] = t[0];
+        e[1] = t[1];
+        e[2] = t[2];
+        e[3] = t[3];
+      }
+    }
+    ["top", "right", "bottom", "left"].forEach((t, r) => {
+      const a = o["padding-" + t];
+      if (a !== void 0) e[r] = O(a) || 0;
+    });
+    return e;
+  }
+  function Nt(o) {
+    const e = o["font-family"] || o["mso-bidi-font-family"] || "";
+    const n = e.split(",")[0].trim().replace(/^["']|["']$/g, "");
+    return n || null;
+  }
+  function ee(o) {
+    const e = [];
+    if (o.font) {
+      const n = k(o.font);
+      e.push(`<w:rFonts w:ascii="${n}" w:hAnsi="${n}" w:eastAsia="${n}" w:cs="${n}"/>`);
+    }
+    if (o.bold) e.push("<w:b/><w:bCs/>");
+    if (o.italic) e.push("<w:i/><w:iCs/>");
+    if (o.underline) e.push('<w:u w:val="single"/>');
+    if (o.sub) e.push('<w:vertAlign w:val="subscript"/>');
+    if (o.sup) e.push('<w:vertAlign w:val="superscript"/>');
+    if (o.color) e.push(`<w:color w:val="${o.color}"/>`);
+    if (o.sizePt) {
+      const n = Math.max(2, Math.round(o.sizePt * 2));
+      e.push(`<w:sz w:val="${n}"/><w:szCs w:val="${n}"/>`);
+    }
+    if (o.rtl) e.push("<w:rtl/>");
+    return e.length ? `<w:rPr>${e.join("")}</w:rPr>` : "";
+  }
+  function Dt(o, e) {
+    let n = String(o).replace(/ /g, " ");
+    if (/^[Ⓐ-Ⓩ]\s+\d+$/.test(n.trim())) n = n.trim().replace(/\s+/, "\xA0");
+    const t = Q(n);
+    if (!t) return "";
+    return `<w:r>${ee(e)}<w:t xml:space="preserve">${t}</w:t></w:r>`;
+  }
+  function ne(o, e) {
+    const n = K(o.getAttribute("style") || "");
+    const t = Object.assign({}, e);
+    const r = o.tagName;
+    if (r === "B" || r === "STRONG") t.bold = true;
+    if (r === "I" || r === "EM") t.italic = true;
+    if (r === "U") t.underline = true;
+    if (r === "SUB") t.sub = true;
+    if (r === "SUP") t.sup = true;
+    const a = Nt(n);
+    if (a) t.font = a;
+    const d = O(n["font-size"] || n["mso-bidi-font-size"]);
+    if (d) t.sizePt = d;
+    if (n["font-weight"] && parseInt(n["font-weight"], 10) >= 600) t.bold = true;
+    if (n["font-weight"] === "normal") t.bold = false;
+    if (n["font-style"] === "italic") t.italic = true;
+    if (n["font-style"] === "normal") t.italic = false;
+    if (n["text-decoration"] && n["text-decoration"] !== "none") t.underline = true;
+    const $ = mt(n["color"]);
+    if ($) t.color = $;
+    if (n["direction"] === "rtl") t.rtl = true;
+    if (n["direction"] === "ltr") t.rtl = false;
+    return t;
+  }
+  function oe(o, e) {
+    const n = o.getAttribute("src") || "";
+    const t = e.imgMap.get(n);
+    if (!t) return "";
+    const r = K(o.getAttribute("style") || "");
+    let a = parseFloat(o.getAttribute("width"));
+    if (!a) {
+      const g = O(r["width"]);
+      if (g) a = g / R;
+    }
+    if (!a || a <= 0) a = 100;
+    let d = parseFloat(o.getAttribute("height"));
     if (!d) {
-      a && a();
+      const g = O(r["height"]);
+      if (g) d = g / R;
+    }
+    if (!d || d <= 0) d = a;
+    const $ = Rt(a), w = Rt(d);
+    if (d * R > (e.paraImgH || 0)) e.paraImgH = d * R;
+    const m = e.nextPicId++;
+    return `<w:r><w:drawing><wp:inline xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><wp:extent cx="${$}" cy="${w}"/><wp:docPr id="${m}" name="Picture ${m}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${m}" name="${k(t.name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${t.rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${$}" cy="${w}"/></a:xfrm><a:prstGeom prst="rect"/></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+  }
+  function Lt(o, e, n) {
+    let t = "";
+    for (const r of o) {
+      if (r.nodeType === 3) {
+        t += Dt(r.nodeValue, e);
+      } else if (r.nodeType === 1) {
+        const a = r.tagName;
+        if (a === "BR") t += "<w:r><w:br/></w:r>";
+        else if (a === "IMG") t += oe(r, n);
+        else if (a === "svg") {
+        } else if (a === "MJX-CONTAINER" || a === "MATH") t += Dt(r.textContent || "", e);
+        else {
+          const d = ne(r, e);
+          t += Lt([...r.childNodes], d, n);
+        }
+      }
+    }
+    return t;
+  }
+  function Mt(o, e, n) {
+    const t = {};
+    const r = e["text-align"];
+    if (r === "right" || r === "left" || r === "center" || r === "justify") t.align = r;
+    const a = O(e["line-height"]);
+    if (a) t.lineHeightPt = a;
+    const d = O(e["font-size"]);
+    if (d) t.fontSizePt = d;
+    if (e["direction"]) t.dir = e["direction"];
+    const $ = mt(e["background"]);
+    if ($) t.bg = $;
+    const w = {
+      font: Nt(e) || n.defaultFont,
+      sizePt: O(e["font-size"]) || n.defaultSizePt,
+      bold: parseInt(e["font-weight"], 10) >= 600,
+      italic: e["font-style"] === "italic",
+      underline: e["text-decoration"] === "underline",
+      color: mt(e["color"]) || "000000",
+      rtl: e["direction"] === "rtl"
+    };
+    if (w.font) n.fonts.add(w.font);
+    n.paraImgH = 0;
+    const m = Lt(o, w, n);
+    const g = [];
+    const x = t.dir === "rtl" || w.rtl;
+    if (x) g.push("<w:bidi/>");
+    if (t.align) {
+      if (!(x && t.align === "right")) g.push(`<w:jc w:val="${t.align}"/>`);
+    }
+    if (t.bg) g.push(`<w:shd w:val="clear" w:color="auto" w:fill="${t.bg}"/>`);
+    if (t.lineHeightPt && t.fontSizePt) {
+      const A = Math.max(t.lineHeightPt, n.paraImgH || 0);
+      const L = Math.max(1, Math.round(A * 20));
+      g.push(`<w:spacing w:line="${L}" w:lineRule="exact"/>`);
+    }
+    const D = m || '<w:r><w:t xml:space="preserve"> </w:t></w:r>';
+    return `<w:p>${g.length ? `<w:pPr>${g.join("")}</w:pPr>` : ""}${D}</w:p>`;
+  }
+  function ie(o, e) {
+    return Mt([...o.childNodes], K(o.getAttribute("style") || ""), e);
+  }
+  function kt(o) {
+    return [...o.children].some((e) => e.tagName === "TABLE" || (e.tagName === "DIV" || e.tagName === "SECTION") && kt(e));
+  }
+  function Tt(o, e) {
+    let n = "";
+    let t = [];
+    const r = () => {
+      if (!t.length) return;
+      let a = [];
+      for (const d of t) {
+        if (d.nodeType === 1 && (d.tagName === "DIV" || d.tagName === "P")) {
+          if (a.length) {
+            n += Mt(a, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
+            a = [];
+          }
+          n += ie(d, e);
+        } else a.push(d);
+      }
+      if (a.length) n += Mt(a, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
+      t = [];
+    };
+    for (const a of [...o.childNodes]) {
+      if (a.nodeType === 3) {
+        if (/\S/.test(a.nodeValue)) t.push(a);
+        continue;
+      }
+      if (a.nodeType !== 1) continue;
+      const d = a.tagName;
+      if (d === "TABLE") {
+        r();
+        n += re(a, e);
+      } else if ((d === "DIV" || d === "P" || d === "SECTION" || d === "UL" || d === "OL" || d === "LI") && kt(a)) {
+        r();
+        n += Tt(a, e);
+      } else t.push(a);
+    }
+    r();
+    return n;
+  }
+  function re(o, e) {
+    const n = K(o.getAttribute("style") || "");
+    const t = parseFloat(o.getAttribute("width")) || null;
+    const r = [...o.rows];
+    let a = [];
+    const d = o.querySelector(":scope > colgroup");
+    if (d) {
+      a = [...d.querySelectorAll("col")].map((b) => {
+        const h = parseFloat(b.getAttribute("width"));
+        return h ? bt(h) : null;
+      });
+    }
+    if (!a.length || a.some((b) => !b)) {
+      const b = r[0];
+      if (b) {
+        a = [...b.cells].map((h) => {
+          const j = parseFloat(h.getAttribute("width"));
+          if (j) return bt(j);
+          const S = O(K(h.getAttribute("style") || "")["width"]);
+          return S ? at(S) : null;
+        });
+      }
+    }
+    const $ = t ? bt(t) : a.reduce((b, h) => b + (h || 0), 0) || 0;
+    if (!a.length) a = [$ || 1440];
+    const w = a.reduce((b, h) => b + (h || 0), 0);
+    const m = a.filter((b) => !b).length;
+    if (m && $ > w) {
+      const b = Math.floor(($ - w) / m);
+      a = a.map((h) => h || b);
+    } else if (m) {
+      a = a.map((b) => b || 1440);
+    }
+    const g = zt(n);
+    const x = (b) => {
+      const h = g[b];
+      if (!h || h.style === "nil" || h.w <= 0) return `<w:${b} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
+      return `<w:${b} w:val="${h.style}" w:sz="${Math.max(1, Math.round(h.w * 8))}" w:space="0" w:color="${h.color || "000000"}"/>`;
+    };
+    const D = ["top", "right", "bottom", "left"].some((b) => {
+      const h = g[b];
+      return h && h.style !== "nil" && h.w > 0;
+    });
+    const A = [
+      `<w:tblW w:w="${$ || a.reduce((b, h) => b + h, 0)}" w:type="dxa"/>`,
+      '<w:tblLayout w:type="fixed"/>',
+      D ? `<w:tblBorders>${["top", "left", "bottom", "right"].map(x).join("")}<w:insideH w:val="nil" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="nil" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders>` : ""
+    ].filter(Boolean).join("");
+    const L = `<w:tblGrid>${a.map((b) => `<w:gridCol w:w="${b}"/>`).join("")}</w:tblGrid>`;
+    const z = new Array(a.length).fill(0);
+    let lt = "";
+    for (const b of r) {
+      const h = K(b.getAttribute("style") || "");
+      const j = O(h["height"]);
+      const S = /page-break-inside\s*:\s*avoid/.test(b.getAttribute("style") || "");
+      const N = [];
+      if (j) N.push(`<w:trHeight w:val="${at(j)}" w:hRule="atLeast"/>`);
+      if (S) N.push("<w:cantSplit/>");
+      let E = 0;
+      let W = "";
+      const et = () => {
+        W += `<w:tc><w:tcPr><w:tcW w:w="${a[E]}" w:type="dxa"/><w:vMerge/></w:tcPr><w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p></w:tc>`;
+        E++;
+      };
+      for (const _ of [...b.cells]) {
+        while (E < a.length && z[E] > 0) {
+          z[E]--;
+          et();
+        }
+        if (E >= a.length) break;
+        const Y = Math.max(1, parseInt(_.getAttribute("colspan") || "1", 10));
+        const ft = Math.max(1, parseInt(_.getAttribute("rowspan") || "1", 10));
+        const ct = K(_.getAttribute("style") || "");
+        const yt = parseFloat(_.getAttribute("width"));
+        let rt = yt ? bt(yt) : 0;
+        if (!rt) {
+          for (let U = 0; U < Y && E + U < a.length; U++) rt += a[E + U];
+        }
+        const Pt = zt(ct);
+        const G = te(ct);
+        if (/^[Ⓐ-Ⓩ]\s*\d+$/.test((_.textContent || "").trim())) {
+          G[1] = 1;
+          G[3] = 1;
+        }
+        const ut = mt(ct["background"]);
+        const St = { middle: "middle", bottom: "bottom" }[ct["vertical-align"]] || "top";
+        const wt = (U) => {
+          const nt = Pt[U];
+          if (!nt || nt.style === "nil" || nt.w <= 0) return `<w:${U} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
+          return `<w:${U} w:val="${nt.style}" w:sz="${Math.max(1, Math.round(nt.w * 8))}" w:space="0" w:color="${nt.color || "000000"}"/>`;
+        };
+        const q = [
+          `<w:tcW w:w="${rt}" w:type="dxa"/>`,
+          Y > 1 ? `<w:gridSpan w:val="${Y}"/>` : "",
+          ft > 1 ? '<w:vMerge w:val="restart"/>' : "",
+          `<w:tcBorders>${["top", "left", "bottom", "right"].map(wt).join("")}</w:tcBorders>`,
+          ut ? `<w:shd w:val="clear" w:color="auto" w:fill="${ut}"/>` : "",
+          `<w:vAlign w:val="${St}"/>`,
+          `<w:tcMar><w:top w:w="${at(G[0])}" w:type="dxa"/><w:right w:w="${at(G[1])}" w:type="dxa"/><w:bottom w:w="${at(G[2])}" w:type="dxa"/><w:left w:w="${at(G[3])}" w:type="dxa"/></w:tcMar>`
+        ].filter(Boolean).join("");
+        let dt = Tt(_, e);
+        if (!dt) dt = '<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>';
+        else if (!dt.trimEnd().endsWith("</w:p>")) dt += '<w:p><w:pPr><w:spacing w:line="1" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="1"/><w:szCs w:val="1"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>';
+        W += `<w:tc><w:tcPr>${q}</w:tcPr>${dt}</w:tc>`;
+        if (ft > 1) {
+          for (let U = 0; U < Y && E + U < a.length; U++) z[E + U] = ft - 1;
+        }
+        E += Y;
+      }
+      while (E < a.length && z[E] > 0) {
+        z[E]--;
+        et();
+      }
+      lt += `<w:tr>${N.length ? `<w:trPr>${N.join("")}</w:trPr>` : ""}${W}</w:tr>`;
+    }
+    return `<w:tbl><w:tblPr>${A}</w:tblPr>${L}${lt}</w:tbl>`;
+  }
+  async function se(o) {
+    return new Promise((e, n) => {
+      const t = new Image();
+      t.onload = () => {
+        try {
+          const r = document.createElement("canvas");
+          r.width = t.naturalWidth;
+          r.height = t.naturalHeight;
+          r.getContext("2d").drawImage(t, 0, 0);
+          e(r.toDataURL("image/png"));
+        } catch (r) {
+          n(r);
+        }
+      };
+      t.onerror = () => n(new Error("webp decode failed"));
+      t.src = o;
+    });
+  }
+  function ae(o) {
+    const e = String(o).replace(/\s/g, "");
+    const n = atob(e);
+    const t = new Uint8Array(n.length);
+    for (let r = 0; r < n.length; r++) t[r] = n.charCodeAt(r);
+    return t;
+  }
+  async function le(o, e, n) {
+    const t = {
+      imgMap: /* @__PURE__ */ new Map(),
+      fonts: /* @__PURE__ */ new Set(),
+      nextPicId: 1,
+      defaultFont: "Tahoma",
+      defaultSizePt: 12,
+      langBidi: n === "CKB" ? "ckb" : n === "AR-SA" ? "ar-SA" : "en-US"
+    };
+    let r = 3;
+    for (const S of o.images) {
+      let N = S.name, E = S.mime, W = S.base64;
+      if (E === "image/webp") {
+        try {
+          const et = await se("data:" + E + ";base64," + W);
+          const _ = /^data:image\/png;base64,(.*)$/s.exec(et);
+          if (_) {
+            W = _[1];
+            E = "image/png";
+            N = N.replace(/\.webp$/i, ".png");
+          }
+        } catch (et) {
+        }
+      }
+      t.imgMap.set(S.name, { rid: "rId" + r++, name: N, mime: E, base64: W });
+    }
+    try {
+      const S = document.querySelector(".paper-page");
+      if (S) {
+        const N = getComputedStyle(S);
+        const E = ht(N.fontFamily);
+        if (E) t.defaultFont = E;
+        const W = parseFloat(N.fontSize) * R;
+        if (W) t.defaultSizePt = Math.round(W);
+      }
+    } catch (S) {
+    }
+    const a = new DOMParser().parseFromString(o.html, "text/html");
+    let d = Tt(a.body, t);
+    if (!d) d = '<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>';
+    const $ = o.margins || { top: 1, right: 1, bottom: 1, left: 1 };
+    const w = `<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="${gt($.top)}" w:right="${gt($.right)}" w:bottom="${gt($.bottom)}" w:left="${gt($.left)}" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="708"/><w:docGrid w:linePitch="360"/></w:sectPr>`;
+    const m = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${d}${w}</w:body></w:document>`;
+    const g = [...t.fonts];
+    if (!g.includes(t.defaultFont)) g.push(t.defaultFont);
+    const x = k(t.defaultFont);
+    const D = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${x}" w:hAnsi="${x}" w:eastAsia="${x}" w:cs="${x}"/><w:sz w:val="${t.defaultSizePt * 2}"/><w:szCs w:val="${t.defaultSizePt * 2}"/><w:lang w:val="en-US" w:bidi="${t.langBidi}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="${x}" w:hAnsi="${x}" w:eastAsia="${x}" w:cs="${x}"/><w:sz w:val="${t.defaultSizePt * 2}"/><w:szCs w:val="${t.defaultSizePt * 2}"/></w:rPr></w:style></w:styles>`;
+    const A = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${g.map((S) => `<w:font w:name="${k(S)}"><w:family w:val="${/times|naskh|traditional|simplified/i.test(S) ? "roman" : "swiss"}"/><w:pitch w:val="variable"/></w:font>`).join("")}</w:fonts>`;
+    const L = [...t.imgMap.values()].map((S) => `<Relationship Id="${S.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${S.name}"/>`).join("");
+    const z = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>${L}</Relationships>`;
+    const lt = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Default Extension="webp" ContentType="image/webp"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/></Types>`;
+    const b = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+    const h = new TextEncoder();
+    const j = [
+      { name: "[Content_Types].xml", data: h.encode(lt) },
+      { name: "_rels/.rels", data: h.encode(b) },
+      { name: "word/document.xml", data: h.encode(m) },
+      { name: "word/_rels/document.xml.rels", data: h.encode(z) },
+      { name: "word/styles.xml", data: h.encode(D) },
+      { name: "word/fontTable.xml", data: h.encode(A) }
+    ];
+    for (const S of t.imgMap.values()) {
+      j.push({ name: "word/media/" + S.name, data: ae(S.base64) });
+    }
+    return Qt(j);
+  }
+  async function jt(o) {
+    const e = document.getElementById("examKindInput")?.value === "daily";
+    try {
+      for (let d = 0; d < 20 && !window.MathJax?.typesetPromise; d++) await Et(50);
+      if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([document.querySelector(".paper-page")]);
+    } catch (d) {
+    }
+    const n = e && typeof prepareDailyExamModelCopies === "function" ? prepareDailyExamModelCopies() : null;
+    const t = e ? document.getElementById("dailyExamPrintCopies") : document.querySelector(".paper-page");
+    if (!t) {
+      n && n();
       throw new Error("no source");
     }
-    const h = st(d);
-    a && a();
-    const C = await h;
+    const r = Bt(t);
+    n && n();
+    const a = await r;
     try {
-      await at(C);
-      const g = C.contentDocument;
-      const P = c ? g.getElementById("dailyExamPrintCopies") : g.querySelector(".paper-page");
-      g.querySelectorAll(".action-btns").forEach((E) => E.remove());
+      await Ft(a);
+      const d = a.contentDocument;
+      const $ = e ? d.getElementById("dailyExamPrintCopies") : d.querySelector(".paper-page");
+      d.querySelectorAll(".action-btns").forEach((x) => x.remove());
       try {
-        await window.__math?.rasterizeIn?.(P, 3);
-      } catch (E) {
+        await window.__math?.rasterizeIn?.($, 3);
+      } catch (x) {
       }
-      const D = await gt(P, C.contentWindow, s);
-      const M = (document.getElementById("subjectInput")?.value || "").trim() || "exam";
-      const I = typeof currentLang === "string" && currentLang === "en" ? "EN-US" : "AR-SA";
-      return { page: wt(D, M, I), images: D.images };
+      const w = await Ht($, a.contentWindow, o);
+      const m = (document.getElementById("subjectInput")?.value || "").trim() || "exam";
+      const g = typeof currentLang === "string" && currentLang === "en" ? "EN-US" : currentLang === "ku" ? "CKB" : "AR-SA";
+      return { result: w, page: Xt(w, m, g), images: w.images, title: m, lang: g };
     } finally {
-      C.remove();
+      a.remove();
     }
   }
   window.exportExamToWord = async function() {
+    let o;
     try {
-      const { page: s, images: c } = await ct("mht");
-      const a = yt(s, c);
-      downloadExport(new Blob([a], { type: "application/msword" }), exportFileName("doc"));
-    } catch (s) {
-      console.error("Word export failed, using legacy exporter", s);
-      if (ot) ot();
+      o = await jt("mht");
+    } catch (e) {
+      console.error("Word export failed, using legacy exporter", e);
+      if (Ct) Ct();
+      return;
+    }
+    try {
+      const e = await le(o.result, o.title, o.lang);
+      downloadExport(e, exportFileName("docx"));
+    } catch (e) {
+      console.error("DOCX export failed, using MHTML exporter", e);
+      const n = Gt(o.page, o.images);
+      downloadExport(new Blob([n], { type: "application/msword" }), exportFileName("doc"));
     }
   };
-  window.__wordExport = { buildWord: ct, makeFrame: st, prepareFrame: at, pickFont: q, hex: N };
+  window.__wordExport = { buildWord: jt, makeFrame: Bt, prepareFrame: Ft, pickFont: ht, hex: tt };
 })();
 </script>
 <script id="preview-parity">
