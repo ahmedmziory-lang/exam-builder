@@ -15236,12 +15236,12 @@ function importExamFromFile(t) {
 (function() {
   "use strict";
   const Ct = typeof window.exportExamToWord === "function" ? window.exportExamToWord : null;
-  const R = 0.75;
+  const U = 0.75;
   const Z = (o) => Math.round(o * 100) / 100;
-  const Q = (o) => String(o).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const k = (o) => Q(o).replace(/"/g, "&quot;");
+  const et = (o) => String(o).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const j = (o) => et(o).replace(/"/g, "&quot;");
   const Et = (o) => new Promise((e) => setTimeout(e, o));
-  function tt(o) {
+  function nt(o) {
     const e = /rgba?\(([^)]+)\)/.exec(o || "");
     if (!e) return null;
     const n = e[1].split(/[,\s/]+/).filter(Boolean).map(parseFloat);
@@ -15249,9 +15249,9 @@ function importExamFromFile(t) {
     return "#" + [0, 1, 2].map((t) => Math.max(0, Math.min(255, Math.round(n[t]))).toString(16).padStart(2, "0")).join("");
   }
   const At = { "sans-serif": "Arial", serif: "Times New Roman", monospace: "Courier New", "system-ui": "Segoe UI", cursive: "Comic Sans MS", fantasy: "Impact" };
-  const $t = /* @__PURE__ */ new Map();
-  function xt(o) {
-    const e = xt.ctx || (xt.ctx = document.createElement("canvas").getContext("2d"));
+  const vt = /* @__PURE__ */ new Map();
+  function Mt(o) {
+    const e = Mt.ctx || (Mt.ctx = document.createElement("canvas").getContext("2d"));
     const n = "abcdefghijklmnopqrstuvwxyz\u0627\u0628\u062A\u062B\u062C\u062D\u062E\u062F\u0630\u0631\u0632\u0633\u0634\u0635\u0636\u0637\u0638\u0639\u063A\u0641\u0642\u0643\u0644\u0645\u0646\u0647\u0648\u064A0123456789";
     const t = (r) => {
       e.font = `72px ${r}`;
@@ -15259,28 +15259,28 @@ function importExamFromFile(t) {
     };
     return t(`"${o}",monospace`) !== t("monospace") || t(`"${o}",serif`) !== t("serif");
   }
-  function ht(o) {
-    if ($t.has(o)) return $t.get(o);
+  function bt(o) {
+    if (vt.has(o)) return vt.get(o);
     const e = new Set([...document.fonts].map((t) => t.family.replace(/["']/g, "").toLowerCase()));
     let n = "Tahoma";
     for (const t of String(o).split(",")) {
       const r = t.trim().replace(/^["']|["']$/g, "");
-      const a = r.toLowerCase();
+      const s = r.toLowerCase();
       if (!r) continue;
-      if (At[a]) {
-        n = At[a];
+      if (At[s]) {
+        n = At[s];
         break;
       }
-      if (e.has(a)) continue;
-      if (xt(r)) {
+      if (e.has(s)) continue;
+      if (Mt(r)) {
         n = r;
         break;
       }
     }
-    $t.set(o, n);
+    vt.set(o, n);
     return n;
   }
-  function vt(o) {
+  function Tt(o) {
     for (const e of o) {
       if (e.type === 4 && e.media) {
         e.media.mediaText = String(e.media.mediaText).split(",").map((n) => {
@@ -15291,12 +15291,12 @@ function importExamFromFile(t) {
       }
       if (e.cssRules && e.type !== 4) {
         try {
-          vt(e.cssRules);
+          Tt(e.cssRules);
         } catch (n) {
         }
       } else if (e.cssRules) {
         try {
-          vt(e.cssRules);
+          Tt(e.cssRules);
         } catch (n) {
         }
       }
@@ -15312,13 +15312,13 @@ function importExamFromFile(t) {
     }
     (t || document.body).appendChild(n);
     const r = n.contentDocument;
-    const a = [...document.head.querySelectorAll('style,link[rel="stylesheet"]')].map((m) => m.outerHTML).join("");
+    const s = [...document.head.querySelectorAll('style,link[rel="stylesheet"]')].map((m) => m.outerHTML).join("");
     const d = [];
     for (let m = o.parentElement; m && m !== document.body; m = m.parentElement) d.unshift(m);
-    const $ = d.map((m) => m.cloneNode(false).outerHTML.replace(/<\/[^>]+>$/, "")).join("");
-    const w = d.map((m) => `</${m.tagName.toLowerCase()}>`).reverse().join("");
+    const h = d.map((m) => m.cloneNode(false).outerHTML.replace(/<\/[^>]+>$/, "")).join("");
+    const g = d.map((m) => `</${m.tagName.toLowerCase()}>`).reverse().join("");
     r.open();
-    r.write(`<!doctype html><html lang="${document.documentElement.lang || "ar"}" dir="${document.documentElement.dir || "rtl"}"><head><meta charset="utf-8">${a}</head><body class="${document.body.className}">${$}${o.outerHTML}${w}</body></html>`);
+    r.write(`<!doctype html><html lang="${document.documentElement.lang || "ar"}" dir="${document.documentElement.dir || "rtl"}"><head><meta charset="utf-8">${s}</head><body class="${document.body.className}">${h}${o.outerHTML}${g}</body></html>`);
     r.close();
     r.documentElement.style.cssText = document.documentElement.style.cssText;
     r.body.style.cssText = document.body.style.cssText;
@@ -15332,7 +15332,7 @@ function importExamFromFile(t) {
         if (t.media && t.media.mediaText) {
           t.media.mediaText = String(t.media.mediaText).split(",").map((r) => /\bscreen\b/i.test(r) ? "not all" : /\bprint\b/i.test(r) ? r.replace(/\bprint\b/i, "all") : r).join(",");
         }
-        vt(t.cssRules);
+        Tt(t.cssRules);
       } catch (r) {
       }
     }
@@ -15346,381 +15346,381 @@ function importExamFromFile(t) {
   async function Ht(o, e, n) {
     const t = e.document;
     const r = [];
-    const a = /* @__PURE__ */ new Map();
+    const s = /* @__PURE__ */ new Map();
     const d = (i) => e.getComputedStyle(i);
-    function $(i) {
+    function h(i) {
       if (n === "inline") return i;
-      if (a.has(i)) return a.get(i);
-      const s = /^data:([^;,]+)(;base64)?,(.*)$/s.exec(i);
-      if (!s) return i;
-      const l = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" }[s[1]] || "png";
+      if (s.has(i)) return s.get(i);
+      const a = /^data:([^;,]+)(;base64)?,(.*)$/s.exec(i);
+      if (!a) return i;
+      const l = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" }[a[1]] || "png";
       const c = `image${String(r.length + 1).padStart(3, "0")}.${l}`;
-      const p = s[2] ? s[3] : btoa(unescape(decodeURIComponent(s[3])));
-      r.push({ name: c, mime: s[1], base64: p });
-      a.set(i, c);
+      const p = a[2] ? a[3] : btoa(unescape(decodeURIComponent(a[3])));
+      r.push({ name: c, mime: a[1], base64: p });
+      s.set(i, c);
       return c;
     }
-    const w = /* @__PURE__ */ new Map();
+    const g = /* @__PURE__ */ new Map();
     for (const i of o.querySelectorAll("svg")) {
-      const s = i.getBoundingClientRect();
-      if (s.width < 1 || s.height < 1 || d(i).display === "none") continue;
+      const a = i.getBoundingClientRect();
+      if (a.width < 1 || a.height < 1 || d(i).display === "none") continue;
       try {
         const l = i.cloneNode(true);
         l.setAttribute("xmlns", "http://www.w3.org/2000/svg");
         if (!l.getAttribute("viewBox")) {
-          const M = parseFloat(i.getAttribute("width")) || s.width, v = parseFloat(i.getAttribute("height")) || s.height;
-          l.setAttribute("viewBox", `0 0 ${M} ${v}`);
+          const T = parseFloat(i.getAttribute("width")) || a.width, v = parseFloat(i.getAttribute("height")) || a.height;
+          l.setAttribute("viewBox", `0 0 ${T} ${v}`);
         }
-        l.setAttribute("width", s.width);
-        l.setAttribute("height", s.height);
-        const c = tt(d(i).color) || "#000000";
+        l.setAttribute("width", a.width);
+        l.setAttribute("height", a.height);
+        const c = nt(d(i).color) || "#000000";
         const p = new XMLSerializer().serializeToString(l).replace(/currentColor/g, c);
-        const u = new Image();
-        u.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p);
-        await u.decode();
+        const w = new Image();
+        w.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(p);
+        await w.decode();
         const f = document.createElement("canvas");
-        f.width = Math.ceil(s.width * 2);
-        f.height = Math.ceil(s.height * 2);
-        f.getContext("2d").drawImage(u, 0, 0, f.width, f.height);
-        w.set(i, f.toDataURL("image/png"));
+        f.width = Math.ceil(a.width * 2);
+        f.height = Math.ceil(a.height * 2);
+        f.getContext("2d").drawImage(w, 0, 0, f.width, f.height);
+        g.set(i, f.toDataURL("image/png"));
       } catch (l) {
       }
     }
     const m = /* @__PURE__ */ new WeakMap();
-    function g(i) {
+    function y(i) {
       if (m.has(i)) return m.get(i);
-      let s = 1;
+      let a = 1;
       for (let l = i; l && l.nodeType === 1; l = l.parentElement) {
         const c = parseFloat(l.style.zoom || d(l).zoom);
-        if (c && c !== 1) s *= c;
+        if (c && c !== 1) a *= c;
       }
-      m.set(i, s);
-      return s;
+      m.set(i, a);
+      return a;
     }
-    const x = (i) => `${Z(i * R)}pt`;
-    const D = ["Top", "Right", "Bottom", "Left"];
-    function A(i, s) {
-      const l = ht(i.fontFamily);
-      const c = Z(parseFloat(i.fontSize) * s * R);
-      const p = i.lineHeight === "normal" ? "normal" : `${Z(parseFloat(i.lineHeight) * s * R)}pt`;
-      const u = i.direction;
+    const x = (i) => `${Z(i * U)}pt`;
+    const L = ["Top", "Right", "Bottom", "Left"];
+    function A(i, a) {
+      const l = bt(i.fontFamily);
+      const c = Z(parseFloat(i.fontSize) * a * U);
+      const p = i.lineHeight === "normal" ? "normal" : `${Z(parseFloat(i.lineHeight) * a * U)}pt`;
+      const w = i.direction;
       let f = i.textAlign;
-      if (f === "start") f = u === "rtl" ? "right" : "left";
-      else if (f === "end") f = u === "rtl" ? "left" : "right";
+      if (f === "start") f = w === "rtl" ? "right" : "left";
+      else if (f === "end") f = w === "rtl" ? "left" : "right";
       else if (f === "-webkit-center") f = "center";
       else if (f === "match-parent") f = "left";
-      const M = parseInt(i.fontWeight, 10) >= 600 ? "bold" : "normal";
-      const v = tt(i.color) || "#000000";
-      const T = i.textDecorationLine && i.textDecorationLine !== "none" ? `text-decoration:${i.textDecorationLine};` : "";
-      const F = `font-family:'${k(l)}';mso-ascii-font-family:'${k(l)}';mso-hansi-font-family:'${k(l)}';mso-bidi-font-family:'${k(l)}';`;
-      return `${F}font-size:${c}pt;mso-bidi-font-size:${c}pt;font-weight:${M};mso-bidi-font-weight:${M};font-style:${i.fontStyle};mso-bidi-font-style:${i.fontStyle};color:${v};line-height:${p};text-align:${f};direction:${u};${T}`;
+      const T = parseInt(i.fontWeight, 10) >= 600 ? "bold" : "normal";
+      const v = nt(i.color) || "#000000";
+      const P = i.textDecorationLine && i.textDecorationLine !== "none" ? `text-decoration:${i.textDecorationLine};` : "";
+      const F = `font-family:'${j(l)}';mso-ascii-font-family:'${j(l)}';mso-hansi-font-family:'${j(l)}';mso-bidi-font-family:'${j(l)}';`;
+      return `${F}font-size:${c}pt;mso-bidi-font-size:${c}pt;font-weight:${T};mso-bidi-font-weight:${T};font-style:${i.fontStyle};mso-bidi-font-style:${i.fontStyle};color:${v};line-height:${p};text-align:${f};direction:${w};${P}`;
     }
-    function L(i, s) {
-      const l = D.map((p) => {
-        const u = i[`border${p}Style`];
-        const f = u === "none" || u === "hidden" ? 0 : parseFloat(i[`border${p}Width`]) * s;
-        return { w: f, style: u, color: tt(i[`border${p}Color`]) || "#000000" };
+    function k(i, a) {
+      const l = L.map((p) => {
+        const w = i[`border${p}Style`];
+        const f = w === "none" || w === "hidden" ? 0 : parseFloat(i[`border${p}Width`]) * a;
+        return { w: f, style: w, color: nt(i[`border${p}Color`]) || "#000000" };
       });
-      const c = D.map((p) => parseFloat(i[`padding${p}`]) * s);
-      return { b: l, p: c, bg: tt(i.backgroundColor) };
+      const c = L.map((p) => parseFloat(i[`padding${p}`]) * a);
+      return { b: l, p: c, bg: nt(i.backgroundColor) };
     }
-    const z = (i) => i.map((s, l) => s.w > 0.3 ? `border-${D[l].toLowerCase()}:${Math.max(0.5, Z(s.w * R))}pt ${s.style === "dashed" || s.style === "dotted" || s.style === "double" ? s.style : "solid"} ${s.color};` : `border-${D[l].toLowerCase()}:none;`).join("");
-    const lt = (i) => `<tr style="height:${Math.max(1, Z(i * R))}pt;"><td style="height:${Math.max(1, Z(i * R))}pt;padding:0;border:none;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</td></tr>`;
-    const b = (i, s) => {
+    const X = (i) => i.map((a, l) => a.w > 0.3 ? `border-${L[l].toLowerCase()}:${Math.max(0.5, Z(a.w * U))}pt ${a.style === "dashed" || a.style === "dotted" || a.style === "double" ? a.style : "solid"} ${a.color};` : `border-${L[l].toLowerCase()}:none;`).join("");
+    const W = (i) => `<tr style="height:${Math.max(1, Z(i * U))}pt;"><td style="height:${Math.max(1, Z(i * U))}pt;padding:0;border:none;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</td></tr>`;
+    const Y = (i, a) => {
       if (i.length === 1 && !(i[0].gap > 1.5)) return i[0].html;
-      const l = i.map((c) => (c.gap > 1.5 ? lt(c.gap) : "") + (c.html ? `<tr><td style="padding:0;border:none;vertical-align:top;">${c.html}</td></tr>` : "")).join("");
-      return `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(s)}" style="width:${x(s)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">${l}</table>`;
+      const l = i.map((c) => (c.gap > 1.5 ? W(c.gap) : "") + (c.html ? `<tr><td style="padding:0;border:none;vertical-align:top;">${c.html}</td></tr>` : "")).join("");
+      return `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(a)}" style="width:${x(a)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">${l}</table>`;
     };
-    const h = (i, s) => {
-      const l = i.left - s.left, c = s.left + s.width - i.right;
+    const u = (i, a) => {
+      const l = i.left - a.left, c = a.left + a.width - i.right;
       if (l < 2 && c < 2) return "full";
       if (Math.abs(l - c) < 3) return "center";
       return l < c ? "left" : "right";
     };
-    const j = (i, s) => `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(i)}" ${s && s !== "full" ? `align="${s}"` : ""} style="width:${x(i)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">`;
-    const S = (i) => [...i.childNodes].some((s) => s.nodeType === 3 && /\S/.test(s.nodeValue));
-    function N(i) {
+    const b = (i, a) => `<table dir="ltr" cellpadding="0" cellspacing="0" width="${Math.round(i)}" ${a && a !== "full" ? `align="${a}"` : ""} style="width:${x(i)};border-collapse:collapse;table-layout:fixed;mso-table-lspace:0;mso-table-rspace:0;">`;
+    const M = (i) => [...i.childNodes].some((a) => a.nodeType === 3 && /\S/.test(a.nodeValue));
+    function z(i) {
       if (i.nodeType === 3) return /\S/.test(i.nodeValue) ? "inline" : "ws";
       if (i.nodeType !== 1) return "skip";
-      const s = i.tagName;
-      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|CANVAS|VIDEO|AUDIO|INPUT|BUTTON|SELECT|TEXTAREA)$/.test(s)) return "skip";
-      if (s === "BR") return "inline";
+      const a = i.tagName;
+      if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE|CANVAS|VIDEO|AUDIO|INPUT|BUTTON|SELECT|TEXTAREA)$/.test(a)) return "skip";
+      if (a === "BR") return "inline";
       const l = d(i);
       if (l.display === "none" || l.visibility === "hidden") return "skip";
       if (l.position === "absolute" || l.position === "fixed") return "skip";
       const c = i.getBoundingClientRect();
-      if ((s === "IMG" || s === "svg") && (c.width < 1 || c.height < 1)) return "skip";
-      if (s === "IMG" && i.classList.contains("math-formula-img") && l.display !== "block" && i.parentElement && S(i.parentElement)) return "inline";
-      if (s === "IMG" || s === "svg") {
+      if ((a === "IMG" || a === "svg") && (c.width < 1 || c.height < 1)) return "skip";
+      if (a === "IMG" && i.classList.contains("math-formula-img") && l.display !== "block" && i.parentElement && M(i.parentElement)) return "inline";
+      if (a === "IMG" || a === "svg") {
         const p = i.parentElement;
-        if (l.display === "inline" && p && S(p)) return "inline";
+        if (l.display === "inline" && p && M(p)) return "inline";
         return "box";
       }
-      if (s === "MJX-CONTAINER") return l.display === "block" ? "box" : "inline";
+      if (a === "MJX-CONTAINER") return l.display === "block" ? "box" : "inline";
       if (l.display === "inline" || l.display === "contents") return "inline";
       if (c.width < 0.5 && c.height < 0.5) return "skip";
       return "box";
     }
-    function E(i) {
-      const s = i.parentElement ? d(i.parentElement) : null;
-      const l = s ? s.whiteSpace : "normal";
+    function R(i) {
+      const a = i.parentElement ? d(i.parentElement) : null;
+      const l = a ? a.whiteSpace : "normal";
       let c = i.nodeValue;
       if (/pre/.test(l)) {
-        c = Q(c).replace(/\r?\n/g, "<br>").replace(/ {2,}/g, (p) => "&nbsp;".repeat(p.length));
+        c = et(c).replace(/\r?\n/g, "<br>").replace(/ {2,}/g, (p) => "&nbsp;".repeat(p.length));
       } else {
-        c = Q(c.replace(/[ \t\r\n\f]+/g, " "));
+        c = et(c.replace(/[ \t\r\n\f]+/g, " "));
       }
       return c;
     }
-    function W(i, s) {
+    function E(i, a) {
       const l = i.tagName;
       if (l === "BR") return "<br>";
-      if (l === "IMG") return Y(i, false);
-      if (l === "svg") return Y(i, false);
+      if (l === "IMG") return N(i, false);
+      if (l === "svg") return N(i, false);
       if (l === "MJX-CONTAINER") {
         const v = i.querySelector("mjx-assistive-mml");
-        return Q((v ? v.textContent : i.textContent) || "");
+        return et((v ? v.textContent : i.textContent) || "");
       }
       const c = d(i);
-      const p = g(i);
-      const u = et([...i.childNodes], c);
-      if (/^(B|STRONG)$/.test(l)) return `<b>${u}</b>`;
-      if (/^(I|EM)$/.test(l)) return `<i>${u}</i>`;
-      if (l === "U") return `<u>${u}</u>`;
-      if (l === "SUB") return `<sub>${u}</sub>`;
-      if (l === "SUP") return `<sup>${u}</sup>`;
+      const p = y(i);
+      const w = G([...i.childNodes], c);
+      if (/^(B|STRONG)$/.test(l)) return `<b>${w}</b>`;
+      if (/^(I|EM)$/.test(l)) return `<i>${w}</i>`;
+      if (l === "U") return `<u>${w}</u>`;
+      if (l === "SUB") return `<sub>${w}</sub>`;
+      if (l === "SUP") return `<sup>${w}</sup>`;
       const f = [];
-      if (c.color !== s.color) f.push(`color:${tt(c.color) || "#000000"}`);
-      if (c.fontSize !== s.fontSize) {
-        const v = Z(parseFloat(c.fontSize) * p * R);
+      if (c.color !== a.color) f.push(`color:${nt(c.color) || "#000000"}`);
+      if (c.fontSize !== a.fontSize) {
+        const v = Z(parseFloat(c.fontSize) * p * U);
         f.push(`font-size:${v}pt`, `mso-bidi-font-size:${v}pt`);
       }
-      if (c.fontWeight !== s.fontWeight) {
+      if (c.fontWeight !== a.fontWeight) {
         const v = parseInt(c.fontWeight, 10) >= 600 ? "bold" : "normal";
         f.push(`font-weight:${v}`, `mso-bidi-font-weight:${v}`);
       }
-      if (c.fontStyle !== s.fontStyle) f.push(`font-style:${c.fontStyle}`);
-      if (c.fontFamily !== s.fontFamily) {
-        const v = ht(c.fontFamily);
-        f.push(`font-family:'${k(v)}'`, `mso-ascii-font-family:'${k(v)}'`, `mso-bidi-font-family:'${k(v)}'`);
+      if (c.fontStyle !== a.fontStyle) f.push(`font-style:${c.fontStyle}`);
+      if (c.fontFamily !== a.fontFamily) {
+        const v = bt(c.fontFamily);
+        f.push(`font-family:'${j(v)}'`, `mso-ascii-font-family:'${j(v)}'`, `mso-bidi-font-family:'${j(v)}'`);
       }
-      if (c.textDecorationLine !== s.textDecorationLine && c.textDecorationLine !== "none") f.push(`text-decoration:${c.textDecorationLine}`);
-      const M = tt(c.backgroundColor);
-      if (M) f.push(`background:${M}`);
-      return f.length ? `<span style="${f.join(";")};">${u}</span>` : u;
+      if (c.textDecorationLine !== a.textDecorationLine && c.textDecorationLine !== "none") f.push(`text-decoration:${c.textDecorationLine}`);
+      const T = nt(c.backgroundColor);
+      if (T) f.push(`background:${T}`);
+      return f.length ? `<span style="${f.join(";")};">${w}</span>` : w;
     }
-    function et(i, s) {
+    function G(i, a) {
       return i.map((l) => {
-        const c = N(l);
-        if (c === "inline" || c === "ws") return l.nodeType === 3 ? E(l) : W(l, s);
-        if (c === "box") return _(l);
+        const c = z(l);
+        if (c === "inline" || c === "ws") return l.nodeType === 3 ? R(l) : E(l, a);
+        if (c === "box") return rt(l);
         return "";
       }).join("");
     }
-    function _(i) {
-      const s = i.getBoundingClientRect();
-      return rt(i, { content: { left: s.left, top: s.top, width: s.width } });
+    function rt(i) {
+      const a = i.getBoundingClientRect();
+      return pt(i, { content: { left: a.left, top: a.top, width: a.width } });
     }
-    function Y(i, s, l) {
+    function N(i, a, l) {
       const c = i.getBoundingClientRect();
       let p;
-      if (i.tagName === "svg") p = w.get(i);
+      if (i.tagName === "svg") p = g.get(i);
       else p = i.currentSrc || i.getAttribute("src");
       if (!p) return "";
-      const u = $(p);
-      const f = `<img src="${k(u)}" width="${Math.round(c.width)}" height="${Math.round(c.height)}" alt="" style="width:${x(c.width)};height:${x(c.height)};">`;
-      if (!s || !l) return f;
-      const M = h(c, l.content);
-      return M === "full" ? `<div style="margin:0;">${f}</div>` : `<div style="margin:0;text-align:${M};">${f}</div>`;
+      const w = h(p);
+      const f = `<img src="${j(w)}" width="${Math.round(c.width)}" height="${Math.round(c.height)}" alt="" style="width:${x(c.width)};height:${x(c.height)};">`;
+      if (!a || !l) return f;
+      const T = u(c, l.content);
+      return T === "full" ? `<div style="margin:0;">${f}</div>` : `<div style="margin:0;text-align:${T};">${f}</div>`;
     }
-    function ft(i, s) {
-      const l = i.getBoundingClientRect(), c = g(i);
+    function st(i, a) {
+      const l = i.getBoundingClientRect(), c = y(i);
       const p = 28 * c;
-      const u = Math.max(1, Math.round(l.height / p));
+      const w = Math.max(1, Math.round(l.height / p));
       const f = Math.max(0.5, Math.min(2.5, Number(document.getElementById("examAnswerLineWidth")?.value) || 1));
-      const M = Array.from({ length: u }, () => `<tr style="height:${x(p)};"><td style="height:${x(p)};padding:0;border:none;border-bottom:${Z(f)}pt dotted #777;">&nbsp;</td></tr>`).join("");
-      return `${j(Math.min(l.width, s.content.width), h(l, s.content))}${M}</table>`;
+      const T = Array.from({ length: w }, () => `<tr style="height:${x(p)};"><td style="height:${x(p)};padding:0;border:none;border-bottom:${Z(f)}pt dotted #777;">&nbsp;</td></tr>`).join("");
+      return `${b(Math.min(l.width, a.content.width), u(l, a.content))}${T}</table>`;
     }
-    function ct(i, s) {
-      const l = d(i), c = g(i), p = i.getBoundingClientRect();
-      const u = [...i.rows].filter((C) => d(C).display !== "none");
+    function ut(i, a) {
+      const l = d(i), c = y(i), p = i.getBoundingClientRect();
+      const w = [...i.rows].filter((C) => d(C).display !== "none");
       const f = /* @__PURE__ */ new Set([Math.round(p.left * 10) / 10, Math.round(p.right * 10) / 10]);
-      u.forEach((C) => [...C.cells].forEach((V) => {
-        const ot = V.getBoundingClientRect();
+      w.forEach((C) => [...C.cells].forEach((H) => {
+        const ot = H.getBoundingClientRect();
         f.add(Math.round(ot.left * 10) / 10);
         f.add(Math.round(ot.right * 10) / 10);
       }));
-      const M = [...f].sort((C, V) => C - V).filter((C, V, ot) => V === 0 || C - ot[V - 1] > 1.5);
+      const T = [...f].sort((C, H) => C - H).filter((C, H, ot) => H === 0 || C - ot[H - 1] > 1.5);
       const v = [];
-      for (let C = 1; C < M.length; C++) v.push(M[C] - M[C - 1]);
-      const T = v.map((C) => `<col width="${Math.round(C)}" style="width:${x(C)};">`).join("");
+      for (let C = 1; C < T.length; C++) v.push(T[C] - T[C - 1]);
+      const P = v.map((C) => `<col width="${Math.round(C)}" style="width:${x(C)};">`).join("");
       const F = l.borderCollapse === "collapse";
-      const B = F ? 0 : parseFloat(l.borderSpacing) * c * R;
-      const I = tt(l.backgroundColor);
-      let H = "";
-      u.forEach((C) => {
-        const V = C.getBoundingClientRect();
-        const ot = [...C.cells].filter((J) => d(J).display !== "none").sort((J, pt) => J.getBoundingClientRect().left - pt.getBoundingClientRect().left);
+      const B = F ? 0 : parseFloat(l.borderSpacing) * c * U;
+      const I = nt(l.backgroundColor);
+      let _ = "";
+      w.forEach((C) => {
+        const H = C.getBoundingClientRect();
+        const ot = [...C.cells].filter((J) => d(J).display !== "none").sort((J, mt) => J.getBoundingClientRect().left - mt.getBoundingClientRect().left);
         const ce = ot.map((J) => {
-          const pt = d(J), Ot = g(J), it = J.getBoundingClientRect(), X = L(pt, Ot);
-          const de = Math.max(1, M.filter((st) => st > it.left + 1 && st < it.right - 1).length + 1 - 0);
-          const pe = Math.max(1, M.filter((st) => st >= it.left - 1 && st <= it.right + 1).length - 1);
+          const mt = d(J), Ot = y(J), it = J.getBoundingClientRect(), V = k(mt, Ot);
+          const de = Math.max(1, T.filter((lt) => lt > it.left + 1 && lt < it.right - 1).length + 1 - 0);
+          const pe = Math.max(1, T.filter((lt) => lt >= it.left - 1 && lt <= it.right + 1).length - 1);
           void de;
-          const me = { left: it.left + X.b[3].w + X.p[3], top: it.top + X.b[0].w + X.p[0], width: Math.max(1, it.width - X.b[1].w - X.b[3].w - X.p[1] - X.p[3]) };
-          const fe = G(J, { content: me }) || '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
-          const ue = { middle: "middle", bottom: "bottom" }[pt.verticalAlign] || "top";
-          const _t = X.bg || I;
-          return `<td width="${Math.round(it.width)}" colspan="${pe}" ${J.rowSpan > 1 ? `rowspan="${J.rowSpan}"` : ""} dir="${pt.direction}" style="box-sizing:border-box;${A(pt, Ot)}${_t ? `background:${_t};` : ""}${z(X.b)}padding:${X.p.map((st) => x(st)).join(" ")};vertical-align:${ue};">${fe}</td>`;
+          const me = { left: it.left + V.b[3].w + V.p[3], top: it.top + V.b[0].w + V.p[0], width: Math.max(1, it.width - V.b[1].w - V.b[3].w - V.p[1] - V.p[3]) };
+          const fe = ht(J, { content: me }) || '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
+          const ue = { middle: "middle", bottom: "bottom" }[mt.verticalAlign] || "top";
+          const _t = V.bg || I;
+          return `<td width="${Math.round(it.width)}" colspan="${pe}" ${J.rowSpan > 1 ? `rowspan="${J.rowSpan}"` : ""} dir="${mt.direction}" style="box-sizing:border-box;${A(mt, Ot)}${_t ? `background:${_t};` : ""}${X(V.b)}padding:${V.p.map((lt) => x(lt)).join(" ")};vertical-align:${ue};">${fe}</td>`;
         }).join("");
-        H += `<tr style="height:${x(V.height)};${V.height * R < 250 ? "page-break-inside:avoid;" : ""}">${ce}</tr>`;
+        _ += `<tr style="height:${x(H.height)};${H.height * U < 250 ? "page-break-inside:avoid;" : ""}">${ce}</tr>`;
       });
-      const y = L(l, c);
-      const P = F ? "" : `border-spacing:${Z(B)}pt;`;
-      return `<table dir="ltr" cellpadding="0" cellspacing="${F ? 0 : Math.round(B)}" ${h(p, s.content) !== "full" ? `align="${h(p, s.content)}"` : ""} width="${Math.round(p.width)}" style="width:${x(p.width)};border-collapse:${F ? "collapse" : "separate"};${P}table-layout:fixed;${z(y.b)}"><colgroup>${T}</colgroup>${H}</table>`;
+      const $ = k(l, c);
+      const S = F ? "" : `border-spacing:${Z(B)}pt;`;
+      return `<table dir="ltr" cellpadding="0" cellspacing="${F ? 0 : Math.round(B)}" ${u(p, a.content) !== "full" ? `align="${u(p, a.content)}"` : ""} width="${Math.round(p.width)}" style="width:${x(p.width)};border-collapse:${F ? "collapse" : "separate"};${S}table-layout:fixed;${X($.b)}"><colgroup>${P}</colgroup>${_}</table>`;
     }
-    function yt(i, s) {
-      const l = d(i), c = g(i), p = i.getBoundingClientRect(), u = L(l, c);
-      const f = u.b.map((P) => P.w);
-      const M = {
-        left: p.left + f[3] + u.p[3],
-        top: p.top + f[0] + u.p[0],
-        width: Math.max(1, p.width - f[1] - f[3] - u.p[1] - u.p[3])
+    function dt(i, a) {
+      const l = d(i), c = y(i), p = i.getBoundingClientRect(), w = k(l, c);
+      const f = w.b.map((S) => S.w);
+      const T = {
+        left: p.left + f[3] + w.p[3],
+        top: p.top + f[0] + w.p[0],
+        width: Math.max(1, p.width - f[1] - f[3] - w.p[1] - w.p[3])
       };
-      let v = G(i, { content: M });
+      let v = ht(i, { content: T });
       if (/^LI$/.test(i.tagName)) {
-        const P = i.parentElement;
-        const C = P ? [...P.children].filter((ot) => ot.tagName === "LI").indexOf(i) + 1 : 1;
-        const V = P && P.tagName === "OL" ? `${C}. ` : "\u2022 ";
-        v = Q(V) + v;
+        const S = i.parentElement;
+        const C = S ? [...S.children].filter((ot) => ot.tagName === "LI").indexOf(i) + 1 : 1;
+        const H = S && S.tagName === "OL" ? `${C}. ` : "\u2022 ";
+        v = et(H) + v;
       }
-      const T = f.some((P) => P > 0.3);
-      const F = u.p.some((P) => P >= 3);
-      const B = p.width < s.content.width - 3;
+      const P = f.some((S) => S > 0.3);
+      const F = w.p.some((S) => S >= 3);
+      const B = p.width < a.content.width - 3;
       const I = A(l, c);
-      if (!(T || u.bg || F || B)) {
-        if (!v) return p.height > 2 ? b([{ gap: p.height, html: "" }], Math.min(p.width, s.content.width)) : "";
+      if (!(P || w.bg || F || B)) {
+        if (!v) return p.height > 2 ? Y([{ gap: p.height, html: "" }], Math.min(p.width, a.content.width)) : "";
         return `<div dir="${l.direction}" style="margin:0;${I}">${v}</div>`;
       }
-      const H = h(p, s.content);
-      const y = Math.min(p.width, s.content.width);
+      const _ = u(p, a.content);
+      const $ = Math.min(p.width, a.content.width);
       if (!v) v = '<p style="margin:0;font-size:1pt;line-height:1pt;">&nbsp;</p>';
-      return `${j(y, H)}<tr style="height:${x(p.height)};${p.height * R < 250 ? "page-break-inside:avoid;" : ""}"><td width="${Math.round(y)}" dir="${l.direction}" style="box-sizing:border-box;${I}${u.bg ? `background:${u.bg};` : ""}${z(u.b)}padding:${u.p.map((P) => x(P)).join(" ")};vertical-align:top;">${v}</td></tr></table>`;
+      return `${b($, _)}<tr style="height:${x(p.height)};${p.height * U < 250 ? "page-break-inside:avoid;" : ""}"><td width="${Math.round($)}" dir="${l.direction}" style="box-sizing:border-box;${I}${w.bg ? `background:${w.bg};` : ""}${X(w.b)}padding:${w.p.map((S) => x(S)).join(" ")};vertical-align:top;">${v}</td></tr></table>`;
     }
-    function rt(i, s) {
+    function pt(i, a) {
       const l = i.tagName;
-      if (l === "IMG" || l === "svg") return Y(i, true, s);
-      if (l === "TABLE") return ct(i, s);
+      if (l === "IMG" || l === "svg") return N(i, true, a);
+      if (l === "TABLE") return ut(i, a);
       if (l === "HR") return "";
-      if (i.classList && i.classList.contains("answer-lines")) return ft(i, s);
+      if (i.classList && i.classList.contains("answer-lines")) return st(i, a);
       if (l === "MJX-CONTAINER") {
         const c = i.querySelector("mjx-assistive-mml");
-        return `<div style="margin:0;text-align:center;">${Q((c ? c.textContent : i.textContent) || "")}</div>`;
+        return `<div style="margin:0;text-align:center;">${et((c ? c.textContent : i.textContent) || "")}</div>`;
       }
-      return yt(i, s);
+      return dt(i, a);
     }
-    function Pt(i, s) {
-      i.sort((y, P) => y.r.left - P.r.left);
-      const l = s.content;
+    function wt(i, a) {
+      i.sort(($, S) => $.r.left - S.r.left);
+      const l = a.content;
       const c = [];
       const p = i[0].r;
       if (p.left - l.left > 2) c.push({ w: p.left - l.left });
-      i.forEach((y, P) => {
-        if (P > 0) {
-          const C = y.r.left - i[P - 1].r.right;
+      i.forEach(($, S) => {
+        if (S > 0) {
+          const C = $.r.left - i[S - 1].r.right;
           if (C > 2) c.push({ w: C });
         }
-        c.push({ w: y.r.width, it: y });
+        c.push({ w: $.r.width, it: $ });
       });
-      const u = i[i.length - 1].r;
-      const f = l.left + l.width - u.right;
+      const w = i[i.length - 1].r;
+      const f = l.left + l.width - w.right;
       if (f > 2) c.push({ w: f });
-      const M = c.reduce((y, P) => y + P.w, 0) || 1;
-      const v = Math.min(...i.map((y) => y.r.top));
-      const T = Math.max(...i.map((y) => y.r.bottom));
-      const F = (v + T) / 2;
-      const B = i.every((y) => Math.abs((y.r.top + y.r.bottom) / 2 - F) <= 2.5) && i.some((y) => Math.abs(y.r.top - v) > 2.5);
-      const I = c.map((y) => `<col width="${Math.round(y.w)}" style="width:${x(y.w)};">`).join("");
-      void M;
-      const H = c.map((y) => {
-        if (!y.it) return `<td width="${Math.round(y.w)}" style="padding:0;border:none;">&nbsp;</td>`;
-        const P = B ? 0 : y.it.r.top - v;
-        const C = b([{ gap: P, html: rt(y.it.el, { content: { left: y.it.r.left, top: y.it.r.top, width: y.it.r.width } }) }], y.it.r.width);
-        return `<td width="${Math.round(y.w)}" style="padding:0;border:none;vertical-align:${B ? "middle" : "top"};">${C}</td>`;
+      const T = c.reduce(($, S) => $ + S.w, 0) || 1;
+      const v = Math.min(...i.map(($) => $.r.top));
+      const P = Math.max(...i.map(($) => $.r.bottom));
+      const F = (v + P) / 2;
+      const B = i.every(($) => Math.abs(($.r.top + $.r.bottom) / 2 - F) <= 2.5) && i.some(($) => Math.abs($.r.top - v) > 2.5);
+      const I = c.map(($) => `<col width="${Math.round($.w)}" style="width:${x($.w)};">`).join("");
+      void T;
+      const _ = c.map(($) => {
+        if (!$.it) return `<td width="${Math.round($.w)}" style="padding:0;border:none;">&nbsp;</td>`;
+        const S = B ? 0 : $.it.r.top - v;
+        const C = Y([{ gap: S, html: pt($.it.el, { content: { left: $.it.r.left, top: $.it.r.top, width: $.it.r.width } }) }], $.it.r.width);
+        return `<td width="${Math.round($.w)}" style="padding:0;border:none;vertical-align:${B ? "middle" : "top"};">${C}</td>`;
       }).join("");
-      return `${j(l.width, "full")}<colgroup>${I}</colgroup><tr>${H}</tr></table>`;
+      return `${b(l.width, "full")}<colgroup>${I}</colgroup><tr>${_}</tr></table>`;
     }
-    function G(i, s) {
+    function ht(i, a) {
       const l = [...i.childNodes];
       const c = [];
       let p = null;
-      for (const T of l) {
-        const F = N(T);
+      for (const P of l) {
+        const F = z(P);
         if (F === "skip") continue;
         if (F === "box") {
           p = null;
-          const B = T.getBoundingClientRect();
+          const B = P.getBoundingClientRect();
           const I = c[c.length - 1];
           if (I && I.type === "row" && B.top < I.bottom - 1.5) {
-            I.items.push({ el: T, r: B });
+            I.items.push({ el: P, r: B });
             I.bottom = Math.max(I.bottom, B.bottom);
-          } else c.push({ type: "row", items: [{ el: T, r: B }], top: B.top, bottom: B.bottom });
+          } else c.push({ type: "row", items: [{ el: P, r: B }], top: B.top, bottom: B.bottom });
         } else {
           if (!p) {
             p = { type: "run", nodes: [] };
             c.push(p);
           }
-          p.nodes.push(T);
+          p.nodes.push(P);
         }
       }
-      const u = d(i);
-      let f = s.content.top;
-      const M = [];
-      const v = c.some((T) => T.type === "row");
-      c.forEach((T) => {
-        if (T.type === "run") {
-          const F = et(T.nodes, u);
+      const w = d(i);
+      let f = a.content.top;
+      const T = [];
+      const v = c.some((P) => P.type === "row");
+      c.forEach((P) => {
+        if (P.type === "run") {
+          const F = G(P.nodes, w);
           if (!/\S/.test(F.replace(/<[^>]+>|&nbsp;/g, "")) && !/<img|<br/.test(F)) return;
           let B = 0;
           if (v) {
             try {
               const I = t.createRange();
-              I.setStartBefore(T.nodes[0]);
-              I.setEndAfter(T.nodes[T.nodes.length - 1]);
-              const H = I.getBoundingClientRect();
-              if (H.height > 0) {
-                const y = parseFloat(u.lineHeight) || parseFloat(u.fontSize) * 1.4;
-                const P = Math.max(0, (y - H.height) / 2);
-                B = H.top - f - P;
-                f = H.bottom + P;
+              I.setStartBefore(P.nodes[0]);
+              I.setEndAfter(P.nodes[P.nodes.length - 1]);
+              const _ = I.getBoundingClientRect();
+              if (_.height > 0) {
+                const $ = parseFloat(w.lineHeight) || parseFloat(w.fontSize) * 1.4;
+                const S = Math.max(0, ($ - _.height) / 2);
+                B = _.top - f - S;
+                f = _.bottom + S;
               }
             } catch (I) {
             }
           }
-          M.push({ gap: B, html: `<div dir="${u.direction}" style="margin:0;${A(u, g(i))}">${F.replace(/^ +| +$/g, "")}</div>` });
+          T.push({ gap: B, html: `<div dir="${w.direction}" style="margin:0;${A(w, y(i))}">${F.replace(/^ +| +$/g, "")}</div>` });
         } else {
-          const F = T.top - f;
-          const B = T.items.length === 1 ? rt(T.items[0].el, { content: s.content }) : Pt(T.items, s);
-          if (B) M.push({ gap: F, html: B });
-          f = T.bottom;
+          const F = P.top - f;
+          const B = P.items.length === 1 ? pt(P.items[0].el, { content: a.content }) : wt(P.items, a);
+          if (B) T.push({ gap: F, html: B });
+          f = P.bottom;
         }
       });
-      if (!M.length) return "";
-      return b(M, s.content.width);
+      if (!T.length) return "";
+      return Y(T, a.content.width);
     }
-    const ut = d(o), St = g(o), wt = o.getBoundingClientRect(), q = L(ut, St);
-    const dt = o.id === "dailyExamPrintCopies";
-    const U = {
-      left: wt.left + q.b[3].w + q.p[3],
-      top: wt.top + q.b[0].w + q.p[0],
-      width: Math.max(1, wt.width - q.b[1].w - q.b[3].w - q.p[1] - q.p[3])
+    const Q = d(o), xt = y(o), gt = o.getBoundingClientRect(), q = k(Q, xt);
+    const Wt = o.id === "dailyExamPrintCopies";
+    const at = {
+      left: gt.left + q.b[3].w + q.p[3],
+      top: gt.top + q.b[0].w + q.p[0],
+      width: Math.max(1, gt.width - q.b[1].w - q.b[3].w - q.p[1] - q.p[3])
     };
-    const nt = G(o, { content: U });
-    const Wt = typeof readPageMargins === "function" ? readPageMargins() : { right: 1, left: 1 };
+    const D = ht(o, { content: at });
+    const tt = typeof readPageMargins === "function" ? readPageMargins() : { right: 1, left: 1 };
     return {
-      html: nt,
+      html: D,
       images: r,
-      margins: { top: 1, right: Wt.right, bottom: 1, left: Wt.left },
-      dir: ut.direction
+      margins: { top: 1, right: tt.right, bottom: 1, left: tt.left },
+      dir: Q.direction
     };
   }
   const Vt = (o) => {
@@ -15732,9 +15732,9 @@ function importExamFromFile(t) {
   const It = (o) => (o.match(/.{1,76}/g) || []).join("\r\n");
   function Xt(o, e, n) {
     const t = o.margins || { top: 1, right: 1, bottom: 1, left: 1 };
-    const r = (a) => Math.round(a * 10) / 10;
+    const r = (s) => Math.round(s * 10) / 10;
     return `<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
-<head><meta charset="utf-8"><title>${Q(e)}</title>
+<head><meta charset="utf-8"><title>${et(e)}</title>
 <!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->
 <style>
 @page WordSection1 { size: 210mm 297mm; margin: ${r(t.top)}mm ${r(t.right)}mm ${r(t.bottom)}mm ${r(t.left)}mm; mso-page-orientation: portrait; }
@@ -15770,9 +15770,9 @@ td { mso-padding-alt: 0 0 0 0; }
   }
   const qt = 20;
   const Jt = 9525;
-  const gt = (o) => Math.max(0, Math.round(o * 56.6929));
-  const at = (o) => Math.max(0, Math.round(o * qt));
-  const bt = (o) => Math.max(0, Math.round(o * 15));
+  const yt = (o) => Math.max(0, Math.round(o * 56.6929));
+  const ct = (o) => Math.max(0, Math.round(o * qt));
+  const $t = (o) => Math.max(0, Math.round(o * 15));
   const Rt = (o) => Math.max(0, Math.round(o * Jt));
   const Zt = (() => {
     const o = new Uint32Array(256);
@@ -15789,7 +15789,7 @@ td { mso-padding-alt: 0 0 0 0; }
     return (e ^ 4294967295) >>> 0;
   }
   function Yt(o) {
-    const e = o.reduce((r, a) => r + a.length, 0);
+    const e = o.reduce((r, s) => r + s.length, 0);
     const n = new Uint8Array(e);
     let t = 0;
     for (const r of o) {
@@ -15803,22 +15803,22 @@ td { mso-padding-alt: 0 0 0 0; }
     const n = typeof CompressionStream === "function";
     const t = [];
     const r = [];
-    let a = 0;
-    for (const w of o) {
-      const m = e.encode(w.name);
-      let g = w.data, x = 0;
-      if (n && w.data.length > 0) {
+    let s = 0;
+    for (const g of o) {
+      const m = e.encode(g.name);
+      let y = g.data, x = 0;
+      if (n && g.data.length > 0) {
         try {
-          const L = new CompressionStream("deflate-raw");
-          const z = new Uint8Array(await new Response(new Blob([w.data]).stream().pipeThrough(L)).arrayBuffer());
-          if (z.length < w.data.length) {
-            g = z;
+          const k = new CompressionStream("deflate-raw");
+          const X = new Uint8Array(await new Response(new Blob([g.data]).stream().pipeThrough(k)).arrayBuffer());
+          if (X.length < g.data.length) {
+            y = X;
             x = 8;
           }
-        } catch (L) {
+        } catch (k) {
         }
       }
-      const D = Kt(w.data);
+      const L = Kt(g.data);
       const A = new DataView(new ArrayBuffer(30));
       A.setUint32(0, 67324752, true);
       A.setUint16(4, 20, true);
@@ -15826,48 +15826,48 @@ td { mso-padding-alt: 0 0 0 0; }
       A.setUint16(8, x, true);
       A.setUint16(10, 0, true);
       A.setUint16(12, 33, true);
-      A.setUint32(14, D, true);
-      A.setUint32(18, g.length, true);
-      A.setUint32(22, w.data.length, true);
+      A.setUint32(14, L, true);
+      A.setUint32(18, y.length, true);
+      A.setUint32(22, g.data.length, true);
       A.setUint16(26, m.length, true);
       A.setUint16(28, 0, true);
-      r.push(new Uint8Array(A.buffer), m, g);
-      t.push({ nameBytes: m, crc: D, method: x, csize: g.length, usize: w.data.length, offset: a });
-      a += 30 + m.length + g.length;
+      r.push(new Uint8Array(A.buffer), m, y);
+      t.push({ nameBytes: m, crc: L, method: x, csize: y.length, usize: g.data.length, offset: s });
+      s += 30 + m.length + y.length;
     }
-    const d = a;
-    for (const w of t) {
+    const d = s;
+    for (const g of t) {
       const m = new DataView(new ArrayBuffer(46));
       m.setUint32(0, 33639248, true);
       m.setUint16(4, 20, true);
       m.setUint16(6, 20, true);
       m.setUint16(8, 2048, true);
-      m.setUint16(10, w.method, true);
+      m.setUint16(10, g.method, true);
       m.setUint16(12, 0, true);
       m.setUint16(14, 33, true);
-      m.setUint32(16, w.crc, true);
-      m.setUint32(20, w.csize, true);
-      m.setUint32(24, w.usize, true);
-      m.setUint16(28, w.nameBytes.length, true);
+      m.setUint32(16, g.crc, true);
+      m.setUint32(20, g.csize, true);
+      m.setUint32(24, g.usize, true);
+      m.setUint16(28, g.nameBytes.length, true);
       m.setUint16(30, 0, true);
       m.setUint16(32, 0, true);
       m.setUint16(34, 0, true);
       m.setUint16(36, 0, true);
       m.setUint32(38, 0, true);
-      m.setUint32(42, w.offset, true);
-      r.push(new Uint8Array(m.buffer), w.nameBytes);
-      a += 46 + w.nameBytes.length;
+      m.setUint32(42, g.offset, true);
+      r.push(new Uint8Array(m.buffer), g.nameBytes);
+      s += 46 + g.nameBytes.length;
     }
-    const $ = new DataView(new ArrayBuffer(22));
-    $.setUint32(0, 101010256, true);
-    $.setUint16(4, 0, true);
-    $.setUint16(6, 0, true);
-    $.setUint16(8, t.length, true);
-    $.setUint16(10, t.length, true);
-    $.setUint32(12, a - d, true);
-    $.setUint32(16, d, true);
-    $.setUint16(20, 0, true);
-    r.push(new Uint8Array($.buffer));
+    const h = new DataView(new ArrayBuffer(22));
+    h.setUint32(0, 101010256, true);
+    h.setUint16(4, 0, true);
+    h.setUint16(6, 0, true);
+    h.setUint16(8, t.length, true);
+    h.setUint16(10, t.length, true);
+    h.setUint32(12, s - d, true);
+    h.setUint32(16, d, true);
+    h.setUint16(20, 0, true);
+    r.push(new Uint8Array(h.buffer));
     return new Blob([Yt(r)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
   }
   function K(o) {
@@ -15886,14 +15886,14 @@ td { mso-padding-alt: 0 0 0 0; }
     if (!e) return null;
     const n = parseFloat(e[1]);
     const t = e[2] || "pt";
-    if (t === "px") return n * R;
+    if (t === "px") return n * U;
     if (t === "mm") return n * 2.83465;
     if (t === "cm") return n * 28.3465;
     if (t === "in") return n * 72;
     if (t === "%") return null;
     return n;
   }
-  function mt(o) {
+  function ft(o) {
     if (!o) return null;
     const e = /#([0-9a-f]{6}|[0-9a-f]{3})/i.exec(o);
     if (!e) return null;
@@ -15906,11 +15906,11 @@ td { mso-padding-alt: 0 0 0 0; }
     const e = String(o).trim().toLowerCase();
     if (e === "none" || e === "hidden" || e === "0" || e === "0pt") return { style: "nil", w: 0, color: null };
     let n = null, t = "single", r = null;
-    for (const a of e.split(/\s+/)) {
-      if (/^[\d.]+(pt|px|mm|cm|in)?$/.test(a)) n = O(a);
-      else if (/^(solid|dashed|dotted|double)$/.test(a)) t = a;
+    for (const s of e.split(/\s+/)) {
+      if (/^[\d.]+(pt|px|mm|cm|in)?$/.test(s)) n = O(s);
+      else if (/^(solid|dashed|dotted|double)$/.test(s)) t = s;
       else {
-        const d = mt(a);
+        const d = ft(s);
         if (d) r = d;
       }
     }
@@ -15953,8 +15953,8 @@ td { mso-padding-alt: 0 0 0 0; }
       }
     }
     ["top", "right", "bottom", "left"].forEach((t, r) => {
-      const a = o["padding-" + t];
-      if (a !== void 0) e[r] = O(a) || 0;
+      const s = o["padding-" + t];
+      if (s !== void 0) e[r] = O(s) || 0;
     });
     return e;
   }
@@ -15966,7 +15966,7 @@ td { mso-padding-alt: 0 0 0 0; }
   function ee(o) {
     const e = [];
     if (o.font) {
-      const n = k(o.font);
+      const n = j(o.font);
       e.push(`<w:rFonts w:ascii="${n}" w:hAnsi="${n}" w:eastAsia="${n}" w:cs="${n}"/>`);
     }
     if (o.bold) e.push("<w:b/><w:bCs/>");
@@ -15985,7 +15985,7 @@ td { mso-padding-alt: 0 0 0 0; }
   function Dt(o, e) {
     let n = String(o).replace(/ /g, " ");
     if (/^[Ⓐ-Ⓩ]\s+\d+$/.test(n.trim())) n = n.trim().replace(/\s+/, "\xA0");
-    const t = Q(n);
+    const t = et(n);
     if (!t) return "";
     return `<w:r>${ee(e)}<w:t xml:space="preserve">${t}</w:t></w:r>`;
   }
@@ -15998,8 +15998,8 @@ td { mso-padding-alt: 0 0 0 0; }
     if (r === "U") t.underline = true;
     if (r === "SUB") t.sub = true;
     if (r === "SUP") t.sup = true;
-    const a = Nt(n);
-    if (a) t.font = a;
+    const s = Nt(n);
+    if (s) t.font = s;
     const d = O(n["font-size"] || n["mso-bidi-font-size"]);
     if (d) t.sizePt = d;
     if (n["font-weight"] && parseInt(n["font-weight"], 10) >= 600) t.bold = true;
@@ -16007,8 +16007,8 @@ td { mso-padding-alt: 0 0 0 0; }
     if (n["font-style"] === "italic") t.italic = true;
     if (n["font-style"] === "normal") t.italic = false;
     if (n["text-decoration"] && n["text-decoration"] !== "none") t.underline = true;
-    const $ = mt(n["color"]);
-    if ($) t.color = $;
+    const h = ft(n["color"]);
+    if (h) t.color = h;
     if (n["direction"] === "rtl") t.rtl = true;
     if (n["direction"] === "ltr") t.rtl = false;
     return t;
@@ -16018,22 +16018,22 @@ td { mso-padding-alt: 0 0 0 0; }
     const t = e.imgMap.get(n);
     if (!t) return "";
     const r = K(o.getAttribute("style") || "");
-    let a = parseFloat(o.getAttribute("width"));
-    if (!a) {
-      const g = O(r["width"]);
-      if (g) a = g / R;
+    let s = parseFloat(o.getAttribute("width"));
+    if (!s) {
+      const y = O(r["width"]);
+      if (y) s = y / U;
     }
-    if (!a || a <= 0) a = 100;
+    if (!s || s <= 0) s = 100;
     let d = parseFloat(o.getAttribute("height"));
     if (!d) {
-      const g = O(r["height"]);
-      if (g) d = g / R;
+      const y = O(r["height"]);
+      if (y) d = y / U;
     }
-    if (!d || d <= 0) d = a;
-    const $ = Rt(a), w = Rt(d);
-    if (d * R > (e.paraImgH || 0)) e.paraImgH = d * R;
+    if (!d || d <= 0) d = s;
+    const h = Rt(s), g = Rt(d);
+    if (d * U > (e.paraImgH || 0)) e.paraImgH = d * U;
     const m = e.nextPicId++;
-    return `<w:r><w:drawing><wp:inline xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><wp:extent cx="${$}" cy="${w}"/><wp:docPr id="${m}" name="Picture ${m}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${m}" name="${k(t.name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${t.rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${$}" cy="${w}"/></a:xfrm><a:prstGeom prst="rect"/></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+    return `<w:r><w:drawing><wp:inline xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><wp:extent cx="${h}" cy="${g}"/><wp:docPr id="${m}" name="Picture ${m}"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="${m}" name="${j(t.name)}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${t.rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${h}" cy="${g}"/></a:xfrm><a:prstGeom prst="rect"/></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
   }
   function Lt(o, e, n) {
     let t = "";
@@ -16041,11 +16041,11 @@ td { mso-padding-alt: 0 0 0 0; }
       if (r.nodeType === 3) {
         t += Dt(r.nodeValue, e);
       } else if (r.nodeType === 1) {
-        const a = r.tagName;
-        if (a === "BR") t += "<w:r><w:br/></w:r>";
-        else if (a === "IMG") t += oe(r, n);
-        else if (a === "svg") {
-        } else if (a === "MJX-CONTAINER" || a === "MATH") t += Dt(r.textContent || "", e);
+        const s = r.tagName;
+        if (s === "BR") t += "<w:r><w:br/></w:r>";
+        else if (s === "IMG") t += oe(r, n);
+        else if (s === "svg") {
+        } else if (s === "MJX-CONTAINER" || s === "MATH") t += Dt(r.textContent || "", e);
         else {
           const d = ne(r, e);
           t += Lt([...r.childNodes], d, n);
@@ -16054,82 +16054,82 @@ td { mso-padding-alt: 0 0 0 0; }
     }
     return t;
   }
-  function Mt(o, e, n) {
+  function Pt(o, e, n) {
     const t = {};
     const r = e["text-align"];
     if (r === "right" || r === "left" || r === "center" || r === "justify") t.align = r;
-    const a = O(e["line-height"]);
-    if (a) t.lineHeightPt = a;
+    const s = O(e["line-height"]);
+    if (s) t.lineHeightPt = s;
     const d = O(e["font-size"]);
     if (d) t.fontSizePt = d;
     if (e["direction"]) t.dir = e["direction"];
-    const $ = mt(e["background"]);
-    if ($) t.bg = $;
-    const w = {
+    const h = ft(e["background"]);
+    if (h) t.bg = h;
+    const g = {
       font: Nt(e) || n.defaultFont,
       sizePt: O(e["font-size"]) || n.defaultSizePt,
       bold: parseInt(e["font-weight"], 10) >= 600,
       italic: e["font-style"] === "italic",
       underline: e["text-decoration"] === "underline",
-      color: mt(e["color"]) || "000000",
+      color: ft(e["color"]) || "000000",
       rtl: e["direction"] === "rtl"
     };
-    if (w.font) n.fonts.add(w.font);
+    if (g.font) n.fonts.add(g.font);
     n.paraImgH = 0;
-    const m = Lt(o, w, n);
-    const g = [];
-    const x = t.dir === "rtl" || w.rtl;
-    if (x) g.push("<w:bidi/>");
+    const m = Lt(o, g, n);
+    const y = [];
+    const x = t.dir === "rtl" || g.rtl;
+    if (x) y.push("<w:bidi/>");
     if (t.align) {
-      if (!(x && t.align === "right")) g.push(`<w:jc w:val="${t.align}"/>`);
+      if (!(x && t.align === "right")) y.push(`<w:jc w:val="${t.align}"/>`);
     }
-    if (t.bg) g.push(`<w:shd w:val="clear" w:color="auto" w:fill="${t.bg}"/>`);
+    if (t.bg) y.push(`<w:shd w:val="clear" w:color="auto" w:fill="${t.bg}"/>`);
     if (t.lineHeightPt && t.fontSizePt) {
       const A = Math.max(t.lineHeightPt, n.paraImgH || 0);
-      const L = Math.max(1, Math.round(A * 20));
-      g.push(`<w:spacing w:line="${L}" w:lineRule="exact"/>`);
+      const k = Math.max(1, Math.round(A * 20));
+      y.push(`<w:spacing w:line="${k}" w:lineRule="exact"/>`);
     }
-    const D = m || '<w:r><w:t xml:space="preserve"> </w:t></w:r>';
-    return `<w:p>${g.length ? `<w:pPr>${g.join("")}</w:pPr>` : ""}${D}</w:p>`;
+    const L = m || '<w:r><w:t xml:space="preserve"> </w:t></w:r>';
+    return `<w:p>${y.length ? `<w:pPr>${y.join("")}</w:pPr>` : ""}${L}</w:p>`;
   }
   function ie(o, e) {
-    return Mt([...o.childNodes], K(o.getAttribute("style") || ""), e);
+    return Pt([...o.childNodes], K(o.getAttribute("style") || ""), e);
   }
   function kt(o) {
     return [...o.children].some((e) => e.tagName === "TABLE" || (e.tagName === "DIV" || e.tagName === "SECTION") && kt(e));
   }
-  function Tt(o, e) {
+  function St(o, e) {
     let n = "";
     let t = [];
     const r = () => {
       if (!t.length) return;
-      let a = [];
+      let s = [];
       for (const d of t) {
         if (d.nodeType === 1 && (d.tagName === "DIV" || d.tagName === "P")) {
-          if (a.length) {
-            n += Mt(a, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
-            a = [];
+          if (s.length) {
+            n += Pt(s, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
+            s = [];
           }
           n += ie(d, e);
-        } else a.push(d);
+        } else s.push(d);
       }
-      if (a.length) n += Mt(a, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
+      if (s.length) n += Pt(s, K(o.getAttribute ? o.getAttribute("style") || "" : ""), e);
       t = [];
     };
-    for (const a of [...o.childNodes]) {
-      if (a.nodeType === 3) {
-        if (/\S/.test(a.nodeValue)) t.push(a);
+    for (const s of [...o.childNodes]) {
+      if (s.nodeType === 3) {
+        if (/\S/.test(s.nodeValue)) t.push(s);
         continue;
       }
-      if (a.nodeType !== 1) continue;
-      const d = a.tagName;
+      if (s.nodeType !== 1) continue;
+      const d = s.tagName;
       if (d === "TABLE") {
         r();
-        n += re(a, e);
-      } else if ((d === "DIV" || d === "P" || d === "SECTION" || d === "UL" || d === "OL" || d === "LI") && kt(a)) {
+        n += re(s, e);
+      } else if ((d === "DIV" || d === "P" || d === "SECTION" || d === "UL" || d === "OL" || d === "LI") && kt(s)) {
         r();
-        n += Tt(a, e);
-      } else t.push(a);
+        n += St(s, e);
+      } else t.push(s);
     }
     r();
     return n;
@@ -16138,118 +16138,134 @@ td { mso-padding-alt: 0 0 0 0; }
     const n = K(o.getAttribute("style") || "");
     const t = parseFloat(o.getAttribute("width")) || null;
     const r = [...o.rows];
-    let a = [];
+    let s = [];
     const d = o.querySelector(":scope > colgroup");
     if (d) {
-      a = [...d.querySelectorAll("col")].map((b) => {
-        const h = parseFloat(b.getAttribute("width"));
-        return h ? bt(h) : null;
+      s = [...d.querySelectorAll("col")].map((u) => {
+        const b = parseFloat(u.getAttribute("width"));
+        return b ? $t(b) : null;
       });
     }
-    if (!a.length || a.some((b) => !b)) {
-      const b = r[0];
-      if (b) {
-        a = [...b.cells].map((h) => {
-          const j = parseFloat(h.getAttribute("width"));
-          if (j) return bt(j);
-          const S = O(K(h.getAttribute("style") || "")["width"]);
-          return S ? at(S) : null;
+    if (!s.length || s.some((u) => !u)) {
+      const u = r[0];
+      if (u) {
+        s = [...u.cells].map((b) => {
+          const M = parseFloat(b.getAttribute("width"));
+          if (M) return $t(M);
+          const z = O(K(b.getAttribute("style") || "")["width"]);
+          return z ? ct(z) : null;
         });
       }
     }
-    const $ = t ? bt(t) : a.reduce((b, h) => b + (h || 0), 0) || 0;
-    if (!a.length) a = [$ || 1440];
-    const w = a.reduce((b, h) => b + (h || 0), 0);
-    const m = a.filter((b) => !b).length;
-    if (m && $ > w) {
-      const b = Math.floor(($ - w) / m);
-      a = a.map((h) => h || b);
+    const h = t ? $t(t) : s.reduce((u, b) => u + (b || 0), 0) || 0;
+    if (!s.length) s = [h || 1440];
+    const g = s.reduce((u, b) => u + (b || 0), 0);
+    const m = s.filter((u) => !u).length;
+    if (m && h > g) {
+      const u = Math.floor((h - g) / m);
+      s = s.map((b) => b || u);
     } else if (m) {
-      a = a.map((b) => b || 1440);
+      s = s.map((u) => u || 1440);
     }
-    const g = zt(n);
-    const x = (b) => {
-      const h = g[b];
-      if (!h || h.style === "nil" || h.w <= 0) return `<w:${b} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
-      return `<w:${b} w:val="${h.style}" w:sz="${Math.max(1, Math.round(h.w * 8))}" w:space="0" w:color="${h.color || "000000"}"/>`;
+    const y = s.reduce((u, b) => u + b, 0);
+    if (h > 0 && y > 0 && y !== h) {
+      const u = h / y;
+      let b = 0;
+      s = s.map((M, z) => {
+        if (z === s.length - 1) return Math.max(1, h - b);
+        const R = Math.max(1, Math.round(M * u));
+        b += R;
+        return R;
+      });
+    }
+    const x = zt(n);
+    const L = (u) => {
+      const b = x[u];
+      if (!b || b.style === "nil" || b.w <= 0) return `<w:${u} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
+      return `<w:${u} w:val="${b.style}" w:sz="${Math.max(1, Math.round(b.w * 8))}" w:space="0" w:color="${b.color || "000000"}"/>`;
     };
-    const D = ["top", "right", "bottom", "left"].some((b) => {
-      const h = g[b];
-      return h && h.style !== "nil" && h.w > 0;
+    const A = ["top", "right", "bottom", "left"].some((u) => {
+      const b = x[u];
+      return b && b.style !== "nil" && b.w > 0;
     });
-    const A = [
-      `<w:tblW w:w="${$ || a.reduce((b, h) => b + h, 0)}" w:type="dxa"/>`,
+    const k = [
+      `<w:tblW w:w="${h || s.reduce((u, b) => u + b, 0)}" w:type="dxa"/>`,
       '<w:tblLayout w:type="fixed"/>',
-      D ? `<w:tblBorders>${["top", "left", "bottom", "right"].map(x).join("")}<w:insideH w:val="nil" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="nil" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders>` : ""
+      A ? `<w:tblBorders>${["top", "left", "bottom", "right"].map(L).join("")}<w:insideH w:val="nil" w:sz="0" w:space="0" w:color="auto"/><w:insideV w:val="nil" w:sz="0" w:space="0" w:color="auto"/></w:tblBorders>` : ""
     ].filter(Boolean).join("");
-    const L = `<w:tblGrid>${a.map((b) => `<w:gridCol w:w="${b}"/>`).join("")}</w:tblGrid>`;
-    const z = new Array(a.length).fill(0);
-    let lt = "";
-    for (const b of r) {
-      const h = K(b.getAttribute("style") || "");
-      const j = O(h["height"]);
-      const S = /page-break-inside\s*:\s*avoid/.test(b.getAttribute("style") || "");
-      const N = [];
-      if (j) N.push(`<w:trHeight w:val="${at(j)}" w:hRule="atLeast"/>`);
-      if (S) N.push("<w:cantSplit/>");
+    const X = `<w:tblGrid>${s.map((u) => `<w:gridCol w:w="${u}"/>`).join("")}</w:tblGrid>`;
+    const W = new Array(s.length).fill(0);
+    let Y = "";
+    for (const u of r) {
+      const b = K(u.getAttribute("style") || "");
+      const M = O(b["height"]);
+      const z = /page-break-inside\s*:\s*avoid/.test(u.getAttribute("style") || "");
+      const R = [];
+      if (M) R.push(`<w:trHeight w:val="${ct(M)}" w:hRule="atLeast"/>`);
+      if (z) R.push("<w:cantSplit/>");
       let E = 0;
-      let W = "";
-      const et = () => {
-        W += `<w:tc><w:tcPr><w:tcW w:w="${a[E]}" w:type="dxa"/><w:vMerge/></w:tcPr><w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p></w:tc>`;
+      let G = "";
+      const rt = () => {
+        G += `<w:tc><w:tcPr><w:tcW w:w="${s[E]}" w:type="dxa"/><w:vMerge/></w:tcPr><w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p></w:tc>`;
         E++;
       };
-      for (const _ of [...b.cells]) {
-        while (E < a.length && z[E] > 0) {
-          z[E]--;
-          et();
+      for (const N of [...u.cells]) {
+        while (E < s.length && W[E] > 0) {
+          W[E]--;
+          rt();
         }
-        if (E >= a.length) break;
-        const Y = Math.max(1, parseInt(_.getAttribute("colspan") || "1", 10));
-        const ft = Math.max(1, parseInt(_.getAttribute("rowspan") || "1", 10));
-        const ct = K(_.getAttribute("style") || "");
-        const yt = parseFloat(_.getAttribute("width"));
-        let rt = yt ? bt(yt) : 0;
-        if (!rt) {
-          for (let U = 0; U < Y && E + U < a.length; U++) rt += a[E + U];
+        if (E >= s.length) break;
+        const st = Math.max(1, parseInt(N.getAttribute("colspan") || "1", 10));
+        const ut = Math.max(1, parseInt(N.getAttribute("rowspan") || "1", 10));
+        const dt = K(N.getAttribute("style") || "");
+        const pt = parseFloat(N.getAttribute("width"));
+        let wt = pt ? $t(pt) : 0;
+        if (!wt) {
+          for (let D = 0; D < st && E + D < s.length; D++) wt += s[E + D];
         }
-        const Pt = zt(ct);
-        const G = te(ct);
-        if (/^[Ⓐ-Ⓩ]\s*\d+$/.test((_.textContent || "").trim())) {
-          G[1] = 1;
-          G[3] = 1;
+        const ht = zt(dt);
+        const Q = te(dt);
+        if (/^[Ⓐ-Ⓩ]\s*\d+$/.test((N.textContent || "").trim())) {
+          Q[1] = 1;
+          Q[3] = 1;
         }
-        const ut = mt(ct["background"]);
-        const St = { middle: "middle", bottom: "bottom" }[ct["vertical-align"]] || "top";
-        const wt = (U) => {
-          const nt = Pt[U];
-          if (!nt || nt.style === "nil" || nt.w <= 0) return `<w:${U} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
-          return `<w:${U} w:val="${nt.style}" w:sz="${Math.max(1, Math.round(nt.w * 8))}" w:space="0" w:color="${nt.color || "000000"}"/>`;
+        const xt = ft(dt["background"]);
+        const gt = { middle: "middle", bottom: "bottom" }[dt["vertical-align"]] || "top";
+        const q = (D) => {
+          const tt = ht[D];
+          if (!tt || tt.style === "nil" || tt.w <= 0) return `<w:${D} w:val="nil" w:sz="0" w:space="0" w:color="auto"/>`;
+          return `<w:${D} w:val="${tt.style}" w:sz="${Math.max(1, Math.round(tt.w * 8))}" w:space="0" w:color="${tt.color || "000000"}"/>`;
         };
-        const q = [
-          `<w:tcW w:w="${rt}" w:type="dxa"/>`,
-          Y > 1 ? `<w:gridSpan w:val="${Y}"/>` : "",
-          ft > 1 ? '<w:vMerge w:val="restart"/>' : "",
-          `<w:tcBorders>${["top", "left", "bottom", "right"].map(wt).join("")}</w:tcBorders>`,
-          ut ? `<w:shd w:val="clear" w:color="auto" w:fill="${ut}"/>` : "",
-          `<w:vAlign w:val="${St}"/>`,
-          `<w:tcMar><w:top w:w="${at(G[0])}" w:type="dxa"/><w:right w:w="${at(G[1])}" w:type="dxa"/><w:bottom w:w="${at(G[2])}" w:type="dxa"/><w:left w:w="${at(G[3])}" w:type="dxa"/></w:tcMar>`
+        const Wt = [
+          `<w:tcW w:w="${wt}" w:type="dxa"/>`,
+          st > 1 ? `<w:gridSpan w:val="${st}"/>` : "",
+          ut > 1 ? '<w:vMerge w:val="restart"/>' : "",
+          `<w:tcBorders>${["top", "left", "bottom", "right"].map(q).join("")}</w:tcBorders>`,
+          xt ? `<w:shd w:val="clear" w:color="auto" w:fill="${xt}"/>` : "",
+          `<w:vAlign w:val="${gt}"/>`,
+          `<w:tcMar><w:top w:w="${ct(Q[0])}" w:type="dxa"/><w:right w:w="${ct(Q[1])}" w:type="dxa"/><w:bottom w:w="${ct(Q[2])}" w:type="dxa"/><w:left w:w="${ct(Q[3])}" w:type="dxa"/></w:tcMar>`
         ].filter(Boolean).join("");
-        let dt = Tt(_, e);
-        if (!dt) dt = '<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>';
-        else if (!dt.trimEnd().endsWith("</w:p>")) dt += '<w:p><w:pPr><w:spacing w:line="1" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="1"/><w:szCs w:val="1"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>';
-        W += `<w:tc><w:tcPr>${q}</w:tcPr>${dt}</w:tc>`;
-        if (ft > 1) {
-          for (let U = 0; U < Y && E + U < a.length; U++) z[E + U] = ft - 1;
+        let at = St(N, e);
+        if (!at) at = '<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>';
+        else if (!at.trimEnd().endsWith("</w:p>")) at += '<w:p><w:pPr><w:spacing w:line="1" w:lineRule="exact"/></w:pPr><w:r><w:rPr><w:sz w:val="1"/><w:szCs w:val="1"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>';
+        G += `<w:tc><w:tcPr>${Wt}</w:tcPr>${at}</w:tc>`;
+        if (ut > 1) {
+          for (let D = 0; D < st && E + D < s.length; D++) W[E + D] = ut - 1;
         }
-        E += Y;
+        E += st;
       }
-      while (E < a.length && z[E] > 0) {
-        z[E]--;
-        et();
+      while (E < s.length && W[E] > 0) {
+        W[E]--;
+        rt();
       }
-      lt += `<w:tr>${N.length ? `<w:trPr>${N.join("")}</w:trPr>` : ""}${W}</w:tr>`;
+      if (!G) {
+        for (let N = 0; N < W.length; N++) if (W[N] > 0) W[N]--;
+        continue;
+      }
+      Y += `<w:tr>${R.length ? `<w:trPr>${R.join("")}</w:trPr>` : ""}${G}</w:tr>`;
     }
-    return `<w:tbl><w:tblPr>${A}</w:tblPr>${L}${lt}</w:tbl>`;
+    if (!Y) return "";
+    return `<w:tbl><w:tblPr>${k}</w:tblPr>${X}${Y}</w:tbl>`;
   }
   async function se(o) {
     return new Promise((e, n) => {
@@ -16286,67 +16302,67 @@ td { mso-padding-alt: 0 0 0 0; }
       langBidi: n === "CKB" ? "ckb" : n === "AR-SA" ? "ar-SA" : "en-US"
     };
     let r = 3;
-    for (const S of o.images) {
-      let N = S.name, E = S.mime, W = S.base64;
-      if (E === "image/webp") {
+    for (const M of o.images) {
+      let z = M.name, R = M.mime, E = M.base64;
+      if (R === "image/webp") {
         try {
-          const et = await se("data:" + E + ";base64," + W);
-          const _ = /^data:image\/png;base64,(.*)$/s.exec(et);
-          if (_) {
-            W = _[1];
-            E = "image/png";
-            N = N.replace(/\.webp$/i, ".png");
+          const G = await se("data:" + R + ";base64," + E);
+          const rt = /^data:image\/png;base64,(.*)$/s.exec(G);
+          if (rt) {
+            E = rt[1];
+            R = "image/png";
+            z = z.replace(/\.webp$/i, ".png");
           }
-        } catch (et) {
+        } catch (G) {
         }
       }
-      t.imgMap.set(S.name, { rid: "rId" + r++, name: N, mime: E, base64: W });
+      t.imgMap.set(M.name, { rid: "rId" + r++, name: z, mime: R, base64: E });
     }
     try {
-      const S = document.querySelector(".paper-page");
-      if (S) {
-        const N = getComputedStyle(S);
-        const E = ht(N.fontFamily);
-        if (E) t.defaultFont = E;
-        const W = parseFloat(N.fontSize) * R;
-        if (W) t.defaultSizePt = Math.round(W);
+      const M = document.querySelector(".paper-page");
+      if (M) {
+        const z = getComputedStyle(M);
+        const R = bt(z.fontFamily);
+        if (R) t.defaultFont = R;
+        const E = parseFloat(z.fontSize) * U;
+        if (E) t.defaultSizePt = Math.round(E);
       }
-    } catch (S) {
+    } catch (M) {
     }
-    const a = new DOMParser().parseFromString(o.html, "text/html");
-    let d = Tt(a.body, t);
+    const s = new DOMParser().parseFromString(o.html, "text/html");
+    let d = St(s.body, t);
     if (!d) d = '<w:p><w:r><w:t xml:space="preserve"> </w:t></w:r></w:p>';
-    const $ = o.margins || { top: 1, right: 1, bottom: 1, left: 1 };
-    const w = `<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="${gt($.top)}" w:right="${gt($.right)}" w:bottom="${gt($.bottom)}" w:left="${gt($.left)}" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="708"/><w:docGrid w:linePitch="360"/></w:sectPr>`;
+    const h = o.margins || { top: 1, right: 1, bottom: 1, left: 1 };
+    const g = `<w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="${yt(h.top)}" w:right="${yt(h.right)}" w:bottom="${yt(h.bottom)}" w:left="${yt(h.left)}" w:header="720" w:footer="720" w:gutter="0"/><w:cols w:space="708"/><w:docGrid w:linePitch="360"/></w:sectPr>`;
     const m = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${d}${w}</w:body></w:document>`;
-    const g = [...t.fonts];
-    if (!g.includes(t.defaultFont)) g.push(t.defaultFont);
-    const x = k(t.defaultFont);
-    const D = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>${d}${g}</w:body></w:document>`;
+    const y = [...t.fonts];
+    if (!y.includes(t.defaultFont)) y.push(t.defaultFont);
+    const x = j(t.defaultFont);
+    const L = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="${x}" w:hAnsi="${x}" w:eastAsia="${x}" w:cs="${x}"/><w:sz w:val="${t.defaultSizePt * 2}"/><w:szCs w:val="${t.defaultSizePt * 2}"/><w:lang w:val="en-US" w:bidi="${t.langBidi}"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/><w:pPr><w:spacing w:after="0" w:line="240" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="${x}" w:hAnsi="${x}" w:eastAsia="${x}" w:cs="${x}"/><w:sz w:val="${t.defaultSizePt * 2}"/><w:szCs w:val="${t.defaultSizePt * 2}"/></w:rPr></w:style></w:styles>`;
     const A = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${g.map((S) => `<w:font w:name="${k(S)}"><w:family w:val="${/times|naskh|traditional|simplified/i.test(S) ? "roman" : "swiss"}"/><w:pitch w:val="variable"/></w:font>`).join("")}</w:fonts>`;
-    const L = [...t.imgMap.values()].map((S) => `<Relationship Id="${S.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${S.name}"/>`).join("");
-    const z = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>${L}</Relationships>`;
-    const lt = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:fonts xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">${y.map((M) => `<w:font w:name="${j(M)}"><w:family w:val="${/times|naskh|traditional|simplified/i.test(M) ? "roman" : "swiss"}"/><w:pitch w:val="variable"/></w:font>`).join("")}</w:fonts>`;
+    const k = [...t.imgMap.values()].map((M) => `<Relationship Id="${M.rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${M.name}"/>`).join("");
+    const X = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>${k}</Relationships>`;
+    const W = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="jpeg" ContentType="image/jpeg"/><Default Extension="gif" ContentType="image/gif"/><Default Extension="webp" ContentType="image/webp"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/fontTable.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml"/></Types>`;
-    const b = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+    const Y = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
-    const h = new TextEncoder();
-    const j = [
-      { name: "[Content_Types].xml", data: h.encode(lt) },
-      { name: "_rels/.rels", data: h.encode(b) },
-      { name: "word/document.xml", data: h.encode(m) },
-      { name: "word/_rels/document.xml.rels", data: h.encode(z) },
-      { name: "word/styles.xml", data: h.encode(D) },
-      { name: "word/fontTable.xml", data: h.encode(A) }
+    const u = new TextEncoder();
+    const b = [
+      { name: "[Content_Types].xml", data: u.encode(W) },
+      { name: "_rels/.rels", data: u.encode(Y) },
+      { name: "word/document.xml", data: u.encode(m) },
+      { name: "word/_rels/document.xml.rels", data: u.encode(X) },
+      { name: "word/styles.xml", data: u.encode(L) },
+      { name: "word/fontTable.xml", data: u.encode(A) }
     ];
-    for (const S of t.imgMap.values()) {
-      j.push({ name: "word/media/" + S.name, data: ae(S.base64) });
+    for (const M of t.imgMap.values()) {
+      b.push({ name: "word/media/" + M.name, data: ae(M.base64) });
     }
-    return Qt(j);
+    return Qt(b);
   }
   async function jt(o) {
     const e = document.getElementById("examKindInput")?.value === "daily";
@@ -16363,22 +16379,22 @@ td { mso-padding-alt: 0 0 0 0; }
     }
     const r = Bt(t);
     n && n();
-    const a = await r;
+    const s = await r;
     try {
-      await Ft(a);
-      const d = a.contentDocument;
-      const $ = e ? d.getElementById("dailyExamPrintCopies") : d.querySelector(".paper-page");
+      await Ft(s);
+      const d = s.contentDocument;
+      const h = e ? d.getElementById("dailyExamPrintCopies") : d.querySelector(".paper-page");
       d.querySelectorAll(".action-btns").forEach((x) => x.remove());
       try {
-        await window.__math?.rasterizeIn?.($, 3);
+        await window.__math?.rasterizeIn?.(h, 3);
       } catch (x) {
       }
-      const w = await Ht($, a.contentWindow, o);
+      const g = await Ht(h, s.contentWindow, o);
       const m = (document.getElementById("subjectInput")?.value || "").trim() || "exam";
-      const g = typeof currentLang === "string" && currentLang === "en" ? "EN-US" : currentLang === "ku" ? "CKB" : "AR-SA";
-      return { result: w, page: Xt(w, m, g), images: w.images, title: m, lang: g };
+      const y = typeof currentLang === "string" && currentLang === "en" ? "EN-US" : currentLang === "ku" ? "CKB" : "AR-SA";
+      return { result: g, page: Xt(g, m, y), images: g.images, title: m, lang: y };
     } finally {
-      a.remove();
+      s.remove();
     }
   }
   window.exportExamToWord = async function() {
@@ -16399,7 +16415,7 @@ td { mso-padding-alt: 0 0 0 0; }
       downloadExport(new Blob([n], { type: "application/msword" }), exportFileName("doc"));
     }
   };
-  window.__wordExport = { buildWord: jt, makeFrame: Bt, prepareFrame: Ft, pickFont: ht, hex: tt };
+  window.__wordExport = { buildWord: jt, makeFrame: Bt, prepareFrame: Ft, pickFont: bt, hex: nt };
 })();
 </script>
 <script id="preview-parity">
