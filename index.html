@@ -2427,6 +2427,7 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         }
         body.show-answers .exam-table-answer {
             display: inline;
+            color: #0369a1 !important;
         }
         /* مقابض تغيير حجم الجدول بالسحب على الورقة (شاشة فقط؛ تُخفى في
            الطباعة وتُزال من كل النسخ). الغلاف حول الجدول يحمل المقابض
@@ -2537,6 +2538,67 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
         }
         .table-side-row .table-question:last-child {
             margin-bottom: 0;
+        }
+        /* نوع سؤال «نص وأسئلة»: نص أو شعر في صندوق، وتحته أسئلة فرعية
+           (أ، ب، ج...) اختيارات أو فراغات يستخرج الطالب أجوبتها من النص */
+        .reading-passage {
+            border: 1px solid #9db4c8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            line-height: 2;
+            background: #f8fafc;
+            text-align: justify;
+            margin: 10px 0;
+            white-space: pre-line;
+        }
+        .reading-passage.reading-poem {
+            text-align: center;
+            font-weight: 600;
+        }
+        .reading-fill-answer {
+            display: none;
+            font-weight: 700;
+        }
+        body.show-answers .reading-fill-answer {
+            display: inline;
+            color: #0369a1 !important;
+        }
+        body.show-answers .mcq-option.reading-correct {
+            color: #0369a1 !important;
+            font-weight: 700;
+        }
+        .reading-builder-card {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            margin: 8px 0;
+            background: #fff;
+        }
+        .reading-sub-kind-row {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .reading-sub-kind-row select {
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font: inherit;
+            background: #f8fafc;
+        }
+        .reading-poem-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin: 4px 0 8px;
+            font-weight: 600;
+        }
+        .reading-poem-toggle input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
         }
         @media(max-width:620px) {
             .matching-builder-row {
@@ -8566,6 +8628,7 @@ try {
                 <button type="button" data-question-tab="fill" id="tabFill" onclick="selectQuestionType('fill')">أكمل الفراغ</button>
                 <button type="button" data-question-tab="matching" id="tabMatching" onclick="selectQuestionType('matching')">صل القائمتين</button>
                 <button type="button" data-question-tab="table" id="tabTable" onclick="selectQuestionType('table')">جدول</button>
+                <button type="button" data-question-tab="reading" id="tabReading" onclick="selectQuestionType('reading')">نص وأسئلة</button>
                 <button type="button" data-question-tab="essay" id="tabEssay" onclick="selectQuestionType('essay')">سؤال مقالي</button>
                 <button type="button" data-question-tab="define" id="tabDefine" onclick="selectQuestionType('define')">تعاريف</button>
                 <button type="button" data-question-tab="image" id="tabImage" onclick="selectQuestionType('image')">📷 سؤال بصورة</button>
@@ -8577,6 +8640,7 @@ try {
                 <option value="fill" id="optPresetFill">فراغات (املأ الفراغات الآتية بما يناسبها)</option>
                 <option value="matching" id="optPresetMatching">صل القائمتين</option>
                 <option value="table" id="optPresetTable">جدول</option>
+                <option value="reading" id="optPresetReading">نص وأسئلة</option>
                 <option value="essay" id="optPresetEssay">أجب عن الأسئلة الآتية</option>
                 <option value="define" id="optPresetDefine">تعاريف / تعاليل</option>
                 <option value="image" id="optPresetImage">سؤال بصورة</option>
@@ -8650,6 +8714,14 @@ try {
                 <div class="form-group table-passage-wrap"><label id="tablePassageLabel" for="tablePassageInput">النص المرافق للجدول (اختياري)</label><textarea id="tablePassageInput" rows="3" placeholder="اكتب النص الذي يقرؤه الطالب قبل ملء الجدول..."></textarea></div>
                 <div id="tableCards"></div>
                 <small class="input-help" id="tableBuilderHint">اكتب عنوان الجدول وعناوين الأعمدة، ثم املأ الخلايا. ضع علامة «فارغ للطالب» على الخلية التي يكتب فيها الطالب الإجابة، واكتب الإجابة الصحيحة فيها لتظهر في نسخة المعلم.</small>
+            </div>
+            <div id="readingBuilder" class="reading-builder" style="display:none;">
+                <div class="form-group reading-passage-wrap"><label id="readingPassageLabel" for="readingPassageInput">النص أو الشعر</label><textarea id="readingPassageInput" rows="4" placeholder="اكتب النص أو القصيدة هنا..."></textarea></div>
+                <label class="reading-poem-toggle"><input type="checkbox" id="readingPoemToggle"> <span id="readingPoemLabel">النص شعر</span></label>
+                <div class="mcq-builder-heading"><span id="readingBuilderTitle">الأسئلة الفرعية</span><span id="readingBuilderCounter" class="mcq-counter"></span></div>
+                <div id="readingCards"></div>
+                <button type="button" class="mcq-add-button" id="btnAddReadingSub" onclick="addReadingSub()">＋ إضافة سؤال فرعي</button>
+                <small class="input-help" id="readingBuilderHint">اكتب النص أو القصيدة في الأعلى، ثم أضف الأسئلة الفرعية: كل سؤال فرعي إما اختيار من متعدد أو فراغ، ويأخذ حرفاً (أ، ب، ج...) ويستخرج الطالب إجابته من النص.</small>
             </div>
             <div id="imageQuestionBuilder" class="image-question-builder" style="display:none;">
                 <strong id="imageQuestionTitle">صورة السؤال</strong>
@@ -8932,6 +9004,7 @@ const i18n = {
     bankTypeFill: "\u0628\u06C6\u0634\u0627\u06CC\u06CC\u0627\u0646 \u067E\u0695\u0628\u06A9\u06D5",
     bankTypeMatching: "\u062F\u0648\u0648 \u0644\u06CC\u0633\u062A\u0627\u0646 \u06AF\u0631\u06CE \u0628\u062F\u06D5",
     bankTypeTable: "\u062E\u0634\u062A\u06D5",
+    bankTypeReading: "\u062F\u06D5\u0642 \u0648 \u067E\u0631\u0633\u06CC\u0627\u0631",
     tableLayoutLabel: "\u062C\u0647\u06CE \u062F\u06D5\u0642\u06CE:",
     tableLayoutStacked: "\u062F\u06D5\u0642 \u0644\u0633\u06D5\u0631 \u062E\u0634\u062A\u06D5\u06CC\u06CE",
     tableLayoutSide: "\u062F\u06D5\u0642 \u0644 \u062A\u06D5\u0646\u06CC\u0634\u062A \u062E\u0634\u062A\u06D5\u06CC\u06CE",
@@ -9001,6 +9074,7 @@ const i18n = {
     hardLevel: "\u062F\u0698\u0648\u0627\u0631",
     presetMatching: "\u06AF\u0631\u06CE\u062F\u0627\u0646\u0627 \u062F\u0648\u0648 \u0644\u06CC\u0633\u062A\u0627\u0646",
     presetTable: "\u062E\u0634\u062A\u06D5",
+    presetReading: "\u062F\u06D5\u0642 \u0648 \u067E\u0631\u0633\u06CC\u0627\u0631",
     presetType: "\u062C\u06C6\u0631\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5 (\u0645\u06C6\u062F\u06CE\u0644\u0627 \u0626\u0627\u0645\u0627\u062F\u06D5):",
     presetDefault: "-- \u062C\u06C6\u0631\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5 \u0628\u06C6 \u0626\u06CC\u0646\u0627\u0646\u0627 \u0646\u0627\u06A4\u0646\u06CC\u0634\u0627\u0646\u06CC --",
     presetMcq: "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062A\u0646\u0627 \u0641\u0631\u06D5\u06BE (\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5)",
@@ -9158,6 +9232,7 @@ const i18n = {
     bankTypeFill: "\u0623\u0643\u0645\u0644 \u0627\u0644\u0641\u0631\u0627\u063A",
     bankTypeMatching: "\u0635\u0644 \u0627\u0644\u0642\u0627\u0626\u0645\u062A\u064A\u0646",
     bankTypeTable: "\u062C\u062F\u0648\u0644",
+    bankTypeReading: "\u0646\u0635 \u0648\u0623\u0633\u0626\u0644\u0629",
     tableLayoutLabel: "\u0645\u0648\u0636\u0639 \u0627\u0644\u0646\u0635:",
     tableLayoutStacked: "\u0627\u0644\u0646\u0635 \u0641\u0648\u0642 \u0627\u0644\u062C\u062F\u0648\u0644",
     tableLayoutSide: "\u0627\u0644\u0646\u0635 \u0628\u062C\u0627\u0646\u0628 \u0627\u0644\u062C\u062F\u0648\u0644",
@@ -9227,6 +9302,7 @@ const i18n = {
     hardLevel: "\u0635\u0639\u0628",
     presetMatching: "\u0635\u0644 \u0627\u0644\u0642\u0627\u0626\u0645\u062A\u064A\u0646",
     presetTable: "\u062C\u062F\u0648\u0644",
+    presetReading: "\u0646\u0635 \u0648\u0623\u0633\u0626\u0644\u0629",
     presetType: "\u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u0633\u0624\u0627\u0644 (\u0646\u0645\u0648\u0630\u062C \u062C\u0627\u0647\u0632 \u0644\u0644\u0639\u0646\u0648\u0627\u0646):",
     presetDefault: "-- \u0627\u062E\u062A\u0631 \u0646\u0648\u0639 \u0627\u0644\u0633\u0624\u0627\u0644 \u0644\u0625\u062F\u0631\u0627\u062C \u0639\u0646\u0648\u0627\u0646 \u062C\u0627\u0647\u0632 --",
     presetMcq: "\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A \u0645\u062A\u0639\u062F\u062F\u0629 (\u0627\u062E\u062A\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629)",
@@ -9384,6 +9460,7 @@ const i18n = {
     bankTypeFill: "Fill in the blank",
     bankTypeMatching: "Matching",
     bankTypeTable: "Table",
+    bankTypeReading: "Reading comprehension",
     tableLayoutLabel: "Passage position:",
     tableLayoutStacked: "Passage above the table",
     tableLayoutSide: "Passage beside the table",
@@ -9453,6 +9530,7 @@ const i18n = {
     hardLevel: "Hard",
     presetMatching: "Match the two lists",
     presetTable: "Table",
+    presetReading: "Reading comprehension",
     presetType: "Choose question type (title template):",
     presetDefault: "-- Choose a type to insert a title --",
     presetMcq: "Multiple choice (choose the correct answer)",
@@ -9737,6 +9815,7 @@ function switchLanguage(t) {
   document.getElementById("optPresetFill").innerText = e.presetFill;
   document.getElementById("optPresetMatching").innerText = e.presetMatching;
   document.getElementById("optPresetTable").innerText = e.presetTable;
+  document.getElementById("optPresetReading").innerText = e.presetReading;
   document.getElementById("optPresetEssay").innerText = e.presetEssay;
   document.getElementById("optPresetDefine").innerText = e.presetDefine;
   document.getElementById("optPresetImage").innerText = e.presetImage;
@@ -9754,6 +9833,7 @@ function switchLanguage(t) {
   document.getElementById("tabFill").innerText = e.presetFill;
   document.getElementById("tabMatching").innerText = e.presetMatching;
   document.getElementById("tabTable").innerText = e.presetTable;
+  document.getElementById("tabReading").innerText = e.presetReading;
   document.getElementById("tabEssay").innerText = e.presetEssay;
   document.getElementById("tabDefine").innerText = e.presetDefine;
   document.getElementById("tabImage").innerText = `\u{1F4F7} ${e.presetImage}`;
@@ -9766,6 +9846,7 @@ function switchLanguage(t) {
   if (["fill", "essay", "define"].includes(document.getElementById("qTypeSelect").value)) renderGenericSubQuestionBuilder();
   if (document.getElementById("matchingBuilder")) renderMatchingBuilder();
   if (document.getElementById("tableBuilder")) renderTableBuilder();
+  if (document.getElementById("readingBuilder")) renderReadingBuilder();
   document.getElementById("lblQTitle").innerText = e.qTitle;
   document.getElementById("qTitle").placeholder = e.qTitlePlaceholder;
   document.getElementById("lblQScore").innerText = e.qScore;
@@ -10176,7 +10257,7 @@ function deleteNamedExam() {
   alert(t.deleteExamSuccess);
 }
 const QUESTION_BANK_KEY = "questionBank";
-const BANK_TYPES = ["", "mcq", "tf", "fill", "matching", "table", "essay", "define", "image"];
+const BANK_TYPES = ["", "mcq", "tf", "fill", "matching", "table", "reading", "essay", "define", "image"];
 function readQuestionBank() {
   try {
     const t = localStorage.getItem(QUESTION_BANK_KEY);
@@ -10295,7 +10376,7 @@ function deleteBankQuestion(t) {
 }
 function bankTypeLabel(t) {
   const e = i18n[currentLang];
-  const n = { "": e.bankTypeOther, mcq: e.bankTypeMcq, tf: e.bankTypeTf, fill: e.bankTypeFill, matching: e.bankTypeMatching, table: e.bankTypeTable, essay: e.bankTypeEssay, define: e.bankTypeDefine, image: e.bankTypeImage };
+  const n = { "": e.bankTypeOther, mcq: e.bankTypeMcq, tf: e.bankTypeTf, fill: e.bankTypeFill, matching: e.bankTypeMatching, table: e.bankTypeTable, reading: e.bankTypeReading, essay: e.bankTypeEssay, define: e.bankTypeDefine, image: e.bankTypeImage };
   return n[t] || e.bankTypeOther;
 }
 function refreshBankList() {
@@ -10876,10 +10957,10 @@ function rebuildPaginatedSheets(t, e) {
       }
       return x;
     };
-    for (const h of d) {
-      if (h.kind === "question") g().appendChild(h.el);
-      else if (h.kind === "inner") f().appendChild(h.el);
-      else m.appendChild(h.el);
+    for (const p of d) {
+      if (p.kind === "question") g().appendChild(p.el);
+      else if (p.kind === "inner") f().appendChild(p.el);
+      else m.appendChild(p.el);
     }
     i.appendChild(m);
   }
@@ -11653,20 +11734,20 @@ function renderTableBuilder() {
     const m = document.createElement("div");
     m.className = "table-builder-headers";
     m.style.gridTemplateColumns = `repeat(${o.headers.length}, minmax(0,1fr))`;
-    o.headers.forEach((g, h) => {
+    o.headers.forEach((g, p) => {
       const u = document.createElement("div");
       u.className = "table-builder-header-cell";
-      const p = document.createElement("input");
-      p.type = "text";
-      p.className = "table-header-input";
-      p.placeholder = `${e.headerPh} ${h + 1}`;
-      p.setAttribute("aria-label", `${e.headerPh} ${h + 1}`);
-      p.value = g || "";
-      p.addEventListener("input", () => {
-        o.headers[h] = p.value;
+      const h = document.createElement("input");
+      h.type = "text";
+      h.className = "table-header-input";
+      h.placeholder = `${e.headerPh} ${p + 1}`;
+      h.setAttribute("aria-label", `${e.headerPh} ${p + 1}`);
+      h.value = g || "";
+      h.addEventListener("input", () => {
+        o.headers[p] = h.value;
         syncTableBuilderToBody();
       });
-      u.appendChild(p);
+      u.appendChild(h);
       if (o.headers.length > 2) {
         const y = document.createElement("button");
         y.type = "button";
@@ -11675,10 +11756,10 @@ function renderTableBuilder() {
         y.setAttribute("aria-label", e.removeColumn);
         y.textContent = "\xD7";
         y.addEventListener("click", () => {
-          o.headers.splice(h, 1);
-          o.rows.forEach((E) => E.cells.splice(h, 1));
+          o.headers.splice(p, 1);
+          o.rows.forEach((E) => E.cells.splice(p, 1));
           if (Array.isArray(o.colWidths)) {
-            o.colWidths.splice(h, 1);
+            o.colWidths.splice(p, 1);
             rebalanceTableColWidths(o);
           }
           renderTableBuilder();
@@ -11688,7 +11769,7 @@ function renderTableBuilder() {
       m.appendChild(u);
     });
     l.appendChild(m);
-    o.rows.forEach((g, h) => {
+    o.rows.forEach((g, p) => {
       const u = document.createElement("div");
       u.className = "table-builder-row";
       u.style.gridTemplateColumns = `repeat(${o.headers.length}, minmax(0,1fr)) 34px`;
@@ -11699,42 +11780,42 @@ function renderTableBuilder() {
         B.type = "text";
         B.className = "table-cell-input";
         B.placeholder = e.cellPh;
-        B.setAttribute("aria-label", `${e.cellPh} ${h + 1}/${E + 1}`);
+        B.setAttribute("aria-label", `${e.cellPh} ${p + 1}/${E + 1}`);
         B.value = y.text || "";
         B.addEventListener("input", () => {
           y.text = B.value;
           syncTableBuilderToBody();
         });
         const I = document.createElement("label");
-        const A = document.createElement("input");
-        A.type = "checkbox";
-        A.className = "table-cell-blank";
-        A.checked = !!y.blank;
-        A.addEventListener("change", () => {
-          y.blank = A.checked;
+        const w = document.createElement("input");
+        w.type = "checkbox";
+        w.className = "table-cell-blank";
+        w.checked = !!y.blank;
+        w.addEventListener("change", () => {
+          y.blank = w.checked;
           syncTableBuilderToBody();
         });
-        I.append(A, document.createTextNode(e.blank));
+        I.append(w, document.createTextNode(e.blank));
         S.append(B, I);
         u.appendChild(S);
       });
-      const p = document.createElement("button");
-      p.type = "button";
-      p.className = "table-remove";
-      p.title = e.removeRow;
-      p.setAttribute("aria-label", e.removeRow);
-      p.textContent = "\xD7";
-      p.addEventListener("click", () => {
+      const h = document.createElement("button");
+      h.type = "button";
+      h.className = "table-remove";
+      h.title = e.removeRow;
+      h.setAttribute("aria-label", e.removeRow);
+      h.textContent = "\xD7";
+      h.addEventListener("click", () => {
         if (o.rows.length <= 1) {
           o.rows[0] = { cells: o.headers.map(() => ({ text: "", blank: false })) };
           o.rowHeights = null;
         } else {
-          o.rows.splice(h, 1);
-          if (Array.isArray(o.rowHeights)) o.rowHeights.splice(h, 1);
+          o.rows.splice(p, 1);
+          if (Array.isArray(o.rowHeights)) o.rowHeights.splice(p, 1);
         }
         renderTableBuilder();
       });
-      u.appendChild(p);
+      u.appendChild(h);
       l.appendChild(u);
     });
     const b = document.createElement("div");
@@ -11803,21 +11884,21 @@ function formatTableBodyForPaper(t, e, n) {
   const i = String(e || "").trim();
   const o = i ? `<div class="table-passage">${matchingText(i).replace(/\r?\n/g, "<br>")}</div>` : "";
   const r = a.map((l) => {
-    const s = (l.headers || []).map((h) => `<th>${matchingText(h)}</th>`).join("");
-    const c = Math.max((l.headers || []).length, ...(l.rows || []).map((h) => (h.cells || []).length));
-    const d = Array.isArray(l.colWidths) && l.colWidths.length === c && l.colWidths.every((h) => Number.isFinite(Number(h)) && Number(h) > 0) ? l.colWidths.map((h) => Math.round(Number(h) * 10) / 10) : null;
-    const m = d ? `<colgroup>${d.map((h) => `<col style="width:${h}%">`).join("")}</colgroup>` : "";
+    const s = (l.headers || []).map((p) => `<th>${matchingText(p)}</th>`).join("");
+    const c = Math.max((l.headers || []).length, ...(l.rows || []).map((p) => (p.cells || []).length));
+    const d = Array.isArray(l.colWidths) && l.colWidths.length === c && l.colWidths.every((p) => Number.isFinite(Number(p)) && Number(p) > 0) ? l.colWidths.map((p) => Math.round(Number(p) * 10) / 10) : null;
+    const m = d ? `<colgroup>${d.map((p) => `<col style="width:${p}%">`).join("")}</colgroup>` : "";
     const b = Number(l.widthPct);
     const x = Number.isFinite(b) && b >= 30 && b <= 100 ? ` style="width:${b}%"` : "";
-    const f = (l.rows || []).map((h, u) => {
-      const p = (h.cells || []).map((S) => {
+    const f = (l.rows || []).map((p, u) => {
+      const h = (p.cells || []).map((S) => {
         const B = String(S.text || "").trim();
         if (S.blank) return `<td class="exam-table-blank">${B ? `<span class="exam-table-answer">${matchingText(B)}</span>` : ""}</td>`;
         return `<td>${matchingText(B)}</td>`;
       }).join("");
       const y = Array.isArray(l.rowHeights) ? Number(l.rowHeights[u]) : NaN;
       const E = Number.isFinite(y) && y >= 30 ? ` style="height:${Math.round(y)}px"` : "";
-      return `<tr${E}>${p}</tr>`;
+      return `<tr${E}>${h}</tr>`;
     }).join("");
     const g = String(l.title || "").trim() ? `<div class="exam-table-title">${matchingText(l.title)}</div>` : "";
     return `<div class="table-question">${g}<table class="exam-table"${x}>${m}${s ? `<thead><tr>${s}</tr></thead>` : ""}<tbody>${f}</tbody></table></div>`;
@@ -11852,7 +11933,7 @@ function parseTableBody(t) {
     if (m.length === l) {
       const x = m.map((f) => parseFloat(f.style.width));
       if (x.every((f) => Number.isFinite(f) && f > 0)) {
-        const f = x.reduce((g, h) => g + h, 0);
+        const f = x.reduce((g, p) => g + p, 0);
         d = x.map((g) => Math.round(g / f * 1e3) / 10);
       }
     }
@@ -11876,6 +11957,215 @@ function loadTableBuilderFromBody(t, e) {
   tableDraftItems = parseTableBody(t);
   tablePassageDraft = extractTablePassageFromBody(t) || String(e || "");
   renderTableBuilder();
+}
+const READING_SUB_LABELS = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"];
+const READING_MAX_SUBS = 10;
+let readingDraftItems = [];
+let readingPassageDraft = "";
+let readingIsPoemDraft = false;
+function createReadingDraftItem() {
+  return { kind: "mcq", text: "", options: ["", "", "", ""], correctIndex: 0, answer: "", score: "1" };
+}
+function readingBuilderLabels() {
+  const t = currentLang === "ku";
+  const e = currentLang === "en";
+  return {
+    passageLabel: t ? "\u062F\u06D5\u0642 \u06CC\u0627\u0646 \u0647\u06C6\u0632\u0627\u0646" : e ? "Passage or poem" : "\u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0634\u0639\u0631",
+    passagePh: t ? "\u062F\u06D5\u0642 \u06CC\u0627\u0646 \u0647\u06C6\u0632\u0627\u0646\u06CE \u0644 \u06A4\u06CE\u0631\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5..." : e ? "Write the passage or poem here..." : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0642\u0635\u064A\u062F\u0629 \u0647\u0646\u0627...",
+    poemLabel: t ? "\u062F\u06D5\u0642 \u0647\u06C6\u0632\u0627\u0646\u06D5" : e ? "The text is a poem" : "\u0627\u0644\u0646\u0635 \u0634\u0639\u0631",
+    title: t ? "\u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u0644\u0642\u06CC" : e ? "Sub-questions" : "\u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0641\u0631\u0639\u064A\u0629",
+    addSub: t ? "\uFF0B \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC" : e ? "\uFF0B Add sub-question" : "\uFF0B \u0625\u0636\u0627\u0641\u0629 \u0633\u0624\u0627\u0644 \u0641\u0631\u0639\u064A",
+    hint: t ? "\u062F\u06D5\u0642 \u06CC\u0627\u0646 \u0647\u06C6\u0632\u0627\u0646\u06CE \u0644 \u0633\u06D5\u0631 \u0628\u0646\u06A4\u06CC\u0633\u06D5\u060C \u067E\u0627\u0634\u06CC \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u0644\u0642\u06CC \u0632\u06CE\u062F\u06D5\u0628\u06A9\u06D5: \u0647\u06D5\u0631 \u067E\u0631\u0633\u06CC\u0627\u0631\u06D5\u06A9 \u06CC\u0627\u0646 \u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062A\u0646\u0627 \u0641\u0631\u06D5\u06CC\u06D5 \u06CC\u0627\u0646 \u0628\u06C6\u0634\u0627\u06CC\u06CC\u06D5\u060C \u0648 \u0642\u0648\u062A\u0627\u0628\u06CC \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062E\u06C6 \u0698 \u062F\u06D5\u0642\u06CC \u062F\u0628\u06CC\u0646\u06D5." : e ? "Write the passage or poem above, then add the sub-questions: each one is either multiple choice or a blank, labelled in order (A, B, C\u2026), and the student finds the answer in the text." : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0646\u0635 \u0623\u0648 \u0627\u0644\u0642\u0635\u064A\u062F\u0629 \u0641\u064A \u0627\u0644\u0623\u0639\u0644\u0649\u060C \u062B\u0645 \u0623\u0636\u0641 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0641\u0631\u0639\u064A\u0629: \u0643\u0644 \u0633\u0624\u0627\u0644 \u0641\u0631\u0639\u064A \u0625\u0645\u0627 \u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F \u0623\u0648 \u0641\u0631\u0627\u063A\u060C \u0648\u064A\u0623\u062E\u0630 \u062D\u0631\u0641\u0627\u064B (\u0623\u060C \u0628\u060C \u062C...) \u0648\u064A\u0633\u062A\u062E\u0631\u062C \u0627\u0644\u0637\u0627\u0644\u0628 \u0625\u062C\u0627\u0628\u062A\u0647 \u0645\u0646 \u0627\u0644\u0646\u0635.",
+    subLabel: t ? "\u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC" : e ? "Sub-question" : "\u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0641\u0631\u0639\u064A",
+    kindLabel: t ? "\u062C\u06C6\u0631:" : e ? "Type:" : "\u0627\u0644\u0646\u0648\u0639:",
+    kindMcq: t ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062A\u0646\u0627 \u0641\u0631\u06D5" : e ? "Multiple choice" : "\u0627\u062E\u062A\u064A\u0627\u0631 \u0645\u0646 \u0645\u062A\u0639\u062F\u062F",
+    kindFill: t ? "\u0628\u06C6\u0634\u0627\u06CC\u06CC" : e ? "Fill in the blank" : "\u0641\u0631\u0627\u063A",
+    answerLabel: t ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A" : e ? "Correct answer" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629",
+    answerPh: t ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5" : e ? "Write the correct answer" : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629",
+    scoreLabel: t ? "\u0646\u0645\u0631\u06D5" : e ? "Marks" : "\u0627\u0644\u062F\u0631\u062C\u0629",
+    textPh: t ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC \u0628\u0646\u06A4\u06CC\u0633\u06D5" : e ? "Write the sub-question text" : "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0641\u0631\u0639\u064A",
+    optionPh: t ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : e ? "Enter an option" : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631",
+    removeSub: t ? "\u0698\u06CE\u0628\u0631\u0646\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC" : e ? "Remove sub-question" : "\u062D\u0630\u0641 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0641\u0631\u0639\u064A"
+  };
+}
+function readingScoreText(t) {
+  const e = Number(t);
+  if (!Number.isFinite(e) || e <= 0) return "";
+  const n = currentLang === "ku";
+  return ` <span class="essay-sub-question-score">(${formatDigits(Number.isInteger(e) ? String(e) : String(Number(e.toFixed(2))))} ${n ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})</span>`;
+}
+function buildReadingAnswersText(t) {
+  const e = getQuestionOptionLabels();
+  return (t || []).filter((n) => String(n.text || "").trim()).map((n, a) => {
+    const i = READING_SUB_LABELS[a] || String(a + 1);
+    const o = Number(n.score);
+    const r = Number.isFinite(o) && o > 0 ? ` (${formatDigits(Number.isInteger(o) ? String(o) : String(Number(o.toFixed(2))))} ${currentLang === "ku" ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})` : "";
+    if (n.kind === "mcq") {
+      const s = Math.min(Math.max(0, Number(n.correctIndex) || 0), (n.options || []).length - 1);
+      const c = String((n.options || [])[s] || "").trim();
+      return c ? `${i}) ${e[s] || ""} ${c}${r}` : "";
+    }
+    const l = String(n.answer || "").trim();
+    return l ? `${i}) ${l}${r}` : "";
+  }).filter(Boolean).join("\n");
+}
+function syncReadingBuilderToBody() {
+  const t = [...document.querySelectorAll("#readingCards .reading-builder-card")];
+  t.forEach((a, i) => {
+    const o = readingDraftItems[i];
+    if (!o) return;
+    o.text = a.querySelector(".reading-sub-text-input")?.value || "";
+    o.score = a.querySelector(".reading-sub-score")?.value || "";
+    if (o.kind === "mcq") {
+      o.options = [...a.querySelectorAll(".mcq-choice-input")].map((l) => l.value);
+      const r = a.querySelector(".mcq-correct-input:checked");
+      o.correctIndex = r ? Number(r.value) : 0;
+    } else {
+      o.answer = a.querySelector(".reading-sub-answer-input")?.value || "";
+    }
+  });
+  if (document.getElementById("qTypeSelect").value === "reading") {
+    document.getElementById("qBody").value = JSON.stringify({ passage: readingPassageDraft, isPoem: readingIsPoemDraft, items: readingDraftItems });
+    document.getElementById("qAns").value = buildReadingAnswersText(readingDraftItems);
+  }
+  const e = readingDraftItems.reduce((a, i) => a + (String(i.text || "").trim() && i.score !== "" ? Number(i.score) || 0 : 0), 0);
+  const n = document.getElementById("qScore");
+  if (n.dataset.manualScore !== "true") n.value = e ? String(Number(e.toFixed(2))) : "";
+  document.getElementById("readingBuilderCounter").textContent = `${readingDraftItems.length} / ${READING_MAX_SUBS}`;
+  document.getElementById("btnAddReadingSub").disabled = readingDraftItems.length >= READING_MAX_SUBS;
+}
+function renderReadingBuilder() {
+  const t = document.getElementById("readingCards");
+  if (!t) return;
+  const e = readingBuilderLabels();
+  document.getElementById("readingPassageLabel").textContent = e.passageLabel;
+  const n = document.getElementById("readingPassageInput");
+  n.placeholder = e.passagePh;
+  if (n.value !== readingPassageDraft) n.value = readingPassageDraft;
+  n.oninput = () => {
+    readingPassageDraft = n.value;
+    syncReadingBuilderToBody();
+  };
+  document.getElementById("readingPoemLabel").textContent = e.poemLabel;
+  const a = document.getElementById("readingPoemToggle");
+  a.checked = readingIsPoemDraft;
+  a.onchange = () => {
+    readingIsPoemDraft = a.checked;
+    syncReadingBuilderToBody();
+  };
+  document.getElementById("readingBuilderTitle").textContent = e.title;
+  document.getElementById("readingBuilderHint").textContent = e.hint;
+  document.getElementById("btnAddReadingSub").textContent = e.addSub;
+  t.replaceChildren();
+  const i = getQuestionOptionLabels();
+  readingDraftItems.forEach((o, r) => {
+    const l = READING_SUB_LABELS[r] || String(r + 1);
+    const s = document.createElement("section");
+    s.className = "mcq-card reading-builder-card";
+    const c = o.kind !== "fill";
+    s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.subLabel} ${l}</span>${readingDraftItems.length > 1 ? `<button type="button" class="mcq-card-remove" aria-label="${e.removeSub}">\xD7</button>` : ""}</div><div class="reading-sub-kind-row"><label>${e.kindLabel}</label><select class="reading-sub-kind" aria-label="${e.kindLabel}"><option value="mcq" ${c ? "selected" : ""}>${e.kindMcq}</option><option value="fill" ${!c ? "selected" : ""}>${e.kindFill}</option></select><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="reading-sub-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="1"></label></div><textarea class="reading-sub-text-input" rows="2" aria-label="${e.subLabel} ${l}" placeholder="${e.textPh}"></textarea>${c ? `<div class="mcq-choice-fields">${[0, 1, 2, 3].map((m) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="reading-correct-${r}" value="${m}" ${m === (Number(o.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${i[m] || m + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e.optionPh}" aria-label="${e.kindMcq} ${i[m] || m + 1}"></label>`).join("")}</div>` : `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label>`}`;
+    s.querySelector(".reading-sub-text-input").value = o.text || "";
+    s.querySelectorAll(".mcq-choice-input").forEach((m, b) => m.value = (o.options || [])[b] || "");
+    const d = s.querySelector(".reading-sub-answer-input");
+    if (d) d.value = o.answer || "";
+    s.querySelector(".reading-sub-score").value = o.score ?? "";
+    s.addEventListener("input", () => {
+      o.text = s.querySelector(".reading-sub-text-input").value;
+      o.score = s.querySelector(".reading-sub-score").value;
+      if (o.kind === "mcq") o.options = [...s.querySelectorAll(".mcq-choice-input")].map((m) => m.value);
+      else o.answer = s.querySelector(".reading-sub-answer-input")?.value || "";
+      syncReadingBuilderToBody();
+    });
+    s.addEventListener("change", syncReadingBuilderToBody);
+    s.querySelector(".reading-sub-kind").addEventListener("change", (m) => {
+      syncReadingBuilderToBody();
+      o.kind = m.currentTarget.value === "fill" ? "fill" : "mcq";
+      renderReadingBuilder();
+    });
+    s.querySelector(".mcq-card-remove")?.addEventListener("click", () => {
+      syncReadingBuilderToBody();
+      readingDraftItems.splice(r, 1);
+      if (!readingDraftItems.length) readingDraftItems.push(createReadingDraftItem());
+      renderReadingBuilder();
+    });
+    t.appendChild(s);
+  });
+  syncReadingBuilderToBody();
+}
+function addReadingSub() {
+  if (readingDraftItems.length >= READING_MAX_SUBS) return;
+  syncReadingBuilderToBody();
+  readingDraftItems.push(createReadingDraftItem());
+  renderReadingBuilder();
+  document.querySelector("#readingCards .reading-builder-card:last-child .reading-sub-text-input")?.focus();
+}
+function formatReadingBodyForPaper(t, e, n) {
+  const a = (n || []).filter((s) => String(s.text || "").trim());
+  const i = String(t || "").trim();
+  if (!i && !a.length) return "";
+  const o = i ? `<div class="reading-passage${e ? " reading-poem" : ""}">${matchingText(i).replace(/\r?\n/g, "<br>")}</div>` : "";
+  const r = getQuestionOptionLabels();
+  const l = a.map((s, c) => {
+    const d = READING_SUB_LABELS[c] || String(c + 1);
+    const m = readingScoreText(s.score);
+    if (s.kind === "mcq") {
+      const x = (s.options || []).slice(0, 4);
+      while (x.length < 4) x.push("");
+      const f = Math.min(Math.max(0, Number(s.correctIndex) || 0), 3);
+      const g = x.map((p, u) => `<div class="mcq-option${u === f ? " reading-correct" : ""}">${r[u] || ""} ${matchingText(p)}</div>`).join("");
+      return `<div class="mcq-question"><div class="mcq-stem">${d}) ${matchingText(s.text.trim())}${m}</div><div class="mcq-options">${g}</div></div>`;
+    }
+    const b = String(s.answer || "").trim();
+    return `<div class="sub-question-line">${d}) ${matchingText(s.text.trim())} ........................${b ? ` <span class="reading-fill-answer">${matchingText(b)}</span>` : ""}${m}</div>`;
+  }).join("");
+  return o + l;
+}
+function parseReadingBody(t) {
+  const e = document.createElement("div");
+  e.innerHTML = String(t || "");
+  const n = e.querySelector(".reading-passage");
+  let a = "";
+  let i = false;
+  if (n) {
+    i = n.classList.contains("reading-poem");
+    const r = n.cloneNode(true);
+    r.querySelectorAll("br").forEach((l) => l.replaceWith(document.createTextNode("\n")));
+    a = r.textContent.replace(/\n{3,}/g, "\n\n").trim();
+  }
+  const o = [];
+  [...e.children].forEach((r) => {
+    if (r.classList.contains("mcq-question")) {
+      const l = r.querySelector(".mcq-stem")?.cloneNode(true);
+      l?.querySelector(".essay-sub-question-score")?.remove();
+      const s = (l?.textContent || "").replace(/^\s*[أبجدهـوزحطي0-9٠-٩]+\s*[)）.]\s*/, "").trim();
+      const c = [...r.querySelectorAll(".mcq-option")];
+      const d = c.map((f) => f.textContent.trim().replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), ""));
+      while (d.length < 4) d.push("");
+      let m = c.findIndex((f) => f.classList.contains("reading-correct"));
+      if (m < 0) m = 0;
+      const b = r.querySelector(".essay-sub-question-score");
+      const x = b ? parseScoreValue(b.textContent) : 1;
+      o.push({ kind: "mcq", text: s, options: d.slice(0, 4), correctIndex: m, answer: "", score: String(x) });
+    } else if (r.classList.contains("sub-question-line")) {
+      const l = r.cloneNode(true);
+      const s = l.querySelector(".reading-fill-answer");
+      const c = s ? s.textContent.trim() : "";
+      s?.remove();
+      const d = l.querySelector(".essay-sub-question-score");
+      const m = d ? parseScoreValue(d.textContent) : 1;
+      d?.remove();
+      const b = l.textContent.replace(/^\s*[أبجدهـوزحطي0-9٠-٩]+\s*[)）.]\s*/, "").trim().replace(/\.+$/, "").trim();
+      o.push({ kind: "fill", text: b, options: ["", "", "", ""], correctIndex: 0, answer: c, score: String(m) });
+    }
+  });
+  return { passage: a, isPoem: i, items: o };
+}
+function loadReadingBuilderFromBody(t) {
+  const e = parseReadingBody(t);
+  readingPassageDraft = e.passage;
+  readingIsPoemDraft = e.isPoem;
+  readingDraftItems = e.items.length ? e.items : [createReadingDraftItem()];
+  renderReadingBuilder();
 }
 const mcqLabels = ["\u24B6", "\u24B7", "\u24B8", "\u24B9", "\u24BA", "\u24BB"];
 const legacyMcqLabels = ["A", "B", "C", "D", "E", "F", "\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648"];
@@ -12104,6 +12394,10 @@ function openQuestionDialog(t = false) {
     tablePassageDraft = "";
     tableDraftItems = [createTableDraft()];
     renderTableBuilder();
+    readingPassageDraft = "";
+    readingIsPoemDraft = false;
+    readingDraftItems = [createReadingDraftItem()];
+    renderReadingBuilder();
     applyQuestionPreset();
     const a = document.getElementById("addBtn");
     a.innerText = i18n[currentLang].addBtn;
@@ -12137,62 +12431,68 @@ function applyQuestionPreset() {
   const n = t === "mcq";
   const a = t === "matching";
   const i = t === "table";
-  const o = ["fill", "essay", "define"].includes(t);
-  document.querySelectorAll("[data-question-tab]").forEach((m) => m.classList.toggle("active", m.dataset.questionTab === t));
+  const o = t === "reading";
+  const r = ["fill", "essay", "define"].includes(t);
+  document.querySelectorAll("[data-question-tab]").forEach((b) => b.classList.toggle("active", b.dataset.questionTab === t));
   document.getElementById("mcqBuilder").style.display = ["mcq", "tf"].includes(t) ? "" : "none";
-  document.getElementById("genericSubQuestionBuilder").style.display = o ? "" : "none";
+  document.getElementById("genericSubQuestionBuilder").style.display = r ? "" : "none";
   document.getElementById("matchingBuilder").style.display = a ? "" : "none";
   document.getElementById("tableBuilder").style.display = i ? "" : "none";
+  document.getElementById("readingBuilder").style.display = o ? "" : "none";
   document.getElementById("imageQuestionBuilder").style.display = t === "image" ? "" : "none";
-  const r = document.getElementById("qScore");
-  r.readOnly = false;
-  if (r.dataset.presetType !== t) r.dataset.manualScore = "false";
-  r.dataset.presetType = t;
-  document.querySelector(".answer-line-control").style.display = o || t === "image" ? "none" : "";
+  const l = document.getElementById("qScore");
+  l.readOnly = false;
+  if (l.dataset.presetType !== t) l.dataset.manualScore = "false";
+  l.dataset.presetType = t;
+  document.querySelector(".answer-line-control").style.display = r || t === "image" || t === "reading" ? "none" : "";
   document.getElementById("qBody").style.display = e ? "none" : "";
   document.getElementById("lblQBody").style.display = e ? "none" : "";
   document.getElementById("helpQBody").style.display = e ? "none" : "";
-  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((m) => document.getElementById(m).style.display = e ? "none" : "");
-  const l = document.querySelectorAll(".question-item").length + (editingDiv ? 0 : 1);
-  const s = currentLang === "ku" ? `\u067E${l}/ ` : currentLang === "en" ? `Q${l}/ ` : `\u0633${l}/ `;
-  const c = document.getElementById("qTitle");
-  const d = document.getElementById("qBody");
+  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((b) => document.getElementById(b).style.display = e ? "none" : "");
+  const s = document.querySelectorAll(".question-item").length + (editingDiv ? 0 : 1);
+  const c = currentLang === "ku" ? `\u067E${s}/ ` : currentLang === "en" ? `Q${s}/ ` : `\u0633${s}/ `;
+  const d = document.getElementById("qTitle");
+  const m = document.getElementById("qBody");
   if (t === "image") {
-    c.value = s + (currentLang === "ku" ? "\u0633\u06D5\u062D\u06A9\u06D5 \u0644 \u0648\u06CE\u0646\u06D5\u06CC\u06CE \u0628\u06A9\u06D5 \u0648 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0628\u062F\u06D5:" : currentLang === "en" ? "Study the image and answer the question:" : "\u062A\u0623\u0645\u0644 \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0633\u0624\u0627\u0644:");
-    renderImageQuestionBuilderFromText(d.value);
+    d.value = c + (currentLang === "ku" ? "\u0633\u06D5\u062D\u06A9\u06D5 \u0644 \u0648\u06CE\u0646\u06D5\u06CC\u06CE \u0628\u06A9\u06D5 \u0648 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0628\u062F\u06D5:" : currentLang === "en" ? "Study the image and answer the question:" : "\u062A\u0623\u0645\u0644 \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0633\u0624\u0627\u0644:");
+    renderImageQuestionBuilderFromText(m.value);
   } else if (t === "mcq") {
-    c.value = s + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u0698 \u06A4\u0627\u0646 \u064A\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5:" : currentLang === "en" ? "Choose the correct answer from the options below:" : "\u0627\u062E\u062A\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0645\u0646 \u0628\u064A\u0646 \u0627\u0644\u0623\u0642\u0648\u0627\u0633 \u0644\u0643\u0644 \u0645\u0645\u0627 \u064A\u0623\u062A\u064A:");
+    d.value = c + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u0698 \u06A4\u0627\u0646 \u064A\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5:" : currentLang === "en" ? "Choose the correct answer from the options below:" : "\u0627\u062E\u062A\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0645\u0646 \u0628\u064A\u0646 \u0627\u0644\u0623\u0642\u0648\u0627\u0633 \u0644\u0643\u0644 \u0645\u0645\u0627 \u064A\u0623\u062A\u064A:");
   } else if (t === "tf") {
-    c.value = s + (currentLang === "ku" ? "\u067E\u06D5\u06CC\u06A4\u0627 (\u0695\u0627\u0633\u062A) \u06CC\u0627\u0646 (\u062E\u06D5\u0644\u06D5\u062A) \u0644 \u0628\u06D5\u0631\u0627\u0645\u0628\u06D5\u0631 \u06A4\u0627\u0646 \u062F\u06D5\u0642\u0627\u0646 \u062F\u0627\u0646\u06D5:" : currentLang === "en" ? "Write (True) next to each correct statement and (False) next to each incorrect statement:" : "\u0636\u0639 \u0643\u0644\u0645\u0629 (\u0635\u062D) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0648\u0643\u0644\u0645\u0629 (\u062E\u0637\u0623) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0637\u0626\u0629:");
-    if (!d.value) {
-      d.value = currentLang === "ku" ? "1) \u0645\u06D5\u0648\u062F\u0627\u06CC\u06CE \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u0695\u06D5\u06AF\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 R. (   )" : currentLang === "en" ? "1) Every natural number is a real number. (   )" : "1) \u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. (   )";
+    d.value = c + (currentLang === "ku" ? "\u067E\u06D5\u06CC\u06A4\u0627 (\u0695\u0627\u0633\u062A) \u06CC\u0627\u0646 (\u062E\u06D5\u0644\u06D5\u062A) \u0644 \u0628\u06D5\u0631\u0627\u0645\u0628\u06D5\u0631 \u06A4\u0627\u0646 \u062F\u06D5\u0642\u0627\u0646 \u062F\u0627\u0646\u06D5:" : currentLang === "en" ? "Write (True) next to each correct statement and (False) next to each incorrect statement:" : "\u0636\u0639 \u0643\u0644\u0645\u0629 (\u0635\u062D) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0648\u0643\u0644\u0645\u0629 (\u062E\u0637\u0623) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0637\u0626\u0629:");
+    if (!m.value) {
+      m.value = currentLang === "ku" ? "1) \u0645\u06D5\u0648\u062F\u0627\u06CC\u06CE \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u0695\u06D5\u06AF\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 R. (   )" : currentLang === "en" ? "1) Every natural number is a real number. (   )" : "1) \u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. (   )";
     }
   } else if (t === "fill") {
-    c.value = s + (currentLang === "ku" ? "\u0628\u06C6\u0634\u0627\u06CC\u06CC\u06CE\u0646 \u0647\u0627\u062A\u064A\u0646 \u0628 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u067E\u0631\u0628\u06A9\u06D5:" : currentLang === "en" ? "Fill in the following blanks:" : "\u0627\u0645\u0644\u0623 \u0627\u0644\u0641\u0631\u0627\u063A\u0627\u062A \u0627\u0644\u0622\u062A\u064A\u0629 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627:");
-    if (!d.value) {
-      d.value = currentLang === "ku" ? "1) \u06CC\u0627\u0633\u0627\u06CC\u0627 \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06D5\u06CC\u0627 \u062F\u0648\u0648\u062C\u0627\u06CC\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 ........................" : currentLang === "en" ? "1) The quadratic formula is ........................" : "1) \u0627\u0644\u0642\u0627\u0646\u0648\u0646 \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A\u0629 \u0647\u0648 ........................";
+    d.value = c + (currentLang === "ku" ? "\u0628\u06C6\u0634\u0627\u06CC\u06CC\u06CE\u0646 \u0647\u0627\u062A\u064A\u0646 \u0628 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u067E\u0631\u0628\u06A9\u06D5:" : currentLang === "en" ? "Fill in the following blanks:" : "\u0627\u0645\u0644\u0623 \u0627\u0644\u0641\u0631\u0627\u063A\u0627\u062A \u0627\u0644\u0622\u062A\u064A\u0629 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627:");
+    if (!m.value) {
+      m.value = currentLang === "ku" ? "1) \u06CC\u0627\u0633\u0627\u06CC\u0627 \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06D5\u06CC\u0627 \u062F\u0648\u0648\u062C\u0627\u06CC\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 ........................" : currentLang === "en" ? "1) The quadratic formula is ........................" : "1) \u0627\u0644\u0642\u0627\u0646\u0648\u0646 \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A\u0629 \u0647\u0648 ........................";
     }
   } else if (t === "essay") {
-    c.value = s + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u06A4\u0627\u0646 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5 \u0628 \u0695\u0648\u0648\u0646\u06A9\u0631\u062F\u0646\u0627 \u067E\u06CE\u0646\u06AF\u0627\u06A4\u0627\u0646:" : currentLang === "en" ? "Answer the following questions and show your working:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0639 \u062A\u0648\u0636\u064A\u062D \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:");
-    if (!d.value) {
-      d.value = currentLang === "ku" ? "\u06A9\u06C6\u0645\u0627 \u0686\u0627\u0631\u06D5\u0633\u06D5\u0631\u06CC\u0627 \u06A4\u06CE \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06CE \u0628\u0628\u064A\u0646\u06D5:" : currentLang === "en" ? "Solve the following equation and show your working:" : "\u062D\u0644 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0648\u0636\u062D\u064B\u0627 \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:";
+    d.value = c + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u06A4\u0627\u0646 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5 \u0628 \u0695\u0648\u0648\u0646\u06A9\u0631\u062F\u0646\u0627 \u067E\u06CE\u0646\u06AF\u0627\u06A4\u0627\u0646:" : currentLang === "en" ? "Answer the following questions and show your working:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0639 \u062A\u0648\u0636\u064A\u062D \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:");
+    if (!m.value) {
+      m.value = currentLang === "ku" ? "\u06A9\u06C6\u0645\u0627 \u0686\u0627\u0631\u06D5\u0633\u06D5\u0631\u06CC\u0627 \u06A4\u06CE \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06CE \u0628\u0628\u064A\u0646\u06D5:" : currentLang === "en" ? "Solve the following equation and show your working:" : "\u062D\u0644 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0648\u0636\u062D\u064B\u0627 \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:";
     }
   } else if (t === "define") {
-    c.value = s + (currentLang === "ku" ? "\u06A4\u0627\u0646 \u0686\u06D5\u0645\u06A9\u0627\u0646 \u067E\u06CE\u0646\u0627\u0633\u06D5 \u0628\u06A9\u06D5:" : currentLang === "en" ? "Define or explain the following terms:" : "\u0639\u0631\u0641 \u0623\u0648 \u0648\u0636\u062D \u0627\u0644\u0645\u0641\u0647\u0648\u0645\u064A\u0646 \u0627\u0644\u0622\u062A\u064A\u064A\u0646:");
-    if (!d.value) {
-      d.value = currentLang === "ku" ? "1) \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u062C\u0648\u0648\u062A:" : currentLang === "en" ? "1) Define an even function:" : "1) \u0639\u0631\u0651\u0641 \u0627\u0644\u062F\u0627\u0644\u0629 \u0627\u0644\u0632\u0648\u062C\u064A\u0629:";
+    d.value = c + (currentLang === "ku" ? "\u06A4\u0627\u0646 \u0686\u06D5\u0645\u06A9\u0627\u0646 \u067E\u06CE\u0646\u0627\u0633\u06D5 \u0628\u06A9\u06D5:" : currentLang === "en" ? "Define or explain the following terms:" : "\u0639\u0631\u0641 \u0623\u0648 \u0648\u0636\u062D \u0627\u0644\u0645\u0641\u0647\u0648\u0645\u064A\u0646 \u0627\u0644\u0622\u062A\u064A\u064A\u0646:");
+    if (!m.value) {
+      m.value = currentLang === "ku" ? "1) \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u062C\u0648\u0648\u062A:" : currentLang === "en" ? "1) Define an even function:" : "1) \u0639\u0631\u0651\u0641 \u0627\u0644\u062F\u0627\u0644\u0629 \u0627\u0644\u0632\u0648\u062C\u064A\u0629:";
     }
   } else if (t === "matching") {
-    c.value = s + (currentLang === "ku" ? "\u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u0633\u062A\u0648\u0648\u0646\u0627 \u0626\u06CE\u06A9\u06CE \u0628 \u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u06AF\u0648\u0646\u062C\u0627\u06CC \u0698 \u0633\u062A\u0648\u0648\u0646\u0627 \u062F\u0648\u0648\u06CE \u06AF\u0631\u06CE\u0628\u062F\u06D5:" : currentLang === "en" ? "Match each item in Column A with the correct item in Column B:" : "\u0635\u0644 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0623\u0648\u0644 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u062B\u0627\u0646\u064A:");
+    d.value = c + (currentLang === "ku" ? "\u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u0633\u062A\u0648\u0648\u0646\u0627 \u0626\u06CE\u06A9\u06CE \u0628 \u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u06AF\u0648\u0646\u062C\u0627\u06CC \u0698 \u0633\u062A\u0648\u0648\u0646\u0627 \u062F\u0648\u0648\u06CE \u06AF\u0631\u06CE\u0628\u062F\u06D5:" : currentLang === "en" ? "Match each item in Column A with the correct item in Column B:" : "\u0635\u0644 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0623\u0648\u0644 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u062B\u0627\u0646\u064A:");
     if (!matchingDraftItems.length) matchingDraftItems = [{ left: "", right: "" }];
     renderMatchingBuilder();
   } else if (t === "table") {
-    c.value = s + (currentLang === "ku" ? "\u062E\u0634\u062A\u06D5\u06CC\u0627 \u062E\u0648\u0627\u0631\u06CE \u0628 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u067E\u0631\u0628\u06A9\u06D5:" : currentLang === "en" ? "Complete the table below:" : "\u0623\u0643\u0645\u0644 \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u0622\u062A\u064A \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647:");
+    d.value = c + (currentLang === "ku" ? "\u062E\u0634\u062A\u06D5\u06CC\u0627 \u062E\u0648\u0627\u0631\u06CE \u0628 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u067E\u0631\u0628\u06A9\u06D5:" : currentLang === "en" ? "Complete the table below:" : "\u0623\u0643\u0645\u0644 \u0627\u0644\u062C\u062F\u0648\u0644 \u0627\u0644\u0622\u062A\u064A \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647:");
     if (!tableDraftItems.length) tableDraftItems = [createTableDraft()];
     renderTableBuilder();
+  } else if (t === "reading") {
+    d.value = c + (currentLang === "ku" ? "\u062F\u06D5\u0642\u06CE \u062E\u0648\u0627\u0631\u06CE \u0628\u062E\u0648\u06CE\u0646\u06D5 \u0648 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5:" : currentLang === "en" ? "Read the following text, then answer the questions below:" : "\u0627\u0642\u0631\u0623 \u0627\u0644\u0646\u0635 \u0627\u0644\u0622\u062A\u064A \u062B\u0645 \u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629:");
+    if (!readingDraftItems.length) readingDraftItems = [createReadingDraftItem()];
+    renderReadingBuilder();
   }
-  if (o) loadGenericSubQuestionsFromText(d.value);
-  if (["mcq", "tf"].includes(t)) loadMCQBuilderFromText(d.value);
+  if (r) loadGenericSubQuestionsFromText(m.value);
+  if (["mcq", "tf"].includes(t)) loadMCQBuilderFromText(m.value);
 }
 function insertSymbol(t) {
   const e = document.getElementById("qBody");
@@ -12337,13 +12637,13 @@ function updateHeader() {
     const f = document.createElement("div");
     f.className = "committee-signature-entry";
     const g = document.createElement("span");
-    const h = document.createElement("strong");
-    h.innerText = currentLang === "ku" ? "\u0626\u06D5\u0646\u062F\u0627\u0645\u06CE \u0644\u06CC\u0698\u0646\u06D5\u06CC\u06CE: " : currentLang === "en" ? "Committee member: " : "\u0639\u0636\u0648 \u0644\u062C\u0646\u0629 \u0627\u0644\u0645\u0627\u062F\u0629: ";
-    g.append(h, document.createTextNode(x));
-    const u = document.createElement("span");
     const p = document.createElement("strong");
-    p.innerText = i18n[currentLang].committeeSignature;
-    u.append(p, document.createTextNode(" __________________"));
+    p.innerText = currentLang === "ku" ? "\u0626\u06D5\u0646\u062F\u0627\u0645\u06CE \u0644\u06CC\u0698\u0646\u06D5\u06CC\u06CE: " : currentLang === "en" ? "Committee member: " : "\u0639\u0636\u0648 \u0644\u062C\u0646\u0629 \u0627\u0644\u0645\u0627\u062F\u0629: ";
+    g.append(p, document.createTextNode(x));
+    const u = document.createElement("span");
+    const h = document.createElement("strong");
+    h.innerText = i18n[currentLang].committeeSignature;
+    u.append(h, document.createTextNode(" __________________"));
     f.append(g, u);
     s.appendChild(f);
   });
@@ -12373,20 +12673,21 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
   n.querySelectorAll(".question-item").forEach((a) => {
     const i = a.querySelector(".question-body");
     if (!i) return;
+    if (a.dataset.questionType === "reading") return;
     const o = i.querySelector(".matching-paper");
     if (o) {
       const f = o.querySelector(".matching-right-list");
       const g = [...f?.querySelectorAll("[data-match-id]") || []];
       if (g.length > 1) {
-        let h = {};
+        let p = {};
         try {
-          h = JSON.parse(a.dataset.matchingModelOrders || "{}");
+          p = JSON.parse(a.dataset.matchingModelOrders || "{}");
         } catch (y) {
         }
         const u = g.map((y) => y.dataset.matchId);
-        if (!h[t]) h[t] = u;
-        if (!h[e]) {
-          const y = new Set(Object.values(h).map((S) => Array.isArray(S) ? S.join("|") : ""));
+        if (!p[t]) p[t] = u;
+        if (!p[e]) {
+          const y = new Set(Object.values(p).map((S) => Array.isArray(S) ? S.join("|") : ""));
           let E = u.slice();
           for (let S = 0; S < 80; S++) {
             E = u.slice();
@@ -12397,12 +12698,12 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
             if (!y.has(E.join("|"))) break;
           }
           if (E.join("|") === u.join("|")) E = u.slice(1).concat(u[0]);
-          h[e] = E;
+          p[e] = E;
         }
-        a.dataset.matchingModelOrders = JSON.stringify(h);
-        const p = new Map(g.map((y) => [y.dataset.matchId, y]));
-        (h[e] || u).forEach((y, E) => {
-          const S = p.get(y);
+        a.dataset.matchingModelOrders = JSON.stringify(p);
+        const h = new Map(g.map((y) => [y.dataset.matchId, y]));
+        (p[e] || u).forEach((y, E) => {
+          const S = h.get(y);
           if (!S) return;
           S.querySelector(".matching-item-label").textContent = `${["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"][E] || formatDigits(E + 1)}.`;
           f.appendChild(S);
@@ -12425,13 +12726,13 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
     const c = l.map((f) => f.dataset.modelItemId);
     if (!s[t]) s[t] = c;
     if (!s[e]) {
-      const f = new Set(Object.values(s).map((h) => Array.isArray(h) ? h.join("|") : ""));
+      const f = new Set(Object.values(s).map((p) => Array.isArray(p) ? p.join("|") : ""));
       let g = c.slice();
-      for (let h = 0; h < 80; h++) {
+      for (let p = 0; p < 80; p++) {
         g = c.slice();
         for (let u = g.length - 1; u > 0; u--) {
-          const p = Math.floor(Math.random() * (u + 1));
-          [g[u], g[p]] = [g[p], g[u]];
+          const h = Math.floor(Math.random() * (u + 1));
+          [g[u], g[h]] = [g[h], g[u]];
         }
         if (!f.has(g.join("|"))) break;
       }
@@ -12444,12 +12745,12 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
     const b = /* @__PURE__ */ new Map();
     const x = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648"];
     m.forEach((f, g) => {
-      const h = normalizeDigitsToLatin(f.textContent).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
-      const u = h && /^\d+$/.test(h) ? String(g + 1) : x[g] || String(g + 1);
-      if (h) b.set(h, u);
-      const p = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
+      const p = normalizeDigitsToLatin(f.textContent).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
+      const u = p && /^\d+$/.test(p) ? String(g + 1) : x[g] || String(g + 1);
+      if (p) b.set(p, u);
+      const h = document.createTreeWalker(f, NodeFilter.SHOW_TEXT);
       let y;
-      while (y = p.nextNode()) {
+      while (y = h.nextNode()) {
         if (y.parentElement?.closest("svg")) continue;
         const E = normalizeDigitsToLatin(y.nodeValue).match(/^(\s*)(\d+|[أبجدهو])(\s*[)）.])/);
         if (E) {
@@ -12467,8 +12768,8 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
     if (b.size) {
       const f = a.querySelector(".answer-body");
       if (f) f.innerText = f.innerText.split("\n").map((g) => {
-        const h = normalizeDigitsToLatin(g).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
-        const u = h && b.get(h);
+        const p = normalizeDigitsToLatin(g).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
+        const u = p && b.get(p);
         return u ? g.replace(/^\s*(?:[٠-٩\d]+|[أبجدهو])\s*[)）.]/, `${formatDigits(u)})`) : g;
       }).join("\n");
     }
@@ -12477,6 +12778,7 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
 function shuffleMCQAnswers(t = document) {
   const e = getQuestionOptionLabels();
   t.querySelectorAll(".question-item").forEach((n) => {
+    if (n.dataset.questionType === "reading") return;
     if (n.dataset.questionType !== "mcq" && !n.querySelector(".mcq-options")) return;
     const a = n.querySelector(".answer-body");
     const i = (a?.innerText || "").split("\n");
@@ -12545,10 +12847,11 @@ function addQuestion() {
   const a = n === "table" ? tableLayoutDraft : "stacked";
   const i = n === "table" ? tablePassageDraft : "";
   if (["fill", "essay", "define"].includes(n)) syncGenericSubQuestionsToBody();
+  if (n === "reading") syncReadingBuilderToBody();
   let o = document.getElementById("qScore").value;
   if (["essay", "define"].includes(n)) {
-    const g = genericSubQuestionDraftItems.filter((h) => h.text.trim());
-    if (g.some((h) => h.score === "" || !Number.isFinite(Number(h.score)) || Number(h.score) < 0)) {
+    const g = genericSubQuestionDraftItems.filter((p) => p.text.trim());
+    if (g.some((p) => p.score === "" || !Number.isFinite(Number(p.score)) || Number(p.score) < 0)) {
       alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u0627 \u0647\u06D5\u0631 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u062F\u0631\u062C\u0629 \u0644\u0643\u0644 \u0633\u0624\u0627\u0644 \u0641\u0631\u0639\u064A.");
       return;
     }
@@ -12559,18 +12862,35 @@ function addQuestion() {
       }
       o = String(Number(Number(o).toFixed(2)));
     } else {
-      o = String(Number(g.reduce((h, u) => h + Number(u.score), 0).toFixed(2)));
+      o = String(Number(g.reduce((p, u) => p + Number(u.score), 0).toFixed(2)));
+    }
+    document.getElementById("qScore").value = o;
+  }
+  if (n === "reading") {
+    const g = readingDraftItems.filter((p) => p.text.trim());
+    if (g.some((p) => p.score === "" || !Number.isFinite(Number(p.score)) || Number(p.score) < 0)) {
+      alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u0627 \u0647\u06D5\u0631 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u064A\u0631\u062C\u0649 \u0625\u062F\u062E\u0627\u0644 \u062F\u0631\u062C\u0629 \u0644\u0643\u0644 \u0633\u0624\u0627\u0644 \u0641\u0631\u0639\u064A.");
+      return;
+    }
+    if (o.trim() !== "") {
+      if (!Number.isFinite(Number(o)) || Number(o) < 0) {
+        alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u06CE \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u062F\u0631\u062C\u0629 \u0645\u062E\u0635\u0635\u0629 \u0635\u062D\u064A\u062D\u0629 \u0644\u0644\u0633\u0624\u0627\u0644.");
+        return;
+      }
+      o = String(Number(Number(o).toFixed(2)));
+    } else {
+      o = String(Number(g.reduce((p, u) => p + Number(u.score), 0).toFixed(2)));
     }
     document.getElementById("qScore").value = o;
   }
   const r = simplifyMathMarkup(englishizeQuestionLabels(document.getElementById("qBody").value));
-  const l = n === "image" ? formatImageQuestionBody(r) : n === "matching" ? formatMatchingBodyForPaper(matchingDraftItems) : n === "table" ? formatTableBodyForPaper(tableDraftItems, i, a) : n === "mcq" ? formatMCQBodyForPaper(r) : ["fill", "essay", "define"].includes(n) ? formatGenericSubQuestionsForPaper(genericSubQuestionDraftItems, ["essay", "define"].includes(n)) : n ? formatSubQuestionBodyForPaper(r) : r;
+  const l = n === "image" ? formatImageQuestionBody(r) : n === "matching" ? formatMatchingBodyForPaper(matchingDraftItems) : n === "table" ? formatTableBodyForPaper(tableDraftItems, i, a) : n === "reading" ? formatReadingBodyForPaper(readingPassageDraft, readingIsPoemDraft, readingDraftItems) : n === "mcq" ? formatMCQBodyForPaper(r) : ["fill", "essay", "define"].includes(n) ? formatGenericSubQuestionsForPaper(genericSubQuestionDraftItems, ["essay", "define"].includes(n)) : n ? formatSubQuestionBodyForPaper(r) : r;
   const s = ["fill", "essay", "define"].includes(n);
   const c = s || n === "image" ? 0 : Math.max(0, Math.min(30, Number(document.getElementById("answerLineCount").value) || 0));
   const d = renderEditorObjects(l) + (c ? '<div class="answer-lines" style="height: ' + c * 28 + 'px;" data-answer-line-count="' + c + '"></div>' : "");
   const m = document.getElementById("qAns").value;
   let b = false;
-  if (!d || n === "matching" && !matchingDraftItems.some((g) => g.left.trim() || g.right.trim()) || n === "table" && !tableDraftItems.some((g) => String(g.title || "").trim() || (g.headers || []).some((h) => String(h || "").trim()) || (g.rows || []).some((h) => (h.cells || []).some((u) => String(u.text || "").trim())))) {
+  if (!d || n === "matching" && !matchingDraftItems.some((g) => g.left.trim() || g.right.trim()) || n === "table" && !tableDraftItems.some((g) => String(g.title || "").trim() || (g.headers || []).some((p) => String(p || "").trim()) || (g.rows || []).some((p) => (p.cells || []).some((u) => String(u.text || "").trim()))) || n === "reading" && !readingDraftItems.some((g) => String(g.text || "").trim())) {
     alert(currentLang === "ku" ? "\u0647\u06CC\u06A4\u064A\u06CC\u06D5 \u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0628 \u062A\u06D5\u0645\u0627\u0645\u06CC \u0628 \u0646\u06A4\u06CE\u0633\u06D5." : "\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0643\u0627\u0645\u0644\u0627\u064B.");
     return;
   }
@@ -12580,9 +12900,9 @@ function addQuestion() {
   }
   if (!e) {
     const g = document.querySelectorAll(".question-item").length + 1;
-    const h = currentLang === "ku" ? "\u067E" : "\u0633";
+    const p = currentLang === "ku" ? "\u067E" : "\u0633";
     const u = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0622\u062A\u064A:";
-    e = `${h}${g}/ ${u}`;
+    e = `${p}${g}/ ${u}`;
     b = true;
   }
   const x = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC:\n" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629:\n";
@@ -12601,9 +12921,9 @@ function addQuestion() {
     editingDiv.querySelector(".question-body").innerHTML = d;
     prepareQuestionImages(editingDiv);
     prepareTableResize(editingDiv);
-    let h = editingDiv.querySelector(".answer-body");
-    if (h) {
-      h.innerText = m ? x + m : "";
+    let p = editingDiv.querySelector(".answer-body");
+    if (p) {
+      p.innerHTML = m ? escapeHtmlText(x + m) : "";
     }
     if (window.MathJax && typeof MathJax.typesetPromise === "function") {
       MathJax.typesetPromise([editingDiv]).catch(() => {
@@ -12614,15 +12934,15 @@ function addQuestion() {
     document.getElementById("addBtn").style.background = "var(--accent)";
   } else {
     const g = document.getElementById("questionsContainer");
-    const h = document.createElement("div");
-    h.className = "question-item";
-    h.dataset.questionType = n;
-    h.dataset.difficulty = document.getElementById("questionDifficulty").value;
-    h.dataset.unit = document.getElementById("questionUnit").value.trim();
-    h.dataset.answerLines = String(c);
-    h.dataset.tableLayout = a;
-    h.dataset.tablePassage = i;
-    h.innerHTML = `
+    const p = document.createElement("div");
+    p.className = "question-item";
+    p.dataset.questionType = n;
+    p.dataset.difficulty = document.getElementById("questionDifficulty").value;
+    p.dataset.unit = document.getElementById("questionUnit").value.trim();
+    p.dataset.answerLines = String(c);
+    p.dataset.tableLayout = a;
+    p.dataset.tablePassage = i;
+    p.innerHTML = `
                 <div class="action-btns">
                     <span class="action-btn" onclick="moveUp(this.closest('.question-item'))" title="\u0644\u0644\u0623\u0639\u0644\u0649">\u25B2</span>
                     <span class="action-btn" onclick="moveDown(this.closest('.question-item'))" title="\u0644\u0644\u0623\u0633\u0641\u0644">\u25BC</span>
@@ -12639,11 +12959,11 @@ function addQuestion() {
                 <div class="question-body">${d}</div>
                 <div class="answer-body">${m ? x + m : ""}</div>
             `;
-    prepareQuestionImages(h);
-    prepareTableResize(h);
-    g.appendChild(h);
+    prepareQuestionImages(p);
+    prepareTableResize(p);
+    g.appendChild(p);
     if (window.MathJax && typeof MathJax.typesetPromise === "function") {
-      MathJax.typesetPromise([h]).catch(() => {
+      MathJax.typesetPromise([p]).catch(() => {
       });
     }
   }
@@ -12661,6 +12981,7 @@ function addQuestion() {
   document.getElementById("genericSubQuestionBuilder").style.display = "none";
   document.getElementById("matchingBuilder").style.display = "none";
   document.getElementById("tableBuilder").style.display = "none";
+  document.getElementById("readingBuilder").style.display = "none";
   document.getElementById("imageQuestionBuilder").style.display = "none";
   document.getElementById("imageQuestionPreview").classList.remove("has-image");
   document.getElementById("imageQuestionPreviewImg").removeAttribute("src");
@@ -12680,6 +13001,10 @@ function addQuestion() {
   tablePassageDraft = "";
   tableDraftItems = [createTableDraft()];
   renderTableBuilder();
+  readingPassageDraft = "";
+  readingIsPoemDraft = false;
+  readingDraftItems = [createReadingDraftItem()];
+  renderReadingBuilder();
   applyQuestionPreset();
   recalculate();
   saveData();
@@ -12722,7 +13047,7 @@ function prepareDailyExamModelCopies() {
       shuffleMCQAnswers(s);
     }
     s.querySelectorAll(".mcq-options").forEach((g) => {
-      const h = getQuestionOptionLabels().slice(0, 4);
+      const p = getQuestionOptionLabels().slice(0, 4);
       const u = [...g.children].filter((E) => E.classList.contains("mcq-option")).slice(0, 4);
       while (u.length < 4) {
         const E = document.createElement("div");
@@ -12730,20 +13055,20 @@ function prepareDailyExamModelCopies() {
         g.appendChild(E);
         u.push(E);
       }
-      const p = document.createElement("table");
-      p.className = "daily-mcq-options";
-      p.setAttribute("dir", "rtl");
-      const y = p.insertRow();
+      const h = document.createElement("table");
+      h.className = "daily-mcq-options";
+      h.setAttribute("dir", "rtl");
+      const y = h.insertRow();
       u.forEach((E, S) => {
         const B = E.innerHTML.replace(new RegExp(`^\\s*(?:(?:<span\\b[^>]*>)?\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(?:<\\/span>)?\\s*)`, "i"), "").trim();
-        E.innerHTML = `<span class="mcq-option-label">${h[S]}</span>${B ? ` ${B}` : " ________"}`;
+        E.innerHTML = `<span class="mcq-option-label">${p[S]}</span>${B ? ` ${B}` : " ________"}`;
         E.style.cssText = "display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box;line-height:1.2";
         E.style.setProperty("font-size", `${c}pt`, "important");
         const I = y.insertCell();
         I.style.cssText = "width:25%;min-width:0;padding:0;vertical-align:top;overflow:visible";
         I.appendChild(E);
       });
-      g.replaceWith(p);
+      g.replaceWith(h);
     });
     const d = document.createElement("section");
     d.className = "daily-exam-print-copy";
@@ -12781,13 +13106,13 @@ function prepareDailyExamModelCopies() {
     };
     f(x);
     for (let g = 0; g < 8; g++) {
-      const h = s.getBoundingClientRect().height;
-      if (!h) break;
-      const u = b * 0.97 / h;
+      const p = s.getBoundingClientRect().height;
+      if (!p) break;
+      const u = b * 0.97 / p;
       if (u > 0.99 && u < 1.04) break;
-      const p = Math.min(1, x * u);
-      if (Math.abs(p - x) < 4e-3) break;
-      f(p);
+      const h = Math.min(1, x * u);
+      if (Math.abs(h - x) < 4e-3) break;
+      f(h);
     }
     for (let g = 0; g < 4 && s.getBoundingClientRect().height > b; g++) {
       f(x * 0.93);
@@ -12949,21 +13274,21 @@ async function exportExamToPdf() {
 function printAnswerSheet() {
   const t = currentLang === "ku";
   const e = t ? { title: "\u067E\u06D5\u0695\u0627 \u0628\u06D5\u0631\u0633\u06A4\u0627\u0646", school: "\u0642\u0648\u062A\u0627\u0628\u062E\u0627\u0646\u06D5", subject: "\u0628\u0627\u0628\u06D5\u062A", grade: "\u067E\u06C6\u0644", time: "\u062F\u06D5\u0645", model: "\u0645\u06C6\u062F\u06CE\u0644", student: "\u0646\u0627\u06A4\u06CE \u0642\u0648\u062A\u0627\u0628\u06CC", date: "\u0695\u06CE\u06A9\u06D5\u0641\u062A", foldNote: "\u0628\u06C6 \u06A4\u06D5\u0634\u0627\u0631\u062A\u0646\u0627 \u0646\u0627\u06A4\u06CC\u060C \u0626\u06D5\u06A4 \u0628\u06D5\u0634\u06D5 \u0628\u06C6 \u067E\u0634\u062A\u06CE \u067E\u06D5\u0695\u06D5\u06CC\u06CE \u062F\u0627\u0628\u062E\u06D5.", answer: "\u0628\u06D5\u0631\u0633\u06A4", true: "\u0695\u0627\u0633\u062A", false: "\u062E\u06D5\u0644\u06D5\u062A", page: "\u067E\u06D5\u0695\u06D5", empty: "\u0647\u06CC\u0686 \u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." } : currentLang === "en" ? { title: "Answer Sheet", school: "School", subject: "Subject", grade: "Grade", time: "Duration", model: "Model", student: "Student name", date: "Date", foldNote: "Fold this section behind the page to hide the name from the marker.", answer: "Answer", true: "True", false: "False", page: "Page", empty: "No questions have been added." } : { title: "\u0648\u0631\u0642\u0629 \u0627\u0644\u0625\u062C\u0627\u0628\u0629", school: "\u0627\u0644\u0645\u062F\u0631\u0633\u0629", subject: "\u0627\u0644\u0645\u0627\u062F\u0629", grade: "\u0627\u0644\u0635\u0641", time: "\u0627\u0644\u0632\u0645\u0646", model: "\u0627\u0644\u0646\u0645\u0648\u0630\u062C", student: "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628", date: "\u0627\u0644\u062A\u0627\u0631\u064A\u062E", foldNote: "\u0644\u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0627\u0633\u0645 \u0639\u0646 \u0627\u0644\u0645\u0635\u062D\u062D\u060C \u0627\u0637\u0648\u0650 \u0647\u0630\u0627 \u0627\u0644\u062C\u0632\u0621 \u0625\u0644\u0649 \u062E\u0644\u0641 \u0627\u0644\u0648\u0631\u0642\u0629.", answer: "\u0627\u0644\u0625\u062C\u0627\u0628\u0629", true: "\u0635\u062D", false: "\u062E\u0637\u0623", page: "\u0627\u0644\u0635\u0641\u062D\u0629", empty: "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F." };
-  const n = (h) => String(h ?? "").replace(/[&<>"']/g, (u) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[u]);
+  const n = (p) => String(p ?? "").replace(/[&<>"']/g, (u) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[u]);
   const a = [];
-  document.querySelectorAll(".question-item").forEach((h, u) => {
-    const p = h.dataset.questionType || (h.querySelector(".mcq-options") ? "mcq" : "");
-    const y = h.querySelector(".question-body");
-    if (p === "mcq") {
+  document.querySelectorAll(".question-item").forEach((p, u) => {
+    const h = p.dataset.questionType || (p.querySelector(".mcq-options") ? "mcq" : "");
+    const y = p.querySelector(".question-body");
+    if (h === "mcq") {
       y.querySelectorAll(".mcq-question").forEach((E, S) => {
         const B = (E.querySelector(".mcq-stem")?.innerText || "").replace(/^\s*\d+\s*[)）.]\s*/, "").trim();
-        const I = [...E.querySelectorAll(".mcq-option")].map((A) => {
-          const w = A.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
-          return getQuestionOptionLabels()[getMCQLabelIndex(w)];
+        const I = [...E.querySelectorAll(".mcq-option")].map((w) => {
+          const A = w.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
+          return getQuestionOptionLabels()[getMCQLabelIndex(A)];
         }).filter(Boolean);
         a.push({ number: `${u + 1}-${S + 1}`, text: B || `${e.answer} ${S + 1}`, type: "mcq", choices: I.length ? I : getQuestionOptionLabels().slice(0, 4) });
       });
-    } else if (p === "tf") {
+    } else if (h === "tf") {
       const E = [...y.querySelectorAll(".sub-question-line")].map((S) => S.innerText.trim()).filter(Boolean);
       if (!E.length && y.innerText.trim()) E.push(...y.innerText.split(/\n+/).map((S) => S.trim()).filter(Boolean));
       E.forEach((S, B) => a.push({ number: `${u + 1}-${B + 1}`, text: S.replace(/^\s*\d+\s*[)）.]\s*/, "").replace(/\s*\((?:صح\s*\/\s*خطأ|ڕاست\s*\/\s*خەلەت)\)\s*$/, ""), type: "tf" }));
@@ -12975,7 +13300,7 @@ function printAnswerSheet() {
   });
   const i = 6;
   const o = [];
-  for (let h = 0; h < a.length; h += i) o.push(a.slice(h, h + i));
+  for (let p = 0; p < a.length; p += i) o.push(a.slice(p, p + i));
   if (!o.length) o.push([]);
   const r = document.getElementById("schoolInput").value;
   const l = document.getElementById("subjectInput").value;
@@ -12985,7 +13310,7 @@ function printAnswerSheet() {
   const m = document.getElementById("modelInput").value;
   const b = getSelectedExamFontStack();
   const x = document.getElementById("showModelInput").checked;
-  const f = o.map((h, u) => `<section class="answer-sheet-page"><div class="student-fold-flap"><span><b>${n(e.student)}:</b> __________________________________</span><small class="student-fold-hint">${n(e.foldNote)}</small></div><header class="sheet-header"><h1>${n(e.title)}</h1><div class="school-name">${n(r)}</div><div class="exam-meta"><span>${n(e.subject)}: ${n(l)}</span><span>${n(e.grade)}: ${n(s)}</span><span>${n(e.time)}: ${n(c)}</span>${x ? `<span>${n(e.model)}: ${n(m)}</span>` : ""}</div><div class="student-meta"><span>${n(e.date)}: ${n(d)}</span></div></header><main>${h.length ? h.map((p) => `<article class="answer-item ${p.type}"><div class="item-prompt"><b>${n(p.number)}.</b> ${n(p.text)}</div>${p.type === "mcq" ? `<div class="answer-choices">${p.choices.map((y) => `<span class="choice-bubble"><i></i>${n(y)}</span>`).join("")}</div>` : p.type === "tf" ? `<div class="answer-choices tf-choices"><span class="choice-bubble"><i></i>${n(e.true)}</span><span class="choice-bubble"><i></i>${n(e.false)}</span></div>` : `<div class="writing-lines"><i></i><i></i><i></i></div>`}</article>`).join("") : `<p class="empty-note">${n(e.empty)}</p>`}</main><footer>${n(e.page)} ${u + 1} / ${o.length}</footer></section>`).join("");
+  const f = o.map((p, u) => `<section class="answer-sheet-page"><div class="student-fold-flap"><span><b>${n(e.student)}:</b> __________________________________</span><small class="student-fold-hint">${n(e.foldNote)}</small></div><header class="sheet-header"><h1>${n(e.title)}</h1><div class="school-name">${n(r)}</div><div class="exam-meta"><span>${n(e.subject)}: ${n(l)}</span><span>${n(e.grade)}: ${n(s)}</span><span>${n(e.time)}: ${n(c)}</span>${x ? `<span>${n(e.model)}: ${n(m)}</span>` : ""}</div><div class="student-meta"><span>${n(e.date)}: ${n(d)}</span></div></header><main>${p.length ? p.map((h) => `<article class="answer-item ${h.type}"><div class="item-prompt"><b>${n(h.number)}.</b> ${n(h.text)}</div>${h.type === "mcq" ? `<div class="answer-choices">${h.choices.map((y) => `<span class="choice-bubble"><i></i>${n(y)}</span>`).join("")}</div>` : h.type === "tf" ? `<div class="answer-choices tf-choices"><span class="choice-bubble"><i></i>${n(e.true)}</span><span class="choice-bubble"><i></i>${n(e.false)}</span></div>` : `<div class="writing-lines"><i></i><i></i><i></i></div>`}</article>`).join("") : `<p class="empty-note">${n(e.empty)}</p>`}</main><footer>${n(e.page)} ${u + 1} / ${o.length}</footer></section>`).join("");
   const g = window.open("", "_blank");
   if (!g) {
     alert(t ? "\u0698\u06A4\u06D5\u06A9\u0631\u0646\u0627 \u067E\u06D5\u0646\u062C\u06D5\u0631\u06CE \u0686\u0627\u067E\u06CE \u0695\u06CE\u067E\u06CE\u062F\u0627\u0646 \u0646\u06D5\u0647\u0627\u062A\u06D5 \u062F\u0627\u0646." : "\u0627\u0633\u0645\u062D \u0628\u0641\u062A\u062D \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.");
@@ -13076,48 +13401,48 @@ async function bulkReadXlsx(t) {
   const l = {};
   for (let u = 0; u < o; u++) {
     if (n.getUint32(r, true) !== 33639248) break;
-    const p = n.getUint16(r + 10, true);
+    const h = n.getUint16(r + 10, true);
     const y = n.getUint32(r + 20, true);
     const E = n.getUint16(r + 28, true);
     const S = n.getUint16(r + 30, true);
     const B = n.getUint16(r + 32, true);
     const I = n.getUint32(r + 42, true);
-    const A = a.decode(new Uint8Array(t, r + 46, E));
-    l[A] = { method: p, compSize: y, localOff: I };
+    const w = a.decode(new Uint8Array(t, r + 46, E));
+    l[w] = { method: h, compSize: y, localOff: I };
     r += 46 + E + S + B;
   }
   async function s(u) {
-    const p = l[u];
-    if (!p) return null;
-    const y = p.localOff;
+    const h = l[u];
+    if (!h) return null;
+    const y = h.localOff;
     const E = n.getUint16(y + 26, true);
     const S = n.getUint16(y + 28, true);
     const B = y + 30 + E + S;
-    const I = e.slice(B, B + p.compSize);
-    if (p.method === 0) return I;
-    if (p.method === 8) {
-      const A = new Blob([I]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
-      return new Uint8Array(await new Response(A).arrayBuffer());
+    const I = e.slice(B, B + h.compSize);
+    if (h.method === 0) return I;
+    if (h.method === 8) {
+      const w = new Blob([I]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      return new Uint8Array(await new Response(w).arrayBuffer());
     }
     throw new Error("zip-method");
   }
   async function c(u) {
-    const p = await s(u);
-    return p ? a.decode(p) : null;
+    const h = await s(u);
+    return h ? a.decode(h) : null;
   }
   let d = "xl/worksheets/sheet1.xml";
   try {
     const u = await c("xl/workbook.xml");
-    const p = await c("xl/_rels/workbook.xml.rels");
-    if (u && p) {
+    const h = await c("xl/_rels/workbook.xml.rels");
+    if (u && h) {
       const y = new DOMParser();
       const E = y.parseFromString(u, "text/xml");
       const S = E.querySelector("sheet");
       const B = S && S.getAttribute("r:id");
-      const I = y.parseFromString(p, "text/xml");
-      const A = B && [...I.querySelectorAll("Relationship")].find((T) => T.getAttribute("Id") === B);
-      const w = A && A.getAttribute("Target");
-      if (w) d = w.charAt(0) === "/" ? w.slice(1) : "xl/" + w;
+      const I = y.parseFromString(h, "text/xml");
+      const w = B && [...I.querySelectorAll("Relationship")].find((v) => v.getAttribute("Id") === B);
+      const A = w && w.getAttribute("Target");
+      if (A) d = A.charAt(0) === "/" ? A.slice(1) : "xl/" + A;
     }
   } catch (u) {
   }
@@ -13128,40 +13453,40 @@ async function bulkReadXlsx(t) {
   const f = [];
   if (m) {
     const u = x.parseFromString(m, "text/xml");
-    u.querySelectorAll("si").forEach((p) => {
+    u.querySelectorAll("si").forEach((h) => {
       let y = "";
-      p.querySelectorAll("t").forEach((E) => {
+      h.querySelectorAll("t").forEach((E) => {
         y += E.textContent;
       });
       f.push(y);
     });
   }
   const g = x.parseFromString(b, "text/xml");
-  const h = [];
+  const p = [];
   g.querySelectorAll("row").forEach((u) => {
-    const p = [];
+    const h = [];
     u.querySelectorAll("c").forEach((E) => {
       const S = E.getAttribute("r") || "";
       const B = bulkColIndex(S.replace(/[0-9]/g, ""));
       const I = E.getAttribute("t");
-      let A = "";
+      let w = "";
       if (I === "s") {
-        const w = E.querySelector("v");
-        A = w ? f[parseInt(w.textContent, 10)] || "" : "";
+        const A = E.querySelector("v");
+        w = A ? f[parseInt(A.textContent, 10)] || "" : "";
       } else if (I === "inlineStr") {
-        const w = E.querySelector("is");
-        A = w ? w.textContent : "";
+        const A = E.querySelector("is");
+        w = A ? A.textContent : "";
       } else {
-        const w = E.querySelector("v");
-        A = w ? w.textContent : "";
+        const A = E.querySelector("v");
+        w = A ? A.textContent : "";
       }
-      p[B] = A;
+      h[B] = w;
     });
-    const y = p.map((E) => (E == null ? "" : String(E)).trim());
+    const y = h.map((E) => (E == null ? "" : String(E)).trim());
     while (y.length && y[y.length - 1] === "") y.pop();
-    if (y.some((E) => E !== "")) h.push(y);
+    if (y.some((E) => E !== "")) p.push(y);
   });
-  return h;
+  return p;
 }
 function bulkParseCsv(t) {
   const e = t.replace(/^\uFEFF/, "");
@@ -13418,8 +13743,8 @@ function setupQuestionDragAndDrop() {
       return;
     }
     const u = document.getElementById("questionModalOverlay");
-    const p = document.getElementById("drawModal");
-    if (u && getComputedStyle(u).display !== "none" || p && getComputedStyle(p).display !== "none") {
+    const h = document.getElementById("drawModal");
+    if (u && getComputedStyle(u).display !== "none" || h && getComputedStyle(h).display !== "none") {
       l.hidden = true;
       return;
     }
@@ -13439,10 +13764,10 @@ function setupQuestionDragAndDrop() {
     s.setAttribute("aria-valuemin", "48");
     s.setAttribute("aria-valuemax", String(Math.round((a.closest(".paper-page")?.clientWidth || a.parentElement.clientWidth || 800) * 0.9)));
   };
-  const m = (u, p) => {
+  const m = (u, h) => {
     const y = u.closest(".paper-page");
     const E = y?.clientWidth || u.parentElement?.clientWidth || 800;
-    const S = Math.round(Math.max(48, Math.min(E * 0.9, p)));
+    const S = Math.round(Math.max(48, Math.min(E * 0.9, h)));
     u.style.setProperty("width", `${S}px`, "important");
     u.style.maxWidth = "100%";
     u.style.height = "auto";
@@ -13456,8 +13781,8 @@ function setupQuestionDragAndDrop() {
     a.classList.add("image-resize-selected");
     d();
   };
-  const x = (u, p) => {
-    const y = document.elementFromPoint(u, p);
+  const x = (u, h) => {
+    const y = document.elementFromPoint(u, h);
     const E = y instanceof Element ? y.closest(".question-body") : null;
     if (!E || !t.contains(E) || E.closest(".question-item")?.dataset.questionType === "image") return null;
     return E;
@@ -13470,8 +13795,8 @@ function setupQuestionDragAndDrop() {
   };
   t.querySelectorAll(".question-item").forEach(prepareQuestionImages);
   t.addEventListener("pointerdown", (u) => {
-    const p = u.target instanceof Element ? u.target : null;
-    const y = p?.closest("img.question-img");
+    const h = u.target instanceof Element ? u.target : null;
+    const y = h?.closest("img.question-img");
     if (!y || u.button !== 0 || y.closest(".iq-side")) return;
     u.preventDefault();
     b(y);
@@ -13486,36 +13811,36 @@ function setupQuestionDragAndDrop() {
     };
   });
   window.addEventListener("pointermove", (u) => {
-    const p = n;
-    if (!p || u.pointerId !== p.pointerId) return;
-    const y = u.clientX - p.startX;
-    const E = u.clientY - p.startY;
-    if (!p.dragging && Math.hypot(y, E) < 6) return;
+    const h = n;
+    if (!h || u.pointerId !== h.pointerId) return;
+    const y = u.clientX - h.startX;
+    const E = u.clientY - h.startY;
+    if (!h.dragging && Math.hypot(y, E) < 6) return;
     u.preventDefault();
-    if (!p.dragging) {
-      p.dragging = true;
-      p.image.classList.add("image-pointer-dragging");
-      p.preview = p.image.cloneNode(false);
-      p.preview.id = "questionImageDragPreview";
-      p.preview.style.cssFloat = "none";
-      p.preview.style.position = "fixed";
-      p.preview.style.width = `${p.image.getBoundingClientRect().width}px`;
-      p.preview.style.height = "auto";
-      p.preview.style.maxWidth = "none";
-      p.preview.style.maxHeight = "none";
-      p.preview.style.margin = "0";
-      p.preview.style.transform = "translate(-50%, -50%)";
-      document.body.appendChild(p.preview);
+    if (!h.dragging) {
+      h.dragging = true;
+      h.image.classList.add("image-pointer-dragging");
+      h.preview = h.image.cloneNode(false);
+      h.preview.id = "questionImageDragPreview";
+      h.preview.style.cssFloat = "none";
+      h.preview.style.position = "fixed";
+      h.preview.style.width = `${h.image.getBoundingClientRect().width}px`;
+      h.preview.style.height = "auto";
+      h.preview.style.maxWidth = "none";
+      h.preview.style.maxHeight = "none";
+      h.preview.style.margin = "0";
+      h.preview.style.transform = "translate(-50%, -50%)";
+      document.body.appendChild(h.preview);
     }
-    p.preview.style.left = `${u.clientX}px`;
-    p.preview.style.top = `${u.clientY}px`;
+    h.preview.style.left = `${u.clientX}px`;
+    h.preview.style.top = `${u.clientY}px`;
     t.querySelectorAll(".image-drop-target").forEach((S) => S.classList.remove("image-drop-target"));
     x(u.clientX, u.clientY)?.classList.add("image-drop-target");
   });
   const g = (u) => {
-    const p = n;
-    if (!p || u.pointerId !== p.pointerId) return;
-    if (p.dragging) {
+    const h = n;
+    if (!h || u.pointerId !== h.pointerId) return;
+    if (h.dragging) {
       o = true;
       window.setTimeout(() => {
         o = false;
@@ -13524,13 +13849,13 @@ function setupQuestionDragAndDrop() {
       if (y) {
         const E = y.getBoundingClientRect();
         const S = u.clientX < E.left + E.width / 2 ? "left" : "right";
-        y.insertBefore(p.image, y.firstChild);
-        p.image.style.width = `${Math.round(p.startWidth)}px`;
-        p.image.style.cssFloat = S;
-        p.image.style.maxWidth = "100%";
-        p.image.style.maxHeight = "none";
-        p.image.style.height = "auto";
-        p.image.style.margin = S === "left" ? "6px 12px 8px 0" : "6px 0 8px 12px";
+        y.insertBefore(h.image, y.firstChild);
+        h.image.style.width = `${Math.round(h.startWidth)}px`;
+        h.image.style.cssFloat = S;
+        h.image.style.maxWidth = "100%";
+        h.image.style.maxHeight = "none";
+        h.image.style.height = "auto";
+        h.image.style.margin = S === "left" ? "6px 12px 8px 0" : "6px 0 8px 12px";
         recalculate();
         saveData();
       }
@@ -13546,31 +13871,31 @@ function setupQuestionDragAndDrop() {
       u.stopPropagation();
       return;
     }
-    const p = u.target instanceof Element ? u.target : null;
-    const y = p?.closest("img.question-img");
+    const h = u.target instanceof Element ? u.target : null;
+    const y = h?.closest("img.question-img");
     if (y) {
       b(y);
-    } else if (!p?.closest("#questionImageResizeOverlay")) {
+    } else if (!h?.closest("#questionImageResizeOverlay")) {
       c();
     }
   });
   document.addEventListener("click", (u) => {
-    const p = u.target instanceof Element ? u.target : null;
-    if (p?.closest("img.question-img, #questionImageResizeOverlay")) return;
+    const h = u.target instanceof Element ? u.target : null;
+    if (h?.closest("img.question-img, #questionImageResizeOverlay")) return;
     c();
   });
   s.addEventListener("pointerdown", (u) => {
     if (!a) return;
     u.preventDefault();
     u.stopPropagation();
-    const p = a.getBoundingClientRect();
+    const h = a.getBoundingClientRect();
     i = {
       image: a,
       pointerId: u.pointerId,
       startX: u.clientX,
       startY: u.clientY,
       startWidth: parseFloat(getComputedStyle(a).width) || a.offsetWidth,
-      scale: p.width / (a.offsetWidth || p.width),
+      scale: h.width / (a.offsetWidth || h.width),
       changed: false
     };
     if (u.isTrusted && s.setPointerCapture) s.setPointerCapture(u.pointerId);
@@ -13578,37 +13903,37 @@ function setupQuestionDragAndDrop() {
   window.addEventListener("pointermove", (u) => {
     if (!i || u.pointerId !== i.pointerId) return;
     u.preventDefault();
-    const p = u.clientX - i.startX;
+    const h = u.clientX - i.startX;
     const y = u.clientY - i.startY;
-    const E = Math.abs(p) > Math.abs(y) ? p : y;
+    const E = Math.abs(h) > Math.abs(y) ? h : y;
     const S = i.startWidth + E / (i.scale || 1);
     m(i.image, S);
     i.changed = true;
   });
-  const h = (u) => {
+  const p = (u) => {
     if (!i || u.pointerId !== i.pointerId) return;
-    const p = i.changed;
+    const h = i.changed;
     i = null;
-    if (p) saveData();
+    if (h) saveData();
     d();
   };
-  window.addEventListener("pointerup", h);
-  window.addEventListener("pointercancel", h);
+  window.addEventListener("pointerup", p);
+  window.addEventListener("pointercancel", p);
   s.addEventListener("keydown", (u) => {
     if (!a) return;
-    const p = u.shiftKey ? 24 : 10;
+    const h = u.shiftKey ? 24 : 10;
     const y = ["ArrowRight", "ArrowUp"].includes(u.key) ? 1 : ["ArrowLeft", "ArrowDown"].includes(u.key) ? -1 : 0;
     if (!y) return;
     u.preventDefault();
-    m(a, (parseFloat(getComputedStyle(a).width) || a.offsetWidth) + y * p);
+    m(a, (parseFloat(getComputedStyle(a).width) || a.offsetWidth) + y * h);
     saveData();
   });
   window.addEventListener("resize", d);
   document.addEventListener("scroll", d, true);
   t.addEventListener("dragstart", (u) => {
-    const p = u.target instanceof Element ? u.target : null;
+    const h = u.target instanceof Element ? u.target : null;
     e = null;
-    const y = p?.closest(".question-drag-handle");
+    const y = h?.closest(".question-drag-handle");
     if (y) {
       e = y.closest(".question-item");
       if (!e) return;
@@ -13619,9 +13944,9 @@ function setupQuestionDragAndDrop() {
     }
   });
   t.addEventListener("dragover", (u) => {
-    const p = u.target instanceof Element ? u.target : null;
+    const h = u.target instanceof Element ? u.target : null;
     if (e) {
-      const y = p?.closest(".question-item");
+      const y = h?.closest(".question-item");
       if (!y || y === e) return;
       u.preventDefault();
       t.querySelectorAll(".drop-before, .drop-after").forEach((S) => S.classList.remove("drop-before", "drop-after"));
@@ -13630,9 +13955,9 @@ function setupQuestionDragAndDrop() {
     }
   });
   t.addEventListener("drop", (u) => {
-    const p = u.target instanceof Element ? u.target : null;
+    const h = u.target instanceof Element ? u.target : null;
     if (e) {
-      const y = p?.closest(".question-item");
+      const y = h?.closest(".question-item");
       if (!y || y === e) return;
       u.preventDefault();
       const E = [...t.children];
@@ -13752,24 +14077,27 @@ function bindDirectPaperQuestion(t) {
       g.textContent = x;
       c.replaceChildren(f, g);
       g.addEventListener("input", () => {
-        const h = c.closest(".mcq-question");
-        const u = [...t.querySelectorAll(".mcq-question")].indexOf(h);
-        const p = h ? [...h.querySelectorAll(".mcq-option")].indexOf(c) : -1;
+        const p = c.closest(".mcq-question");
+        const u = [...t.querySelectorAll(".mcq-question")].indexOf(p);
+        const h = p ? [...p.querySelectorAll(".mcq-option")].indexOf(c) : -1;
         const y = t.querySelector(".answer-body");
-        if (y && u >= 0 && p >= 0) {
+        if (y && u >= 0 && h >= 0) {
           const E = y.innerText.replace(/\r/g, "");
           const S = E.match(/^(الإجابة النموذجية:|بەرسڤا منموونەیی:|Model answer:)/i);
           const B = S?.[1] || "";
           const I = B ? E.slice(B.length).replace(/^\s*\n?/, "") : E;
-          const A = I.split(/\r?\n/).filter((v) => v.trim());
-          const w = getQuestionOptionLabels();
-          const T = w[p];
-          A.forEach((v, q) => {
-            if (!new RegExp(`^\\s*${u + 1}\\s*[)\uFF09.]\\s*${T}\\s*`).test(v)) return;
-            A[q] = `${u + 1}) ${T} ${g.textContent.trim()}`;
+          const w = I.split(/\r?\n/).filter((T) => T.trim());
+          const A = getQuestionOptionLabels();
+          const v = A[h];
+          const q = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"][u] || "";
+          w.forEach((T, L) => {
+            const k = T.match(new RegExp(`^\\s*(?:${u + 1}${q ? `|${q}` : ""})\\s*[)\uFF09.]`));
+            if (!k || !new RegExp(`^\\s*${v}\\s*`).test(T.slice(k[0].length))) return;
+            const C = T.match(/\s*\(\s*\d+(?:\.\d+)?\s*(?:درجة|نمرە)\)\s*$/);
+            w[L] = `${k[0].trim()} ${v} ${g.textContent.trim()}${C ? C[0] : ""}`;
           });
           y.innerText = B ? `${B}
-${A.join("\n")}` : A.join("\n");
+${w.join("\n")}` : w.join("\n");
         }
         saveData();
       });
@@ -14002,24 +14330,24 @@ function editQuestion(t) {
   const r = t.dataset.questionType || (t.querySelector(".mcq-options") ? "mcq" : "");
   const l = ["fill", "essay", "define"].includes(r) ? (() => {
     const f = [...t.querySelectorAll(".generic-sub-question-block")];
-    const g = f.length ? f.map((h) => h.querySelector(".generic-sub-question-line")) : [...t.querySelectorAll(".essay-sub-question")];
-    return g.filter(Boolean).map((h, u) => ({
+    const g = f.length ? f.map((p) => p.querySelector(".generic-sub-question-line")) : [...t.querySelectorAll(".essay-sub-question")];
+    return g.filter(Boolean).map((p, u) => ({
       text: (() => {
-        const p = h.querySelector(".generic-sub-question-text, .essay-sub-question-text");
-        if (!p) return "";
+        const h = p.querySelector(".generic-sub-question-text, .essay-sub-question-text");
+        if (!h) return "";
         const y = document.createElement("div");
-        y.innerHTML = p.innerHTML;
+        y.innerHTML = h.innerHTML;
         replaceVisualNodesForEditor(y);
         return y.innerText.replace(/^\s*\d+\)\s*/, "").trim();
       })() || "",
-      score: h.dataset.subScore || "",
-      lines: Number(f[u]?.querySelector(".answer-lines")?.dataset.answerLineCount || h.dataset.subLines || 0)
+      score: p.dataset.subScore || "",
+      lines: Number(f[u]?.querySelector(".answer-lines")?.dataset.answerLineCount || p.dataset.subLines || 0)
     }));
   })() : [];
   let s = o;
   if (r === "mcq") {
     s = formatMCQBodyForEditor(o);
-  } else if (r === "matching" || r === "table") {
+  } else if (r === "matching" || r === "table" || r === "reading") {
     s = o;
   } else if (["fill", "essay", "define"].includes(r) && l.length) {
     s = l.map((f, g) => `${g + 1}) ${f.text}`).join("\n");
@@ -14038,6 +14366,7 @@ function editQuestion(t) {
   if (r === "matching") renderMatchingBuilder();
   tableLayoutDraft = t.dataset.tableLayout === "side" ? "side" : "stacked";
   if (r === "table") loadTableBuilderFromBody(o, t.dataset.tablePassage);
+  if (r === "reading") loadReadingBuilderFromBody(o);
   const m = [...t.querySelectorAll(".question-body > .answer-lines")].reduce((f, g) => f + Number(g.dataset.answerLineCount || Math.round(parseFloat(g.style.height || "0") / 28)), 0);
   document.getElementById("answerLineCount").value = ["fill", "essay", "define"].includes(r) ? "0" : String(Math.min(30, Number(t.dataset.answerLines) || m));
   const b = !!r;
@@ -14045,26 +14374,27 @@ function editQuestion(t) {
   document.getElementById("genericSubQuestionBuilder").style.display = ["fill", "essay", "define"].includes(r) ? "" : "none";
   document.getElementById("matchingBuilder").style.display = r === "matching" ? "" : "none";
   document.getElementById("tableBuilder").style.display = r === "table" ? "" : "none";
+  document.getElementById("readingBuilder").style.display = r === "reading" ? "" : "none";
   document.getElementById("imageQuestionBuilder").style.display = r === "image" ? "" : "none";
   document.getElementById("qBody").style.display = b ? "none" : "";
   document.getElementById("lblQBody").style.display = b ? "none" : "";
   document.getElementById("helpQBody").style.display = b ? "none" : "";
   ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((f) => document.getElementById(f).style.display = b ? "none" : "");
   document.getElementById("qScore").readOnly = false;
-  document.querySelector(".answer-line-control").style.display = ["fill", "essay", "define", "image"].includes(r) ? "none" : "";
+  document.querySelector(".answer-line-control").style.display = ["fill", "essay", "define", "image", "reading"].includes(r) ? "none" : "";
   if (r === "image") renderImageQuestionBuilderFromText(s);
   if (["mcq", "tf"].includes(r)) {
     loadMCQBuilderFromText(s);
     if (r === "mcq") {
       const f = [...d.matchAll(new RegExp(`^\\s*\\d+\\s*[)\uFF09.]\\s*${mcqOptionPattern()}`, "gim"))].map((g) => getMCQLabelIndex(g[1]));
-      f.forEach((g, h) => {
-        if (g >= 0 && mcqDraftItems[h]) mcqDraftItems[h].correctIndex = Math.min(g, mcqDraftItems[h].options.length - 1);
+      f.forEach((g, p) => {
+        if (g >= 0 && mcqDraftItems[p]) mcqDraftItems[p].correctIndex = Math.min(g, mcqDraftItems[p].options.length - 1);
       });
       renderMCQBuilder();
     } else if (r === "tf") {
       const f = [...d.matchAll(/^\s*\d+\s*[)）.]\s*(صح|خطأ|ڕاست|خەلەت)/gm)].map((g) => /^(خطأ|خەلەت)$/.test(g[1]) ? 1 : 0);
-      f.forEach((g, h) => {
-        if (mcqDraftItems[h]) mcqDraftItems[h].correctIndex = g;
+      f.forEach((g, p) => {
+        if (mcqDraftItems[p]) mcqDraftItems[p].correctIndex = g;
       });
       renderMCQBuilder();
     }
@@ -14184,7 +14514,7 @@ function exportExamToWord() {
   downloadExport(new Blob(["\uFEFF", i], { type: "application/msword;charset=utf-8" }), exportFileName("doc"));
 }
 function exportExamToExcel() {
-  const t = (I) => String(I ?? "").replace(/[&<>"']/g, (A) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[A]);
+  const t = (I) => String(I ?? "").replace(/[&<>"']/g, (w) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[w]);
   const e = (I) => t(formatDigits(I)).replace(/\r?\n/g, "<br>");
   const n = currentLang === "ku";
   const a = getExamFontSize();
@@ -14201,25 +14531,25 @@ function exportExamToExcel() {
     [o.classLabel, "................", "", "", "", ""],
     [o.date, document.getElementById("dispExamDate").innerText, "", "", "", ""]
   ];
-  const m = d.map((I) => `<tr>${I.map((A, w) => `<td class="${w % 2 === 0 ? "meta-label" : "meta-value"}">${e(A)}</td>`).join("")}</tr>`).join("");
-  const b = r.map((I, A) => {
-    const w = I.querySelector(".question-title span:first-child")?.innerText || `${o.question} ${A + 1}`;
-    const T = I.querySelector(".question-title span:last-child")?.innerText || "";
-    const v = I.querySelector(".question-body");
-    const q = v?.innerText || "";
-    const k = [...v?.querySelectorAll(".answer-lines") || []].reduce((L, P) => L + Math.round(parseFloat(P.style.height || "0") / 28), 0);
-    const M = k ? '<div class="answer-lines" style="height:' + k * 28 + 'px"></div>' : "";
+  const m = d.map((I) => `<tr>${I.map((w, A) => `<td class="${A % 2 === 0 ? "meta-label" : "meta-value"}">${e(w)}</td>`).join("")}</tr>`).join("");
+  const b = r.map((I, w) => {
+    const A = I.querySelector(".question-title span:first-child")?.innerText || `${o.question} ${w + 1}`;
+    const v = I.querySelector(".question-title span:last-child")?.innerText || "";
+    const q = I.querySelector(".question-body");
+    const T = q?.innerText || "";
+    const L = [...q?.querySelectorAll(".answer-lines") || []].reduce((M, $) => M + Math.round(parseFloat($.style.height || "0") / 28), 0);
+    const k = L ? '<div class="answer-lines" style="height:' + L * 28 + 'px"></div>' : "";
     const C = I.querySelector(".answer-body")?.innerText || "";
-    return `<tr class="question-title-row"><th colspan="5">${e(w)}</th><th>${e(T)}</th></tr><tr><td class="question-content" colspan="6">${e(q)}${M}</td></tr>${l && C.trim() ? `<tr><td class="answer-content" colspan="6"><b>${t(o.answer)}:</b><br>${e(C)}</td></tr>` : ""}`;
+    return `<tr class="question-title-row"><th colspan="5">${e(A)}</th><th>${e(v)}</th></tr><tr><td class="question-content" colspan="6">${e(T)}${k}</td></tr>${l && C.trim() ? `<tr><td class="answer-content" colspan="6"><b>${t(o.answer)}:</b><br>${e(C)}</td></tr>` : ""}`;
   }).join("");
   const x = `<tr class="student-fold-row"><td colspan="6"><b>${t(o.student)}:</b> ______________________________ <small>${t(o.foldNote)}</small></td></tr>`;
   const f = Number(normalizeDigitsToLatin(document.getElementById("totalScoreDisp").innerText).replace(/[^0-9.]/g, "")) || 0;
   const g = !c && document.getElementById("showExamNumberInput").checked && f >= 20;
-  const h = g ? `<tr class="student-row"><td class="meta-label" colspan="2">${t(o.examNo)}</td><td colspan="4"></td></tr>` : "";
+  const p = g ? `<tr class="student-row"><td class="meta-label" colspan="2">${t(o.examNo)}</td><td colspan="4"></td></tr>` : "";
   const u = document.getElementById("teacherInput").value.trim();
-  const p = u ? `<tr><td class="meta-label" colspan="2">${t(o.teacher)}</td><td colspan="2">${e(u)}</td><td class="meta-label">${t(o.sign)}</td><td></td></tr>` : "";
+  const h = u ? `<tr><td class="meta-label" colspan="2">${t(o.teacher)}</td><td colspan="2">${e(u)}</td><td class="meta-label">${t(o.sign)}</td><td></td></tr>` : "";
   const y = document.getElementById("committeeInput").value.split(/\r?\n/).map((I) => I.trim()).filter(Boolean).map((I) => `<tr><td class="meta-label" colspan="2">${t(o.committee)}</td><td colspan="2">${e(I)}</td><td class="meta-label">${t(o.sign)}</td><td></td></tr>`).join("");
-  const E = c ? "" : `<tr class="grading-header-row"><th>${t(n ? "\u0698\u0645\u0627\u0631\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : "\u0631\u0642\u0645 \u0627\u0644\u0633\u0624\u0627\u0644")}</th><th>${t(n ? "\u0646\u0645\u0631\u06D5 \u0628 \u0698\u0645\u0627\u0631\u06D5" : "\u0627\u0644\u062F\u0631\u062C\u0629")}</th><th colspan="2">${t(n ? "\u0646\u06A4\u06CC\u0633\u06CC\u0646" : "\u0643\u062A\u0627\u0628\u0629")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u0686\u0627\u06A4\u062F\u06CE\u0631\u06CC" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0635\u062D\u062D")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u067E\u0634\u06A9\u0646\u06D5\u0631" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u062F\u0642\u0642")}</th></tr>${r.map((I, A) => `<tr class="grading-score-row"><td>${e(`${n ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${formatDigits(A + 1)}`)}</td><td></td><td colspan="2"></td><td></td><td></td></tr>`).join("")}<tr class="grading-total-row"><th>${t(n ? "\u06A9\u06C6" : "\u0627\u0644\u0645\u062C\u0645\u0648\u0639")}</th><td></td><td colspan="2"></td><td></td><td></td></tr>`;
+  const E = c ? "" : `<tr class="grading-header-row"><th>${t(n ? "\u0698\u0645\u0627\u0631\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : "\u0631\u0642\u0645 \u0627\u0644\u0633\u0624\u0627\u0644")}</th><th>${t(n ? "\u0646\u0645\u0631\u06D5 \u0628 \u0698\u0645\u0627\u0631\u06D5" : "\u0627\u0644\u062F\u0631\u062C\u0629")}</th><th colspan="2">${t(n ? "\u0646\u06A4\u06CC\u0633\u06CC\u0646" : "\u0643\u062A\u0627\u0628\u0629")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u0686\u0627\u06A4\u062F\u06CE\u0631\u06CC" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0635\u062D\u062D")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u067E\u0634\u06A9\u0646\u06D5\u0631" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u062F\u0642\u0642")}</th></tr>${r.map((I, w) => `<tr class="grading-score-row"><td>${e(`${n ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${formatDigits(w + 1)}`)}</td><td></td><td colspan="2"></td><td></td><td></td></tr>`).join("")}<tr class="grading-total-row"><th>${t(n ? "\u06A9\u06C6" : "\u0627\u0644\u0645\u062C\u0645\u0648\u0639")}</th><td></td><td colspan="2"></td><td></td><td></td></tr>`;
   const S = c ? "" : `<tr><th class="exam-title" colspan="6">${e(s)}</th></tr>`;
   const B = `<!doctype html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>
             @page{size:A4 portrait;margin:1mm}body{direction:rtl;font-family:${getSelectedExamFontStack()};font-size:${a}pt;color:${i}}table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -14227,7 +14557,7 @@ function exportExamToExcel() {
             .meta-label{font-weight:bold;background:#edf2f4;width:13%}.meta-value{width:20%}.student-row td{height:30px}.student-fold-row td{height:25px;border-bottom:2px dashed #555}.student-fold-row small{font-weight:normal;font-size:7pt;margin-right:8px}
             .question-title-row th{background:#e9f0f0;text-align:right;font-weight:bold}.question-title-row th:last-child{text-align:center;width:12%}
             .question-content{line-height:${document.getElementById("examLineSpacing").value || "1.6"};height:auto}.answer-lines{background-image:radial-gradient(circle at 50% 27px,#777 1px,transparent 1.5px);background-size:8px 28px}.answer-content{background:#f2f8fa;line-height:1.6}.page-footer{text-align:center;border:0;padding-top:10px}
-        </style></head><body dir="${currentLang === "en" ? "ltr" : "rtl"}"><table>${S}${x}${m}${h}${b || `<tr><td colspan="6">${currentLang === "en" ? "No questions have been added." : n ? "\u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." : "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F."}</td></tr>`}${E}${p}${y}<tr><td class="page-footer" colspan="6">${e(document.getElementById("dispFooter").innerText || "")}</td></tr></table></body></html>`;
+        </style></head><body dir="${currentLang === "en" ? "ltr" : "rtl"}"><table>${S}${x}${m}${p}${b || `<tr><td colspan="6">${currentLang === "en" ? "No questions have been added." : n ? "\u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." : "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F."}</td></tr>`}${E}${h}${y}<tr><td class="page-footer" colspan="6">${e(document.getElementById("dispFooter").innerText || "")}</td></tr></table></body></html>`;
   downloadExport(new Blob(["\uFEFF", B], { type: "application/vnd.ms-excel;charset=utf-8" }), exportFileName("xls"));
 }
 function exportExamToFile() {
@@ -14265,18 +14595,18 @@ async function extractTextFromDocx(t) {
   const o = new TextDecoder();
   for (let g = 0; g + 46 <= e.length; g++) {
     if (n.getUint32(g, true) !== a) continue;
-    const h = n.getUint16(g + 10, true);
+    const p = n.getUint16(g + 10, true);
     const u = n.getUint32(g + 20, true);
-    const p = n.getUint16(g + 28, true);
+    const h = n.getUint16(g + 28, true);
     const y = n.getUint16(g + 30, true);
     const E = n.getUint16(g + 32, true);
     const S = n.getUint32(g + 42, true);
-    const B = o.decode(e.subarray(g + 46, g + 46 + p));
+    const B = o.decode(e.subarray(g + 46, g + 46 + h));
     if (B === "word/document.xml") {
-      i = { method: h, compressedSize: u, localOffset: S };
+      i = { method: p, compressedSize: u, localOffset: S };
       break;
     }
-    g += 45 + p + y + E;
+    g += 45 + h + y + E;
   }
   if (!i) throw new Error("The selected file is not a readable DOCX document.");
   const r = i.localOffset;
@@ -14295,16 +14625,16 @@ async function extractTextFromDocx(t) {
   if (b.querySelector("parsererror")) throw new Error("Could not read the text in this Word document.");
   const x = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
   const f = [...b.getElementsByTagNameNS(x, "p")].map((g) => {
-    let h = "";
-    const u = (p) => [...p.childNodes].forEach((y) => {
+    let p = "";
+    const u = (h) => [...h.childNodes].forEach((y) => {
       if (y.nodeType !== Node.ELEMENT_NODE) return;
-      if (y.namespaceURI === x && y.localName === "t") h += y.textContent;
-      else if (y.namespaceURI === x && y.localName === "tab") h += " ";
-      else if (y.namespaceURI === x && (y.localName === "br" || y.localName === "cr")) h += "\n";
+      if (y.namespaceURI === x && y.localName === "t") p += y.textContent;
+      else if (y.namespaceURI === x && y.localName === "tab") p += " ";
+      else if (y.namespaceURI === x && (y.localName === "br" || y.localName === "cr")) p += "\n";
       else u(y);
     });
     u(g);
-    return h.replace(/[\t ]+/g, " ").trim();
+    return p.replace(/[\t ]+/g, " ").trim();
   }).filter(Boolean).slice(0, 2e3);
   if (!f.length) throw new Error("No question text was found in the Word document.");
   return f.join("\n");
