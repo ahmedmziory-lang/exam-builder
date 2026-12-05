@@ -2657,6 +2657,22 @@ if (location.protocol === "file:") document.querySelectorAll('link[rel="manifest
             color: #0369a1 !important;
             font-weight: 700;
         }
+        /* أبناء الخيار الصحيح وفقرة الإجابة النموذجية (نص التعديل المباشر،
+           الصيغ الرياضية) يأخذون اللون الأزرق أيضاً: قاعدة الخط
+           `.paper-page *` تلوّن كل عنصر داخلي مباشرة فتغلب اللون الموروث
+           من الأب، فيبقى الخيار الصحيح أسود رغم تلوين أبيه — وينطبق
+           الشيء نفسه على كل حاوية جواب قد تحوي صيغة رياضية: إجابة
+           القراءة/المركّب القصيرة، إجابة الفراغ، إجابة العدّد، وخلية
+           الجدول النموذجية */
+        body.show-answers .mcq-option.mcq-correct *,
+        body.show-answers .model-answer-inline *,
+        body.show-answers .reading-short-answer *,
+        body.show-answers .reading-fill-answer *,
+        body.show-answers .fill-answer *,
+        body.show-answers .enumerate-answer *,
+        body.show-answers .exam-table-answer * {
+            color: #0369a1 !important;
+        }
         .reading-builder-card {
             border: 1px solid #cbd5e1;
             border-radius: 8px;
@@ -8903,6 +8919,11 @@ try {
                  <div id="genericSubQuestionCards"></div>
                  <button type="button" class="mcq-add-button" id="btnAddGenericSubQuestion" onclick="addGenericSubQuestion()">＋ إضافة سؤال فرعي</button>
              </div>
+            <div id="preservedBodyBlocks" class="mcq-builder" style="display:none;">
+                <div class="mcq-builder-heading"><span id="preservedBodyBlocksTitle">أجزاء محفوظة كما هي</span></div>
+                <div id="preservedBodyBlocksContent" style="border:1px dashed #94a3b8;border-radius:8px;padding:8px;background:#f8fafc;"></div>
+                <small class="input-help" id="preservedBodyBlocksHint">هذه الأجزاء من السؤال (عناوين الفروع وأسئلة الاختيارات) تبقى كما هي عند الحفظ.</small>
+            </div>
             <div id="matchingBuilder" class="matching-builder" style="display:none;">
                 <div class="matching-builder-head"><span id="matchingBuilderTitle">عناصر العمودين</span><button type="button" class="matching-add" id="btnAddMatchingPair" onclick="addMatchingPair()">＋ إضافة زوج</button></div>
                 <div id="matchingRows"></div>
@@ -9097,6 +9118,9 @@ try {
 
 <script>
 let editingDiv = null;
+let qAnsRaw = null;
+let qAnsDisplay = "";
+let preservedBodySegments = null;
 let isDrawing = false;
 let canvas, ctx;
 let annotationBaseImage = null;
@@ -10262,19 +10286,19 @@ function updatePaperLayout(t = true) {
             }
         `;
   document.querySelectorAll(".paper-page").forEach((c) => {
-    c.querySelectorAll(".question-item").forEach((h) => {
-      h.style.setProperty("margin", `${e}px 0`, "important");
-      h.querySelectorAll(".question-title").forEach((p) => {
+    c.querySelectorAll(".question-item").forEach((g) => {
+      g.style.setProperty("margin", `${e}px 0`, "important");
+      g.querySelectorAll(".question-title").forEach((p) => {
         p.style.setProperty("padding", `${n}px 7px`, "important");
         p.style.setProperty("border-width", `${a}px`, "important");
       });
     });
-    c.querySelectorAll("table th, table td, .header-table, .matching-paper, .matching-paper-column, .matching-paper-heading").forEach((h) => {
-      h.style.setProperty("border-width", `${a}px`, "important");
+    c.querySelectorAll("table th, table td, .header-table, .matching-paper, .matching-paper-column, .matching-paper-heading").forEach((g) => {
+      g.style.setProperty("border-width", `${a}px`, "important");
     });
-    c.querySelectorAll(".answer-lines").forEach((h) => {
-      h.style.setProperty("background-size", `8px ${27 + o}px`, "important");
-      h.style.setProperty("background-image", `radial-gradient(circle at 50% calc(100% - ${o + 1}px),#374151 ${o}px,transparent ${o + 0.5}px)`, "important");
+    c.querySelectorAll(".answer-lines").forEach((g) => {
+      g.style.setProperty("background-size", `8px ${27 + o}px`, "important");
+      g.style.setProperty("background-image", `radial-gradient(circle at 50% calc(100% - ${o + 1}px),#374151 ${o}px,transparent ${o + 0.5}px)`, "important");
     });
   });
   if (t) {
@@ -10619,30 +10643,30 @@ function refreshBankList() {
   const o = a ? a.value : "all";
   if (a) {
     a.innerHTML = "";
-    const h = (p, b) => {
-      const g = document.createElement("option");
-      g.value = p;
-      g.textContent = b;
-      a.appendChild(g);
+    const g = (p, b) => {
+      const h = document.createElement("option");
+      h.value = p;
+      h.textContent = b;
+      a.appendChild(h);
     };
-    h("all", n.bankTypeAll);
-    BANK_TYPES.forEach((p) => h(p === "" ? "other" : p, bankTypeLabel(p)));
+    g("all", n.bankTypeAll);
+    BANK_TYPES.forEach((p) => g(p === "" ? "other" : p, bankTypeLabel(p)));
     a.value = [...a.options].some((p) => p.value === o) ? o : "all";
   }
   const r = (document.getElementById("bankSearchInput").value || "").trim();
   const i = a ? a.value : "all";
   const s = document.getElementById("bankPredictedOnly") ? document.getElementById("bankPredictedOnly").checked : false;
   const l = readQuestionBank();
-  const c = l.filter((h) => {
-    if (s && !h.predicted) return false;
+  const c = l.filter((g) => {
+    if (s && !g.predicted) return false;
     if (i !== "all") {
-      const p = (h.questionType || "") === "" ? "other" : h.questionType;
+      const p = (g.questionType || "") === "" ? "other" : g.questionType;
       if (p !== i) return false;
     }
-    if (r && !(h.title || "").includes(r)) return false;
+    if (r && !(g.title || "").includes(r)) return false;
     return true;
   });
-  c.sort((h, p) => new Date(p.savedAt || 0) - new Date(h.savedAt || 0));
+  c.sort((g, p) => new Date(p.savedAt || 0) - new Date(g.savedAt || 0));
   t.innerHTML = "";
   if (!c.length) {
     if (e) {
@@ -10652,15 +10676,15 @@ function refreshBankList() {
     return;
   }
   if (e) e.hidden = true;
-  c.forEach((h) => {
+  c.forEach((g) => {
     const p = document.createElement("div");
     p.style.cssText = "background:#fff;border:1px solid #cbd5e1;border-radius:6px;padding:8px;";
-    const b = h.difficulty === "easy" ? n.easyLevel : h.difficulty === "hard" ? n.hardLevel : n.mediumLevel;
-    const g = [n.bankTypeLabel + ": " + bankTypeLabel(h.questionType || "")];
-    if (h.unit) g.push(n.bankUnit + ": " + h.unit);
-    g.push(b);
-    g.push("(" + (Number(h.score) || 0) + " " + n.scoreUnit + ")");
-    p.innerHTML = '<div style="font-weight:700;font-size:13px;line-height:1.5;">' + escapeHtmlText(h.title || "") + (h.predicted ? ' <span style="color:#b45309;">\u2B50 ' + escapeHtmlText(n.bankPredictedBadge) + "</span>" : "") + '</div><div style="font-size:11px;color:#64748b;margin-top:2px;">' + escapeHtmlText(g.join(" \u2022 ")) + `</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;"><button type="button" class="math-btn btn-shapes" onclick="insertBankQuestion('` + h.bankId + `')">` + escapeHtmlText(n.bankInsert) + `</button><button type="button" class="math-btn" onclick="toggleBankPredicted('` + h.bankId + `')">` + (h.predicted ? "\u2605 " : "\u2606 ") + escapeHtmlText(n.bankPredicted) + `</button><button type="button" class="math-btn" style="background:#dc2626;color:#fff;border:none;cursor:pointer;" onclick="deleteBankQuestion('` + h.bankId + `')">` + escapeHtmlText(n.bankDelete) + "</button></div>";
+    const b = g.difficulty === "easy" ? n.easyLevel : g.difficulty === "hard" ? n.hardLevel : n.mediumLevel;
+    const h = [n.bankTypeLabel + ": " + bankTypeLabel(g.questionType || "")];
+    if (g.unit) h.push(n.bankUnit + ": " + g.unit);
+    h.push(b);
+    h.push("(" + (Number(g.score) || 0) + " " + n.scoreUnit + ")");
+    p.innerHTML = '<div style="font-weight:700;font-size:13px;line-height:1.5;">' + escapeHtmlText(g.title || "") + (g.predicted ? ' <span style="color:#b45309;">\u2B50 ' + escapeHtmlText(n.bankPredictedBadge) + "</span>" : "") + '</div><div style="font-size:11px;color:#64748b;margin-top:2px;">' + escapeHtmlText(h.join(" \u2022 ")) + `</div><div style="display:flex;gap:5px;margin-top:6px;flex-wrap:wrap;"><button type="button" class="math-btn btn-shapes" onclick="insertBankQuestion('` + g.bankId + `')">` + escapeHtmlText(n.bankInsert) + `</button><button type="button" class="math-btn" onclick="toggleBankPredicted('` + g.bankId + `')">` + (g.predicted ? "\u2605 " : "\u2606 ") + escapeHtmlText(n.bankPredicted) + `</button><button type="button" class="math-btn" style="background:#dc2626;color:#fff;border:none;cursor:pointer;" onclick="deleteBankQuestion('` + g.bankId + `')">` + escapeHtmlText(n.bankDelete) + "</button></div>";
     t.appendChild(p);
   });
 }
@@ -10799,22 +10823,22 @@ function positionTableResizeGrips(t) {
       return;
     }
     p.style.display = "";
-    const g = b.getBoundingClientRect();
-    p.style.left = `${r(g.left) - 9}px`;
-    p.style.top = `${i(g.top)}px`;
-    p.style.height = `${g.height / a}px`;
+    const h = b.getBoundingClientRect();
+    p.style.left = `${r(h.left) - 9}px`;
+    p.style.top = `${i(h.top)}px`;
+    p.style.height = `${h.height / a}px`;
   });
-  const h = [...e.querySelectorAll("tbody tr")];
+  const g = [...e.querySelectorAll("tbody tr")];
   t.querySelectorAll(":scope > .table-resize-grip-row").forEach((p) => {
-    const b = h[Number(p.dataset.row || 0)];
+    const b = g[Number(p.dataset.row || 0)];
     if (!b) {
       p.style.display = "none";
       return;
     }
     p.style.display = "";
-    const g = b.getBoundingClientRect();
+    const h = b.getBoundingClientRect();
     p.style.left = `${r(n.left)}px`;
-    p.style.top = `${i(g.bottom) - 9}px`;
+    p.style.top = `${i(h.bottom) - 9}px`;
     p.style.width = `${n.width / a}px`;
   });
 }
@@ -10943,15 +10967,15 @@ function prepareTableResize(t) {
     n.parentNode.insertBefore(a, n);
     a.appendChild(n);
     const o = (s, l, c) => {
-      const h = document.createElement("div");
-      h.className = `table-resize-grip ${s}`;
-      h.setAttribute("role", "slider");
-      h.title = tableResizeGripLabel(l);
-      h.setAttribute("aria-label", tableResizeGripLabel(l));
-      if (c !== void 0) h.dataset[l === "col" ? "col" : "row"] = String(c);
-      h.addEventListener("pointerdown", (p) => startTableResizeDrag(p, a, l, c));
-      a.appendChild(h);
-      return h;
+      const g = document.createElement("div");
+      g.className = `table-resize-grip ${s}`;
+      g.setAttribute("role", "slider");
+      g.title = tableResizeGripLabel(l);
+      g.setAttribute("aria-label", tableResizeGripLabel(l));
+      if (c !== void 0) g.dataset[l === "col" ? "col" : "row"] = String(c);
+      g.addEventListener("pointerdown", (p) => startTableResizeDrag(p, a, l, c));
+      a.appendChild(g);
+      return g;
     };
     o("table-resize-grip-w", "width");
     const r = [...n.querySelectorAll("thead th")];
@@ -11149,6 +11173,43 @@ function splitSchemeLines(t) {
   });
   return e;
 }
+function renderBranchASolutions(t, e, n) {
+  if (!n || n.indexOf("<div") === -1) return false;
+  const a = document.createElement("div");
+  a.innerHTML = n;
+  const o = [...a.querySelectorAll("div")].filter((c) => {
+    const g = c.innerHTML.split(/<br\s*\/?>/i)[0] || "";
+    const p = document.createElement("div");
+    p.innerHTML = g;
+    return /\(أ\)/.test(p.textContent || "");
+  }).sort((c, g) => c.innerHTML.length - g.innerHTML.length);
+  const r = o[0];
+  if (!r) return false;
+  const i = [];
+  for (const c of r.innerHTML.split(/<br\s*\/?>/i)) {
+    const g = c.trim();
+    if (!g) continue;
+    const p = document.createElement("div");
+    p.innerHTML = g;
+    const b = (p.textContent || "").trim();
+    if (/\(ب\)/.test(b)) break;
+    if (/^\s*\d+\s*[)）.]/.test(b)) i.push(g);
+  }
+  if (!i.length) return false;
+  const s = document.createElement("div");
+  s.className = "model-answer-inline";
+  s.innerHTML = i.map((c) => sanitizeHtml(c)).join("<br>");
+  const l = [...e.querySelectorAll(".branch-header")].find((c) => /\(أ\)/.test(c.textContent || ""));
+  if (l) l.after(s);
+  else e.insertBefore(s, e.firstChild);
+  return true;
+}
+function ansToReadableText(t) {
+  if (!t || !/<(div|span|strong|br)\b/i.test(t)) return t || "";
+  const e = document.createElement("div");
+  e.innerHTML = t;
+  return (e.innerText || "").trim();
+}
 function decorateQuestionInlineAnswers(t) {
   if (!t) return;
   const e = t.querySelector(".question-body");
@@ -11163,28 +11224,28 @@ function decorateQuestionInlineAnswers(t) {
     splitSchemeLines(a).forEach((s) => {
       const l = s.match(/^\s*(\d+)\s*[)）.] \s*(صح|خطأ|ڕاست|خەلەت)\s*$/);
       if (l) {
-        const h = r[Number(l[1]) - 1]?.querySelector(".mcq-stem");
-        if (h && !h.querySelector(".tf-answer")) {
+        const g = r[Number(l[1]) - 1]?.querySelector(".mcq-stem");
+        if (g && !g.querySelector(".tf-answer")) {
           const p = document.createElement("span");
           p.className = "tf-answer";
           p.textContent = ` \u2014 ${l[2]}`;
-          h.appendChild(p);
+          g.appendChild(p);
           o = true;
         }
         return;
       }
       const c = s.match(new RegExp(`^\\s*(\\d+)\\s*[)\uFF09.]\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(.*)$`, "i"));
       if (c) {
-        const h = r[Number(c[1]) - 1];
-        if (!h) return;
+        const g = r[Number(c[1]) - 1];
+        if (!g) return;
         const p = getMCQLabelIndex(c[2]);
-        const b = [...h.querySelectorAll(".mcq-option")];
-        const g = b.find((u) => {
+        const b = [...g.querySelectorAll(".mcq-option")];
+        const h = b.find((u) => {
           const y = u.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"));
           return y && getMCQLabelIndex(y[1]) === p;
         }) || (p >= 0 ? b[p] : null);
-        if (g) {
-          g.classList.add("mcq-correct");
+        if (h) {
+          h.classList.add("mcq-correct");
           o = true;
         }
       }
@@ -11195,12 +11256,12 @@ function decorateQuestionInlineAnswers(t) {
     splitSchemeLines(a).forEach((l) => {
       const c = l.match(/^\s*(\d+)\s*[)）.] \s*(صح|خطأ|ڕاست|خەلەت)\s*$/);
       if (!c) return;
-      const h = s[Number(c[1]) - 1];
-      if (h && !h.querySelector(".tf-answer")) {
+      const g = s[Number(c[1]) - 1];
+      if (g && !g.querySelector(".tf-answer")) {
         const p = document.createElement("span");
         p.className = "tf-answer";
         p.textContent = ` \u2014 ${c[2]}`;
-        h.appendChild(p);
+        g.appendChild(p);
         o = true;
       }
     });
@@ -11211,15 +11272,16 @@ function decorateQuestionInlineAnswers(t) {
     i.querySelectorAll(".matching-left-list [data-match-id]").forEach((l) => {
       const c = s.get(l.dataset.matchId);
       if (!c) return;
-      const h = l.querySelector(".matching-item-label");
+      const g = l.querySelector(".matching-item-label");
       const p = document.createElement("span");
       p.className = "matching-answer";
       p.textContent = `\u2190 ${c}`;
-      if (h && h.nextSibling) h.parentNode.insertBefore(p, h.nextSibling);
+      if (g && g.nextSibling) g.parentNode.insertBefore(p, g.nextSibling);
       else l.appendChild(p);
       o = true;
     });
   }
+  if (renderBranchASolutions(t, e, a)) o = true;
   if (!o && a && !["table", "reading", "composite", "enumerate"].includes(n)) {
     const s = document.createElement("div");
     s.className = "model-answer-inline";
@@ -11335,10 +11397,10 @@ function measurePrint(t) {
     document.body.appendChild(e);
   }
   const n = t.cloneNode(true);
-  n.querySelectorAll(".action-btns, .direct-add-question-button").forEach((h) => h.remove());
+  n.querySelectorAll(".action-btns, .direct-add-question-button").forEach((g) => g.remove());
   stripTableResizeGrips(n);
-  n.querySelectorAll("[contenteditable]").forEach((h) => h.setAttribute("contenteditable", "false"));
-  n.querySelectorAll("[draggable]").forEach((h) => h.removeAttribute("draggable"));
+  n.querySelectorAll("[contenteditable]").forEach((g) => g.setAttribute("contenteditable", "false"));
+  n.querySelectorAll("[draggable]").forEach((g) => g.removeAttribute("draggable"));
   n.style.setProperty("width", "208mm", "important");
   const a = readPageMargins();
   n.style.setProperty("padding", `1mm ${a.right}mm 1mm ${a.left}mm`, "important");
@@ -11353,9 +11415,9 @@ function measurePrint(t) {
   e.innerHTML = "";
   e.appendChild(n);
   let r = 0;
-  for (const h of n.children) {
-    if (h === o) continue;
-    r = Math.max(r, h.offsetTop + h.offsetHeight);
+  for (const g of n.children) {
+    if (g === o) continue;
+    r = Math.max(r, g.offsetTop + g.offsetHeight);
   }
   const i = r + (parseFloat(getComputedStyle(n).paddingBottom) || 0);
   const s = o.offsetHeight || 1085;
@@ -11412,68 +11474,68 @@ function rebuildPaginatedSheets(t, e) {
   }
   o.innerHTML = "";
   const r = e.onePageLater || e.onePage;
-  const i = (g) => g < e.onePage ? 0 : 1 + Math.floor((g - e.onePage) / r);
+  const i = (h) => h < e.onePage ? 0 : 1 + Math.floor((h - e.onePage) / r);
   const s = [[]];
-  for (const g of e.units) {
-    const u = Math.max(0, i(typeof g.top === "number" ? g.top : 0));
+  for (const h of e.units) {
+    const u = Math.max(0, i(typeof h.top === "number" ? h.top : 0));
     while (s.length <= u) s.push([]);
-    s[u].push(g);
+    s[u].push(h);
   }
   const l = e.height - 2;
   const c = l <= e.onePage ? 1 : 1 + Math.ceil((l - e.onePage) / r);
-  let h = 0;
-  while (s.length < c && h++ < 10) {
-    const g = e.onePage + (s.length - 1) * r;
+  let g = 0;
+  while (s.length < c && g++ < 10) {
+    const h = e.onePage + (s.length - 1) * r;
     let u = -1;
     for (let x = 0; x < e.units.length; x++) {
-      const d = e.units[x];
-      const m = typeof d.top === "number" ? d.top : 0;
+      const m = e.units[x];
+      const d = typeof m.top === "number" ? m.top : 0;
       const f = x + 1 < e.units.length && typeof e.units[x + 1].top === "number" ? e.units[x + 1].top : e.height;
-      if (m < g && f > g) u = x;
+      if (d < h && f > h) u = x;
     }
     if (u < 0) break;
     let y = false;
     for (let x = 0; x < s.length; x++) {
-      const d = s[x].indexOf(e.units[u]);
-      if (d < 0) continue;
-      if (d === 0 && x === 0) break;
-      const m = s[x].splice(d);
-      for (let f = x + 1; f < s.length; f++) m.push(...s[f]);
+      const m = s[x].indexOf(e.units[u]);
+      if (m < 0) continue;
+      if (m === 0 && x === 0) break;
+      const d = s[x].splice(m);
+      for (let f = x + 1; f < s.length; f++) d.push(...s[f]);
       s.length = x + 1;
-      s.push(m);
+      s.push(d);
       y = true;
       break;
     }
     if (!y) break;
   }
   while (s.length > c && s.length > 1) {
-    const g = s.pop();
-    s[s.length - 1].push(...g);
+    const h = s.pop();
+    s[s.length - 1].push(...h);
   }
-  const p = [...e.clone.children].find((g) => g.tagName === "DIV" && !g.className && g.querySelector(".header-table"));
+  const p = [...e.clone.children].find((h) => h.tagName === "DIV" && !h.className && h.querySelector(".header-table"));
   const b = p ? p.querySelector("#questionsContainer") : null;
-  for (const g of s) {
+  for (const h of s) {
     const u = document.createElement("div");
     u.className = "paper-page screen-sheet";
     u.style.cssText = t.style.cssText;
     let y = null, x = null;
-    const d = () => {
+    const m = () => {
       if (!y) {
         y = p ? p.cloneNode(false) : document.createElement("div");
         u.appendChild(y);
       }
       return y;
     };
-    const m = () => {
+    const d = () => {
       if (!x) {
         x = b ? b.cloneNode(false) : document.createElement("div");
-        d().appendChild(x);
+        m().appendChild(x);
       }
       return x;
     };
-    for (const f of g) {
-      if (f.kind === "question") m().appendChild(f.el);
-      else if (f.kind === "inner") d().appendChild(f.el);
+    for (const f of h) {
+      if (f.kind === "question") d().appendChild(f.el);
+      else if (f.kind === "inner") m().appendChild(f.el);
       else u.appendChild(f.el);
     }
     o.appendChild(u);
@@ -11675,8 +11737,8 @@ function insertSubQuestions() {
   const s = t.selectionEnd ?? i;
   const l = t.value.slice(0, i);
   const c = t.value.slice(s);
-  const h = l && !l.endsWith("\n") ? "\n" : "";
-  const p = `${h}${r}) `;
+  const g = l && !l.endsWith("\n") ? "\n" : "";
+  const p = `${g}${r}) `;
   t.value = l + p + c;
   t.focus();
   t.selectionStart = t.selectionEnd = l.length + p.length;
@@ -12067,13 +12129,13 @@ function renderGenericSubQuestionBuilder() {
     s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${l} ${i + 1}</span>${genericSubQuestionDraftItems.length > 1 ? `<button type="button" class="mcq-card-remove" aria-label="${e ? "\u0698\u06CE\u0628\u0631\u0646" : "\u062D\u0630\u0641"}">\xD7</button>` : ""}</div><textarea class="generic-subquestion-input" rows="2" aria-label="${l} ${i + 1}" placeholder="${e ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC \u0644 \u06A4\u06CE\u0631\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0641\u0631\u0639\u064A \u0647\u0646\u0627"}"></textarea>${o ? `<label class="generic-subquestion-answer-wrap"><span>${e ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC" : n ? "Model answer" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629"}</span><input class="generic-subquestion-answer" type="text" aria-label="${e ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC \u06CC\u0627 \u06A4\u06CC \u067E\u0631\u0633\u06CC\u0627\u0631\u06CC" : n ? "Model answer for this question" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629 \u0644\u0647\u0630\u0627 \u0627\u0644\u0633\u0624\u0627\u0644"}" placeholder="${e ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC \u0628\u0646\u06A4\u06CC\u0633\u06D5" : n ? "Write the model answer" : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629"}"></label>` : ""}${a ? `<label class="generic-subquestion-score-wrap"><span>${e ? "\u0646\u0645\u0631\u06D5\u06CC\u0627 \u06A4\u06CC \u067E\u0631\u0633\u06CC\u0627\u0631\u06CC" : "\u062F\u0631\u062C\u0629 \u0647\u0630\u0627 \u0627\u0644\u0633\u0624\u0627\u0644"}</span><input class="generic-subquestion-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e ? "\u0646\u0645\u0631\u06D5\u06CC\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u0644\u0642\u06CC" : "\u062F\u0631\u062C\u0629 \u0627\u0644\u0633\u0624\u0627\u0644 \u0627\u0644\u0641\u0631\u0639\u064A"}" placeholder="${e ? "\u0626\u0627\u0631\u06D5\u0632\u0648\u0648\u0645\u06D5\u0646\u062F\u0627\u0646\u06D5" : n ? "Optional" : "\u0627\u062E\u062A\u064A\u0627\u0631\u064A"}"></label>` : ""}<label class="generic-subquestion-lines-wrap"><span>${e ? "\u0698\u0645\u0627\u0631\u0627 \u0647\u06CE\u0644\u06CE\u0646 \u0628\u06D5\u0631\u0633\u06A4\u06CE" : "\u0639\u062F\u062F \u0623\u0633\u0637\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629"}</span><input class="generic-subquestion-lines" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="${e ? "\u0698\u0645\u0627\u0631\u0627 \u0647\u06CE\u0644\u06CE\u0646 \u0628\u06D5\u0631\u0633\u06A4\u06CE" : "\u0639\u062F\u062F \u0623\u0633\u0637\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629"}" value="0"></label>`;
     const c = s.querySelector(".generic-subquestion-input");
     c.value = r.text || "";
-    const h = s.querySelector(".generic-subquestion-score");
-    if (h) h.value = r.score ?? "";
+    const g = s.querySelector(".generic-subquestion-score");
+    if (g) g.value = r.score ?? "";
     const p = s.querySelector(".generic-subquestion-answer");
     if (p) p.value = r.answer ?? "";
     s.querySelector(".generic-subquestion-lines").value = String(Math.max(0, Math.min(30, Number(r.lines) || 0)));
     c.addEventListener("input", syncGenericSubQuestionsToBody);
-    h?.addEventListener("input", syncGenericSubQuestionsToBody);
+    g?.addEventListener("input", syncGenericSubQuestionsToBody);
     p?.addEventListener("input", syncGenericSubQuestionsToBody);
     s.querySelector(".generic-subquestion-lines").addEventListener("input", syncGenericSubQuestionsToBody);
     s.querySelector(".mcq-card-remove")?.addEventListener("click", () => {
@@ -12247,36 +12309,36 @@ function renderTableBuilder() {
       r.title = c.value;
       syncTableBuilderToBody();
     });
-    const h = document.createElement("button");
-    h.type = "button";
-    h.className = "table-card-remove";
-    h.title = e.removeTable;
-    h.setAttribute("aria-label", e.removeTable);
-    h.textContent = "\xD7";
-    h.addEventListener("click", () => {
+    const g = document.createElement("button");
+    g.type = "button";
+    g.className = "table-card-remove";
+    g.title = e.removeTable;
+    g.setAttribute("aria-label", e.removeTable);
+    g.textContent = "\xD7";
+    g.addEventListener("click", () => {
       if (tableDraftItems.length <= 1) tableDraftItems[0] = createTableDraft();
       else tableDraftItems.splice(i, 1);
       renderTableBuilder();
     });
-    l.append(c, h);
+    l.append(c, g);
     s.appendChild(l);
     const p = document.createElement("div");
     p.className = "table-builder-headers";
     p.style.gridTemplateColumns = `repeat(${r.headers.length}, minmax(0,1fr))`;
     r.headers.forEach((y, x) => {
-      const d = document.createElement("div");
-      d.className = "table-builder-header-cell";
-      const m = document.createElement("input");
-      m.type = "text";
-      m.className = "table-header-input";
-      m.placeholder = `${e.headerPh} ${x + 1}`;
-      m.setAttribute("aria-label", `${e.headerPh} ${x + 1}`);
-      m.value = y || "";
-      m.addEventListener("input", () => {
-        r.headers[x] = m.value;
+      const m = document.createElement("div");
+      m.className = "table-builder-header-cell";
+      const d = document.createElement("input");
+      d.type = "text";
+      d.className = "table-header-input";
+      d.placeholder = `${e.headerPh} ${x + 1}`;
+      d.setAttribute("aria-label", `${e.headerPh} ${x + 1}`);
+      d.value = y || "";
+      d.addEventListener("input", () => {
+        r.headers[x] = d.value;
         syncTableBuilderToBody();
       });
-      d.appendChild(m);
+      m.appendChild(d);
       if (r.headers.length > 2) {
         const f = document.createElement("button");
         f.type = "button";
@@ -12293,15 +12355,15 @@ function renderTableBuilder() {
           }
           renderTableBuilder();
         });
-        d.appendChild(f);
+        m.appendChild(f);
       }
-      p.appendChild(d);
+      p.appendChild(m);
     });
     s.appendChild(p);
     r.rows.forEach((y, x) => {
-      const d = document.createElement("div");
-      d.className = "table-builder-row";
-      d.style.gridTemplateColumns = `repeat(${r.headers.length}, minmax(0,1fr)) 34px`;
+      const m = document.createElement("div");
+      m.className = "table-builder-row";
+      m.style.gridTemplateColumns = `repeat(${r.headers.length}, minmax(0,1fr)) 34px`;
       y.cells.forEach((f, E) => {
         const S = document.createElement("div");
         S.className = "table-builder-cell";
@@ -12326,15 +12388,15 @@ function renderTableBuilder() {
         });
         w.append(q, document.createTextNode(e.blank));
         S.append(v, w);
-        d.appendChild(S);
+        m.appendChild(S);
       });
-      const m = document.createElement("button");
-      m.type = "button";
-      m.className = "table-remove";
-      m.title = e.removeRow;
-      m.setAttribute("aria-label", e.removeRow);
-      m.textContent = "\xD7";
-      m.addEventListener("click", () => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = "table-remove";
+      d.title = e.removeRow;
+      d.setAttribute("aria-label", e.removeRow);
+      d.textContent = "\xD7";
+      d.addEventListener("click", () => {
         if (r.rows.length <= 1) {
           r.rows[0] = { cells: r.headers.map(() => ({ text: "", blank: false })) };
           r.rowHeights = null;
@@ -12344,16 +12406,16 @@ function renderTableBuilder() {
         }
         renderTableBuilder();
       });
-      d.appendChild(m);
-      s.appendChild(d);
+      m.appendChild(d);
+      s.appendChild(m);
     });
     const b = document.createElement("div");
     b.className = "table-builder-actions";
-    const g = document.createElement("button");
-    g.type = "button";
-    g.className = "table-add";
-    g.textContent = e.addColumn;
-    g.addEventListener("click", () => {
+    const h = document.createElement("button");
+    h.type = "button";
+    h.className = "table-add";
+    h.textContent = e.addColumn;
+    h.addEventListener("click", () => {
       if (r.headers.length >= 4) return;
       r.headers.push("");
       r.rows.forEach((y) => y.cells.push({ text: "", blank: false }));
@@ -12369,7 +12431,7 @@ function renderTableBuilder() {
       if (Array.isArray(r.rowHeights)) r.rowHeights.push(null);
       renderTableBuilder();
     });
-    b.append(g, u);
+    b.append(h, u);
     s.appendChild(b);
     t.appendChild(s);
   });
@@ -12405,23 +12467,23 @@ function addTable() {
 }
 function formatTableBodyForPaper(t, e, n, a) {
   const o = (t || []).filter((c) => {
-    const h = (c.headers || []).some((b) => String(b || "").trim());
-    const p = (c.rows || []).some((b) => (b.cells || []).some((g) => String(g.text || "").trim()));
-    return String(c.title || "").trim() || h || p;
+    const g = (c.headers || []).some((b) => String(b || "").trim());
+    const p = (c.rows || []).some((b) => (b.cells || []).some((h) => String(h.text || "").trim()));
+    return String(c.title || "").trim() || g || p;
   });
   if (!o.length) return "";
   const r = String(e || "").trim();
   const i = r ? matchingText(r).replace(/\r?\n/g, "<br>") : "";
   const s = r ? `<div class="table-passage">${i}</div>` : "";
   const l = o.map((c) => {
-    const h = (c.headers || []).map((m) => `<th>${matchingText(m)}</th>`).join("");
-    const p = Math.max((c.headers || []).length, ...(c.rows || []).map((m) => (m.cells || []).length));
-    const b = Array.isArray(c.colWidths) && c.colWidths.length === p && c.colWidths.every((m) => Number.isFinite(Number(m)) && Number(m) > 0) ? c.colWidths.map((m) => Math.round(Number(m) * 10) / 10) : null;
-    const g = b ? `<colgroup>${b.map((m) => `<col style="width:${m}%">`).join("")}</colgroup>` : "";
+    const g = (c.headers || []).map((d) => `<th>${matchingText(d)}</th>`).join("");
+    const p = Math.max((c.headers || []).length, ...(c.rows || []).map((d) => (d.cells || []).length));
+    const b = Array.isArray(c.colWidths) && c.colWidths.length === p && c.colWidths.every((d) => Number.isFinite(Number(d)) && Number(d) > 0) ? c.colWidths.map((d) => Math.round(Number(d) * 10) / 10) : null;
+    const h = b ? `<colgroup>${b.map((d) => `<col style="width:${d}%">`).join("")}</colgroup>` : "";
     const u = Number(c.widthPct);
     const y = Number.isFinite(u) && u >= 30 && u <= 100 ? ` style="width:${u}%"` : "";
-    const x = (c.rows || []).map((m, f) => {
-      const E = (m.cells || []).map((w) => {
+    const x = (c.rows || []).map((d, f) => {
+      const E = (d.cells || []).map((w) => {
         const q = String(w.text || "").trim();
         if (w.blank) return `<td class="exam-table-blank">${q ? `<span class="exam-table-answer">${matchingText(q)}</span>` : ""}</td>`;
         return `<td>${matchingText(q)}</td>`;
@@ -12430,8 +12492,8 @@ function formatTableBodyForPaper(t, e, n, a) {
       const v = Number.isFinite(S) && S >= 30 ? ` style="height:${Math.round(S)}px"` : "";
       return `<tr${v}>${E}</tr>`;
     }).join("");
-    const d = String(c.title || "").trim() ? `<div class="exam-table-title">${matchingText(c.title)}</div>` : "";
-    return `<div class="table-question">${d}<table class="exam-table"${y}>${g}${h ? `<thead><tr>${h}</tr></thead>` : ""}<tbody>${x}</tbody></table></div>`;
+    const m = String(c.title || "").trim() ? `<div class="exam-table-title">${matchingText(c.title)}</div>` : "";
+    return `<div class="table-question">${m}<table class="exam-table"${y}>${h}${g ? `<thead><tr>${g}</tr></thead>` : ""}<tbody>${x}</tbody></table></div>`;
   }).join("");
   if (n === "side" && r) {
     const c = clampTableSplit(a);
@@ -12446,35 +12508,35 @@ function parseTableBody(t) {
   if (!n.length) return [createTableDraft()];
   return n.map((a) => {
     const o = a.querySelector(".exam-table-title")?.textContent?.trim() || "";
-    const r = [...a.querySelectorAll(".exam-table thead th")].map((g) => g.textContent.trim());
-    const i = [...a.querySelectorAll(".exam-table tbody tr")].map((g) => ({
-      cells: [...g.querySelectorAll("td")].map((u) => {
+    const r = [...a.querySelectorAll(".exam-table thead th")].map((h) => h.textContent.trim());
+    const i = [...a.querySelectorAll(".exam-table tbody tr")].map((h) => ({
+      cells: [...h.querySelectorAll("td")].map((u) => {
         const y = u.querySelector(".exam-table-answer");
         if (u.classList.contains("exam-table-blank")) return { text: y ? y.textContent.trim() : "", blank: true };
         return { text: u.textContent.trim(), blank: false };
       })
     }));
-    const s = Math.max(2, r.length, ...i.map((g) => g.cells.length));
+    const s = Math.max(2, r.length, ...i.map((h) => h.cells.length));
     while (r.length < s) r.push("");
-    i.forEach((g) => {
-      while (g.cells.length < s) g.cells.push({ text: "", blank: false });
+    i.forEach((h) => {
+      while (h.cells.length < s) h.cells.push({ text: "", blank: false });
     });
     const l = a.querySelector(".exam-table");
     const c = l ? parseFloat(l.style.width) : NaN;
-    let h = null;
+    let g = null;
     const p = l ? [...l.querySelectorAll("colgroup col")] : [];
     if (p.length === s) {
-      const g = p.map((u) => parseFloat(u.style.width));
-      if (g.every((u) => Number.isFinite(u) && u > 0)) {
-        const u = g.reduce((y, x) => y + x, 0);
-        h = g.map((y) => Math.round(y / u * 1e3) / 10);
+      const h = p.map((u) => parseFloat(u.style.width));
+      if (h.every((u) => Number.isFinite(u) && u > 0)) {
+        const u = h.reduce((y, x) => y + x, 0);
+        g = h.map((y) => Math.round(y / u * 1e3) / 10);
       }
     }
-    const b = l ? [...l.querySelectorAll("tbody tr")].map((g) => {
-      const u = parseFloat(g.style.height);
+    const b = l ? [...l.querySelectorAll("tbody tr")].map((h) => {
+      const u = parseFloat(h.style.height);
       return Number.isFinite(u) && u >= 30 ? Math.round(u) : null;
     }) : [];
-    return { title: o, headers: r, rows: i.length ? i : [{ cells: r.map(() => ({ text: "", blank: false })) }], widthPct: Number.isFinite(c) && c >= 30 && c <= 100 ? c : null, colWidths: h, rowHeights: b.some((g) => g !== null) ? b : null };
+    return { title: o, headers: r, rows: i.length ? i : [{ cells: r.map(() => ({ text: "", blank: false })) }], widthPct: Number.isFinite(c) && c >= 30 && c <= 100 ? c : null, colWidths: g, rowHeights: b.some((h) => h !== null) ? b : null };
   });
 }
 function extractTablePassageFromBody(t) {
@@ -12576,20 +12638,20 @@ function buildReadingAnswersText(t) {
       const l = buildTableAnswersText(o.table ? [o.table] : []);
       if (l) {
         const c = Number(o.score);
-        const h = Number.isFinite(c) && c > 0 ? ` (${formatDigits(Number.isInteger(c) ? String(c) : String(Number(c.toFixed(2))))} ${currentLang === "ku" ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})` : "";
-        l.split("\n").forEach((p, b) => a.push(`${b === 0 ? i + ") " : ""}${p}${b === 0 ? h : ""}`));
+        const g = Number.isFinite(c) && c > 0 ? ` (${formatDigits(Number.isInteger(c) ? String(c) : String(Number(c.toFixed(2))))} ${currentLang === "ku" ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})` : "";
+        l.split("\n").forEach((p, b) => a.push(`${b === 0 ? i + ") " : ""}${p}${b === 0 ? g : ""}`));
       }
       return;
     }
     const s = (o.items || []).filter((l) => String(l.text || "").trim() || o.kind === "enumerate" && String(l.answer || "").trim());
     s.forEach((l, c) => {
-      const h = Number(l.score);
-      const p = Number.isFinite(h) && h > 0 ? ` (${formatDigits(Number.isInteger(h) ? String(h) : String(Number(h.toFixed(2))))} ${currentLang === "ku" ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})` : "";
+      const g = Number(l.score);
+      const p = Number.isFinite(g) && g > 0 ? ` (${formatDigits(Number.isInteger(g) ? String(g) : String(Number(g.toFixed(2))))} ${currentLang === "ku" ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})` : "";
       let b = "";
       if (o.kind === "mcq") {
-        const g = Math.min(Math.max(0, Number(l.correctIndex) || 0), (l.options || []).length - 1);
-        const u = String((l.options || [])[g] || "").trim();
-        b = u ? `${e[g] || ""} ${u}` : "";
+        const h = Math.min(Math.max(0, Number(l.correctIndex) || 0), (l.options || []).length - 1);
+        const u = String((l.options || [])[h] || "").trim();
+        b = u ? `${e[h] || ""} ${u}` : "";
       } else if (o.kind === "tf") {
         b = n[Math.min(Math.max(0, Number(l.correctIndex) || 0), 1)] || "";
       } else {
@@ -12610,22 +12672,22 @@ function syncReadingBuilderToBody() {
     i.instruction = o.querySelector(".reading-part-instruction")?.value || "";
     const s = [...o.querySelectorAll(".reading-item-card")];
     s.forEach((l, c) => {
-      const h = i.items[c];
-      if (!h) return;
-      h.text = l.querySelector(".reading-sub-text-input")?.value || "";
-      h.score = l.querySelector(".reading-sub-score")?.value || "";
+      const g = i.items[c];
+      if (!g) return;
+      g.text = l.querySelector(".reading-sub-text-input")?.value || "";
+      g.score = l.querySelector(".reading-sub-score")?.value || "";
       if (i.kind === "mcq") {
-        h.options = [...l.querySelectorAll(".mcq-choice-input")].map((b) => b.value);
+        g.options = [...l.querySelectorAll(".mcq-choice-input")].map((b) => b.value);
         const p = l.querySelector(".mcq-correct-input:checked");
-        h.correctIndex = p ? Number(p.value) : 0;
+        g.correctIndex = p ? Number(p.value) : 0;
       } else if (i.kind === "tf") {
         const p = l.querySelector(".reading-tf-input:checked");
-        h.correctIndex = p ? Number(p.value) : 0;
+        g.correctIndex = p ? Number(p.value) : 0;
       } else if (i.kind === "fill") {
-        h.answer = l.querySelector(".reading-sub-answer-input")?.value || "";
+        g.answer = l.querySelector(".reading-sub-answer-input")?.value || "";
       } else {
-        h.answer = l.querySelector(".reading-sub-answer-input")?.value || "";
-        h.lines = Math.max(0, Math.min(30, Number(l.querySelector(".reading-item-lines")?.value) || 0));
+        g.answer = l.querySelector(".reading-sub-answer-input")?.value || "";
+        g.lines = Math.max(0, Math.min(30, Number(l.querySelector(".reading-item-lines")?.value) || 0));
       }
     });
   });
@@ -12669,26 +12731,26 @@ function renderReadingBuilder() {
     const l = READING_PART_LABELS[s] || String(s + 1);
     const c = document.createElement("section");
     c.className = "mcq-card reading-builder-card reading-part-card";
-    const h = [["mcq", e.kindMcq], ["fill", e.kindFill], ["tf", e.kindTf], ["short", e.kindShort], ["define", e.kindDefine]].map(([b, g]) => `<option value="${b}" ${i.kind === b ? "selected" : ""}>${g}</option>`).join("");
-    c.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.partLabel} ${l}</span><span><button type="button" class="reading-move-btn reading-part-up" aria-label="${e.moveUp}" ${s === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-part-down" aria-label="${e.moveDown}" ${s === readingDraftParts.length - 1 ? "disabled" : ""}>\u25BC</button>${readingDraftParts.length > 1 ? `<button type="button" class="mcq-card-remove reading-part-remove" aria-label="${e.removePart}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label>${e.kindLabel}</label><select class="reading-part-kind" aria-label="${e.kindLabel}">${h}</select></div><label>${e.instructionLabel}</label><input class="reading-part-instruction" type="text" aria-label="${e.instructionLabel}" placeholder="${e.instructionPh}"><div class="reading-part-items"></div><button type="button" class="mcq-add-button reading-add-item">${e.addItem}</button>`;
+    const g = [["mcq", e.kindMcq], ["fill", e.kindFill], ["tf", e.kindTf], ["short", e.kindShort], ["define", e.kindDefine]].map(([b, h]) => `<option value="${b}" ${i.kind === b ? "selected" : ""}>${h}</option>`).join("");
+    c.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.partLabel} ${l}</span><span><button type="button" class="reading-move-btn reading-part-up" aria-label="${e.moveUp}" ${s === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-part-down" aria-label="${e.moveDown}" ${s === readingDraftParts.length - 1 ? "disabled" : ""}>\u25BC</button>${readingDraftParts.length > 1 ? `<button type="button" class="mcq-card-remove reading-part-remove" aria-label="${e.removePart}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label>${e.kindLabel}</label><select class="reading-part-kind" aria-label="${e.kindLabel}">${g}</select></div><label>${e.instructionLabel}</label><input class="reading-part-instruction" type="text" aria-label="${e.instructionLabel}" placeholder="${e.instructionPh}"><div class="reading-part-items"></div><button type="button" class="mcq-add-button reading-add-item">${e.addItem}</button>`;
     c.querySelector(".reading-part-instruction").value = i.instruction || "";
     const p = c.querySelector(".reading-part-items");
-    (i.kind === "table" ? [] : i.items).forEach((b, g) => {
+    (i.kind === "table" ? [] : i.items).forEach((b, h) => {
       const u = document.createElement("section");
       u.className = "mcq-card reading-builder-card reading-item-card";
-      const y = i.kind === "mcq" ? `<div class="mcq-choice-fields">${[0, 1, 2, 3].map((m) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="reading-correct-${s}-${g}" value="${m}" ${m === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${o[m] || m + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e.optionPh}" aria-label="${e.kindMcq} ${o[m] || m + 1}"></label>`).join("")}</div>` : i.kind === "tf" ? `<div class="mcq-choice-fields">${[0, 1].map((m) => `<label class="mcq-choice-row"><input class="reading-tf-input" type="radio" name="reading-tf-${s}-${g}" value="${m}" ${m === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${r[m] || ""}</span></label>`).join("")}</div>` : i.kind === "fill" ? `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label>` : `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label><label class="generic-subquestion-score-wrap"><span>${e.linesLabel}</span><input class="reading-item-lines" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="${e.linesLabel}" placeholder="2"></label>`;
-      u.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.itemLabel} ${g + 1}</span><span><button type="button" class="reading-move-btn reading-item-up" aria-label="${e.moveUp}" ${g === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-item-down" aria-label="${e.moveDown}" ${g === i.items.length - 1 ? "disabled" : ""}>\u25BC</button>${i.items.length > 1 ? `<button type="button" class="mcq-card-remove reading-item-remove" aria-label="${e.removeItem}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="reading-sub-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div><textarea class="reading-sub-text-input" rows="2" aria-label="${e.itemLabel} ${g + 1}" placeholder="${e.textPh}"></textarea>${y}`;
+      const y = i.kind === "mcq" ? `<div class="mcq-choice-fields">${[0, 1, 2, 3].map((d) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="reading-correct-${s}-${h}" value="${d}" ${d === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${o[d] || d + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e.optionPh}" aria-label="${e.kindMcq} ${o[d] || d + 1}"></label>`).join("")}</div>` : i.kind === "tf" ? `<div class="mcq-choice-fields">${[0, 1].map((d) => `<label class="mcq-choice-row"><input class="reading-tf-input" type="radio" name="reading-tf-${s}-${h}" value="${d}" ${d === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${r[d] || ""}</span></label>`).join("")}</div>` : i.kind === "fill" ? `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label>` : `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label><label class="generic-subquestion-score-wrap"><span>${e.linesLabel}</span><input class="reading-item-lines" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="${e.linesLabel}" placeholder="2"></label>`;
+      u.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.itemLabel} ${h + 1}</span><span><button type="button" class="reading-move-btn reading-item-up" aria-label="${e.moveUp}" ${h === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-item-down" aria-label="${e.moveDown}" ${h === i.items.length - 1 ? "disabled" : ""}>\u25BC</button>${i.items.length > 1 ? `<button type="button" class="mcq-card-remove reading-item-remove" aria-label="${e.removeItem}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="reading-sub-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div><textarea class="reading-sub-text-input" rows="2" aria-label="${e.itemLabel} ${h + 1}" placeholder="${e.textPh}"></textarea>${y}`;
       u.querySelector(".reading-sub-text-input").value = b.text || "";
-      u.querySelectorAll(".mcq-choice-input").forEach((m, f) => m.value = (b.options || [])[f] || "");
+      u.querySelectorAll(".mcq-choice-input").forEach((d, f) => d.value = (b.options || [])[f] || "");
       const x = u.querySelector(".reading-sub-answer-input");
       if (x) x.value = b.answer || "";
-      const d = u.querySelector(".reading-item-lines");
-      if (d) d.value = b.lines ?? 2;
+      const m = u.querySelector(".reading-item-lines");
+      if (m) m.value = b.lines ?? 2;
       u.querySelector(".reading-sub-score").value = b.score ?? "";
       u.addEventListener("input", () => {
         b.text = u.querySelector(".reading-sub-text-input").value;
         b.score = u.querySelector(".reading-sub-score").value;
-        if (i.kind === "mcq") b.options = [...u.querySelectorAll(".mcq-choice-input")].map((m) => m.value);
+        if (i.kind === "mcq") b.options = [...u.querySelectorAll(".mcq-choice-input")].map((d) => d.value);
         else if (i.kind === "fill" || i.kind === "short" || i.kind === "define") b.answer = u.querySelector(".reading-sub-answer-input")?.value || "";
         if (i.kind === "short" || i.kind === "define") b.lines = Math.max(0, Math.min(30, Number(u.querySelector(".reading-item-lines")?.value) || 0));
         syncReadingBuilderToBody();
@@ -12696,25 +12758,25 @@ function renderReadingBuilder() {
       u.addEventListener("change", syncReadingBuilderToBody);
       u.querySelector(".reading-item-up")?.addEventListener("click", () => {
         syncReadingBuilderToBody();
-        if (g > 0) {
-          const m = i.items[g - 1];
-          i.items[g - 1] = i.items[g];
-          i.items[g] = m;
+        if (h > 0) {
+          const d = i.items[h - 1];
+          i.items[h - 1] = i.items[h];
+          i.items[h] = d;
         }
         renderReadingBuilder();
       });
       u.querySelector(".reading-item-down")?.addEventListener("click", () => {
         syncReadingBuilderToBody();
-        if (g < i.items.length - 1) {
-          const m = i.items[g + 1];
-          i.items[g + 1] = i.items[g];
-          i.items[g] = m;
+        if (h < i.items.length - 1) {
+          const d = i.items[h + 1];
+          i.items[h + 1] = i.items[h];
+          i.items[h] = d;
         }
         renderReadingBuilder();
       });
       u.querySelector(".reading-item-remove")?.addEventListener("click", () => {
         syncReadingBuilderToBody();
-        i.items.splice(g, 1);
+        i.items.splice(h, 1);
         if (!i.items.length) i.items.push(createReadingDraftItem());
         renderReadingBuilder();
       });
@@ -12725,11 +12787,11 @@ function renderReadingBuilder() {
       syncReadingBuilderToBody();
     });
     c.querySelector(".reading-part-kind").addEventListener("change", (b) => {
-      const g = i.kind;
+      const h = i.kind;
       syncReadingBuilderToBody();
       const u = b.currentTarget.value;
       i.kind = u;
-      if (!i.instruction.trim() || i.instruction === readingPartInstructionDefault(g)) i.instruction = readingPartInstructionDefault(u);
+      if (!i.instruction.trim() || i.instruction === readingPartInstructionDefault(h)) i.instruction = readingPartInstructionDefault(u);
       renderReadingBuilder();
     });
     c.querySelector(".reading-part-up")?.addEventListener("click", () => {
@@ -12787,7 +12849,7 @@ function formatReadingBodyForPaper(t, e, n, a) {
     return {
       kind: b,
       instruction: String(p.instruction || "").trim(),
-      items: (p.items || []).filter((g) => p.kind === "enumerate" ? String(g.answer || "").trim() : String(g.text || "").trim()),
+      items: (p.items || []).filter((h) => p.kind === "enumerate" ? String(h.answer || "").trim() : String(h.text || "").trim()),
       table: b === "table" ? p.table || null : null,
       score: String(p.score || "")
     };
@@ -12797,39 +12859,39 @@ function formatReadingBodyForPaper(t, e, n, a) {
   const s = i ? `<div class="reading-passage${e ? " reading-poem" : ""}">${matchingText(i).replace(/\r?\n/g, "<br>")}</div>` : "";
   const l = getQuestionOptionLabels();
   const c = readingTfLabels();
-  const h = r.map((p, b) => {
-    const g = READING_PART_LABELS[b] || String(b + 1);
-    const u = `<div class="reading-part-head">${g})${p.instruction ? " " + matchingText(p.instruction) : ""}${p.kind === "table" ? readingScoreText(p.score) : ""}</div>`;
+  const g = r.map((p, b) => {
+    const h = READING_PART_LABELS[b] || String(b + 1);
+    const u = `<div class="reading-part-head">${h})${p.instruction ? " " + matchingText(p.instruction) : ""}${p.kind === "table" ? readingScoreText(p.score) : ""}</div>`;
     if (p.kind === "table") {
       return `<div class="reading-part" data-kind="table">${u}${formatTableBodyForPaper(p.table ? [p.table] : [], "", "stacked", null)}</div>`;
     }
-    const y = p.items.map((x, d) => {
-      const m = d + 1;
+    const y = p.items.map((x, m) => {
+      const d = m + 1;
       const f = readingScoreText(x.score);
       if (p.kind === "mcq" || p.kind === "tf") {
         const q = p.kind === "tf" ? c.slice(0, 2) : (x.options || []).slice(0, 4);
         while (q.length < 4 && p.kind === "mcq") q.push("");
-        const I = Math.min(Math.max(0, Number(x.correctIndex) || 0), q.length - 1);
-        const B = q.map((A, T) => `<div class="mcq-option${T === I ? " reading-correct" : ""}">${l[T] || ""} ${matchingText(A)}</div>`).join("");
-        return `<div class="mcq-question"><div class="mcq-stem">${m}. ${matchingText(x.text.trim())}${f}</div><div class="mcq-options">${B}</div></div>`;
+        const B = Math.min(Math.max(0, Number(x.correctIndex) || 0), q.length - 1);
+        const I = q.map((A, T) => `<div class="mcq-option${T === B ? " reading-correct" : ""}">${l[T] || ""} ${matchingText(A)}</div>`).join("");
+        return `<div class="mcq-question"><div class="mcq-stem">${d}. ${matchingText(x.text.trim())}${f}</div><div class="mcq-options">${I}</div></div>`;
       }
       if (p.kind === "fill") {
         const q = String(x.answer || "").trim();
-        return `<div class="sub-question-line">${m}. ${matchingText(x.text.trim())} ${q ? `<span class="fill-blank-dots">........................</span> <span class="reading-fill-answer">${matchingText(q)}</span>` : "........................"}${f}</div>`;
+        return `<div class="sub-question-line">${d}. ${matchingText(x.text.trim())} ${q ? `<span class="fill-blank-dots">........................</span> <span class="reading-fill-answer">${matchingText(q)}</span>` : "........................"}${f}</div>`;
       }
       if (p.kind === "enumerate") {
         const q = String(x.answer || "").trim();
-        return `<div class="enumerate-line"><span class="enumerate-num">${m}.</span>${q ? `<span class="enumerate-answer">${matchingText(q)}</span>` : ""}<span class="enumerate-dots"></span>${readingScoreText(x.score)}</div>`;
+        return `<div class="enumerate-line"><span class="enumerate-num">${d}.</span>${q ? `<span class="enumerate-answer">${matchingText(q)}</span>` : ""}<span class="enumerate-dots"></span>${readingScoreText(x.score)}</div>`;
       }
       const E = String(x.answer || "").trim();
       const S = Math.max(0, Math.min(30, Number(x.lines) || 0));
       const v = S ? `<div class="answer-lines" data-answer-line-count="${S}" style="height:${S * 28}px"></div>` : "";
       const w = E ? `<span class="reading-short-answer">${matchingText(E)}</span>` : "";
-      return `<div class="generic-sub-question-block"><div class="sub-question-line generic-sub-question-line essay-sub-question"><span class="generic-sub-question-text essay-sub-question-text">${m}. ${matchingText(x.text.trim())}</span>${f}</div>${v}${w}</div>`;
+      return `<div class="generic-sub-question-block"><div class="sub-question-line generic-sub-question-line essay-sub-question"><span class="generic-sub-question-text essay-sub-question-text">${d}. ${matchingText(x.text.trim())}</span>${f}</div>${v}${w}</div>`;
     }).join("");
     return `<div class="reading-part" data-kind="${p.kind}">${u}${p.kind === "enumerate" ? `<div class="enumerate-list">${y}</div>` : y}</div>`;
   }).join("");
-  return s + h;
+  return s + g;
 }
 function parseReadingBody(t, e) {
   const n = Array.isArray(e) && e.length ? e : ["mcq", "fill", "tf", "short", "define"];
@@ -12849,54 +12911,54 @@ function parseReadingBody(t, e) {
     const y = u.querySelector(".mcq-stem")?.cloneNode(true);
     y?.querySelector(".essay-sub-question-score")?.remove();
     const x = s(y?.textContent || "");
-    const d = [...u.querySelectorAll(".mcq-option")];
-    const m = d.map((v) => v.textContent.trim().replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), ""));
-    while (m.length < 4) m.push("");
-    let f = d.findIndex((v) => v.classList.contains("reading-correct"));
+    const m = [...u.querySelectorAll(".mcq-option")];
+    const d = m.map((v) => v.textContent.trim().replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), ""));
+    while (d.length < 4) d.push("");
+    let f = m.findIndex((v) => v.classList.contains("reading-correct"));
     if (f < 0) f = 0;
     const E = u.querySelector(".essay-sub-question-score");
     const S = parseOptionalScore(E);
-    return { text: x, options: m.slice(0, 4), correctIndex: f, answer: "", lines: 2, score: String(S) };
+    return { text: x, options: d.slice(0, 4), correctIndex: f, answer: "", lines: 2, score: String(S) };
   };
   const c = (u) => {
     const y = u.cloneNode(true);
     const x = y.querySelector(".reading-fill-answer");
-    const d = x ? x.textContent.trim() : "";
+    const m = x ? x.textContent.trim() : "";
     x?.remove();
     y.querySelectorAll(".fill-blank-dots").forEach((S) => S.remove());
-    const m = y.querySelector(".essay-sub-question-score");
-    const f = parseOptionalScore(m);
-    m?.remove();
+    const d = y.querySelector(".essay-sub-question-score");
+    const f = parseOptionalScore(d);
+    d?.remove();
     const E = s(y.textContent).replace(/[\s.]+$/, "").trim();
-    return { text: E, options: ["", "", "", ""], correctIndex: 0, answer: d, lines: 2, score: String(f) };
+    return { text: E, options: ["", "", "", ""], correctIndex: 0, answer: m, lines: 2, score: String(f) };
   };
-  const h = (u) => {
+  const g = (u) => {
     const y = u.querySelector(".generic-sub-question-text");
     const x = s(y?.textContent || "");
-    const d = u.querySelector(".answer-lines");
-    const m = d ? Math.max(0, Math.min(30, Number(d.dataset.answerLineCount || Math.round(parseFloat(d.style.height || "0") / 28)) || 0)) : 0;
+    const m = u.querySelector(".answer-lines");
+    const d = m ? Math.max(0, Math.min(30, Number(m.dataset.answerLineCount || Math.round(parseFloat(m.style.height || "0") / 28)) || 0)) : 0;
     const f = u.querySelector(".essay-sub-question-score");
     const E = parseOptionalScore(f);
     const S = u.querySelector(".reading-short-answer")?.textContent.trim() || "";
-    return { text: x, options: ["", "", "", ""], correctIndex: 0, answer: S, lines: m, score: String(E) };
+    return { text: x, options: ["", "", "", ""], correctIndex: 0, answer: S, lines: d, score: String(E) };
   };
   const p = (u) => {
     const y = u.querySelector(".enumerate-answer")?.textContent.trim() || "";
     const x = u.querySelector(".essay-sub-question-score");
-    const d = parseOptionalScore(x);
-    return { text: "", options: ["", "", "", ""], correctIndex: 0, answer: y, lines: 2, score: String(d) };
+    const m = parseOptionalScore(x);
+    return { text: "", options: ["", "", "", ""], correctIndex: 0, answer: y, lines: 2, score: String(m) };
   };
   const b = [...a.children].filter((u) => u.classList?.contains("reading-part"));
-  let g = [];
+  let h = [];
   if (b.length) {
-    g = b.map((u) => {
+    h = b.map((u) => {
       const y = n.includes(u.dataset.kind) ? u.dataset.kind : "mcq";
       const x = u.querySelector(".reading-part-head");
-      const d = x ? x.cloneNode(true) : null;
-      const m = d?.querySelector(".essay-sub-question-score");
-      const f = parseOptionalScore(m);
-      m?.remove();
-      const E = d ? d.textContent.replace(/^\s*[أبجدهـوزحطي0-9٠-٩]+\s*[)）.]\s*/, "").trim() : "";
+      const m = x ? x.cloneNode(true) : null;
+      const d = m?.querySelector(".essay-sub-question-score");
+      const f = parseOptionalScore(d);
+      d?.remove();
+      const E = m ? m.textContent.replace(/^\s*[أبجدهـوزحطي0-9٠-٩]+\s*[)）.]\s*/, "").trim() : "";
       let S = null;
       if (y === "table") {
         const w = parseTableBody(u.innerHTML);
@@ -12904,7 +12966,7 @@ function parseReadingBody(t, e) {
       }
       const v = [];
       [...u.children].forEach((w) => {
-        if (w.classList.contains("generic-sub-question-block")) v.push(h(w));
+        if (w.classList.contains("generic-sub-question-block")) v.push(g(w));
         else if (w.classList.contains("mcq-question")) v.push(l(w));
         else if (w.classList.contains("sub-question-line")) v.push(c(w));
         else if (w.classList.contains("enumerate-list")) [...w.querySelectorAll(".enumerate-line")].forEach((q) => v.push(p(q)));
@@ -12919,12 +12981,12 @@ function parseReadingBody(t, e) {
       else if (y.classList.contains("sub-question-line")) u.push({ kind: "fill", item: c(y) });
     });
     u.forEach(({ kind: y, item: x }) => {
-      const d = g[g.length - 1];
-      if (d && d.kind === y) d.items.push(x);
-      else g.push({ kind: y, instruction: readingPartInstructionDefault(y), items: [x] });
+      const m = h[h.length - 1];
+      if (m && m.kind === y) m.items.push(x);
+      else h.push({ kind: y, instruction: readingPartInstructionDefault(y), items: [x] });
     });
   }
-  return { passage: r, isPoem: i, parts: g };
+  return { passage: r, isPoem: i, parts: h };
 }
 function loadReadingBuilderFromBody(t) {
   const e = parseReadingBody(t);
@@ -12983,26 +13045,26 @@ function syncCompositeBuilderToBody() {
     c.kind = s.querySelector(".reading-part-kind")?.value || c.kind;
     c.instruction = s.querySelector(".reading-part-instruction")?.value || "";
     if (c.kind === "table") c.score = s.querySelector(".composite-table-score")?.value || "";
-    const h = [...s.querySelectorAll(".reading-item-card")];
-    h.forEach((p, b) => {
-      const g = c.items[b];
-      if (!g) return;
-      g.text = p.querySelector(".reading-sub-text-input")?.value || "";
-      g.score = p.querySelector(".reading-sub-score")?.value || "";
+    const g = [...s.querySelectorAll(".reading-item-card")];
+    g.forEach((p, b) => {
+      const h = c.items[b];
+      if (!h) return;
+      h.text = p.querySelector(".reading-sub-text-input")?.value || "";
+      h.score = p.querySelector(".reading-sub-score")?.value || "";
       if (c.kind === "mcq") {
-        g.options = [...p.querySelectorAll(".mcq-choice-input")].map((y) => y.value);
+        h.options = [...p.querySelectorAll(".mcq-choice-input")].map((y) => y.value);
         const u = p.querySelector(".mcq-correct-input:checked");
-        g.correctIndex = u ? Number(u.value) : 0;
+        h.correctIndex = u ? Number(u.value) : 0;
       } else if (c.kind === "tf") {
         const u = p.querySelector(".reading-tf-input:checked");
-        g.correctIndex = u ? Number(u.value) : 0;
+        h.correctIndex = u ? Number(u.value) : 0;
       } else if (c.kind === "enumerate") {
-        g.answer = p.querySelector(".composite-enum-answer-input")?.value || "";
+        h.answer = p.querySelector(".composite-enum-answer-input")?.value || "";
       } else if (c.kind === "fill") {
-        g.answer = p.querySelector(".reading-sub-answer-input")?.value || "";
+        h.answer = p.querySelector(".reading-sub-answer-input")?.value || "";
       } else {
-        g.answer = p.querySelector(".reading-sub-answer-input")?.value || "";
-        g.lines = Math.max(0, Math.min(30, Number(p.querySelector(".reading-item-lines")?.value) || 0));
+        h.answer = p.querySelector(".reading-sub-answer-input")?.value || "";
+        h.lines = Math.max(0, Math.min(30, Number(p.querySelector(".reading-item-lines")?.value) || 0));
       }
     });
   });
@@ -13046,8 +13108,8 @@ function renderCompositeTableEditor(t, e) {
   s.className = "table-builder-headers";
   s.style.gridTemplateColumns = `repeat(${n.headers.length}, minmax(0,1fr))`;
   n.headers.forEach((p, b) => {
-    const g = document.createElement("div");
-    g.className = "table-builder-header-cell";
+    const h = document.createElement("div");
+    h.className = "table-builder-header-cell";
     const u = document.createElement("input");
     u.type = "text";
     u.className = "table-header-input";
@@ -13058,7 +13120,7 @@ function renderCompositeTableEditor(t, e) {
       n.headers[b] = u.value;
       syncCompositeBuilderToBody();
     });
-    g.appendChild(u);
+    h.appendChild(u);
     if (n.headers.length > 2) {
       const y = document.createElement("button");
       y.type = "button";
@@ -13075,26 +13137,26 @@ function renderCompositeTableEditor(t, e) {
         }
         renderCompositeTableEditor(t, e);
       });
-      g.appendChild(y);
+      h.appendChild(y);
     }
-    s.appendChild(g);
+    s.appendChild(h);
   });
   o.appendChild(s);
   n.rows.forEach((p, b) => {
-    const g = document.createElement("div");
-    g.className = "table-builder-row";
-    g.style.gridTemplateColumns = `repeat(${n.headers.length}, minmax(0,1fr)) 34px`;
+    const h = document.createElement("div");
+    h.className = "table-builder-row";
+    h.style.gridTemplateColumns = `repeat(${n.headers.length}, minmax(0,1fr)) 34px`;
     p.cells.forEach((y, x) => {
-      const d = document.createElement("div");
-      d.className = "table-builder-cell";
-      const m = document.createElement("input");
-      m.type = "text";
-      m.className = "table-cell-input";
-      m.placeholder = a.cellPh;
-      m.setAttribute("aria-label", `${a.cellPh} ${b + 1}/${x + 1}`);
-      m.value = y.text || "";
-      m.addEventListener("input", () => {
-        y.text = m.value;
+      const m = document.createElement("div");
+      m.className = "table-builder-cell";
+      const d = document.createElement("input");
+      d.type = "text";
+      d.className = "table-cell-input";
+      d.placeholder = a.cellPh;
+      d.setAttribute("aria-label", `${a.cellPh} ${b + 1}/${x + 1}`);
+      d.value = y.text || "";
+      d.addEventListener("input", () => {
+        y.text = d.value;
         syncCompositeBuilderToBody();
       });
       const f = document.createElement("label");
@@ -13107,8 +13169,8 @@ function renderCompositeTableEditor(t, e) {
         syncCompositeBuilderToBody();
       });
       f.append(E, document.createTextNode(a.blank));
-      d.append(m, f);
-      g.appendChild(d);
+      m.append(d, f);
+      h.appendChild(m);
     });
     const u = document.createElement("button");
     u.type = "button";
@@ -13126,8 +13188,8 @@ function renderCompositeTableEditor(t, e) {
       }
       renderCompositeTableEditor(t, e);
     });
-    g.appendChild(u);
-    o.appendChild(g);
+    h.appendChild(u);
+    o.appendChild(h);
   });
   const l = document.createElement("div");
   l.className = "table-builder-actions";
@@ -13142,16 +13204,16 @@ function renderCompositeTableEditor(t, e) {
     addTableColWidth(n);
     renderCompositeTableEditor(t, e);
   });
-  const h = document.createElement("button");
-  h.type = "button";
-  h.className = "table-add";
-  h.textContent = a.addRow;
-  h.addEventListener("click", () => {
+  const g = document.createElement("button");
+  g.type = "button";
+  g.className = "table-add";
+  g.textContent = a.addRow;
+  g.addEventListener("click", () => {
     n.rows.push({ cells: n.headers.map(() => ({ text: "", blank: false })) });
     if (Array.isArray(n.rowHeights)) n.rowHeights.push(null);
     renderCompositeTableEditor(t, e);
   });
-  l.append(c, h);
+  l.append(c, g);
   o.appendChild(l);
   t.appendChild(o);
 }
@@ -13170,9 +13232,9 @@ function renderCompositeBuilder() {
     const s = document.createElement("section");
     s.className = "mcq-card reading-builder-card reading-part-card";
     const l = [["mcq", e.kindMcq], ["fill", e.kindFill], ["tf", e.kindTf], ["short", e.kindShort], ["define", e.kindDefine], ["enumerate", e.kindEnumerate], ["essay", e.kindEssay], ["table", e.kindTable]];
-    const c = l.map(([b, g]) => `<option value="${b}" ${o.kind === b ? "selected" : ""}>${g}</option>`).join("");
-    const h = (l.find(([b]) => b === o.kind) || [])[1] || "";
-    s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.partLabel} ${i}${h ? " \xB7 " + h : ""}</span><span><button type="button" class="reading-move-btn reading-part-up" aria-label="${e.moveUp}" ${r === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-part-down" aria-label="${e.moveDown}" ${r === compositeDraftParts.length - 1 ? "disabled" : ""}>\u25BC</button>${compositeDraftParts.length > 1 ? `<button type="button" class="mcq-card-remove reading-part-remove" aria-label="${e.removePart}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label>${e.kindLabel}</label><select class="reading-part-kind" aria-label="${e.kindLabel}">${c}</select></div><label>${e.instructionLabel}</label><input class="reading-part-instruction" type="text" aria-label="${e.instructionLabel}" placeholder="${e.instructionPh}">${o.kind === "table" ? `<div class="composite-table-editor"></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="composite-table-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div>` : `<div class="reading-part-items"></div><button type="button" class="mcq-add-button reading-add-item">${e.addItem}</button>`}`;
+    const c = l.map(([b, h]) => `<option value="${b}" ${o.kind === b ? "selected" : ""}>${h}</option>`).join("");
+    const g = (l.find(([b]) => b === o.kind) || [])[1] || "";
+    s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e.partLabel} ${i}${g ? " \xB7 " + g : ""}</span><span><button type="button" class="reading-move-btn reading-part-up" aria-label="${e.moveUp}" ${r === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-part-down" aria-label="${e.moveDown}" ${r === compositeDraftParts.length - 1 ? "disabled" : ""}>\u25BC</button>${compositeDraftParts.length > 1 ? `<button type="button" class="mcq-card-remove reading-part-remove" aria-label="${e.removePart}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label>${e.kindLabel}</label><select class="reading-part-kind" aria-label="${e.kindLabel}">${c}</select></div><label>${e.instructionLabel}</label><input class="reading-part-instruction" type="text" aria-label="${e.instructionLabel}" placeholder="${e.instructionPh}">${o.kind === "table" ? `<div class="composite-table-editor"></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="composite-table-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div>` : `<div class="reading-part-items"></div><button type="button" class="mcq-add-button reading-add-item">${e.addItem}</button>`}`;
     s.querySelector(".reading-part-instruction").value = o.instruction || "";
     if (o.kind === "table") {
       if (!o.table) o.table = createTableDraft();
@@ -13188,17 +13250,17 @@ function renderCompositeBuilder() {
       renderCompositeTableEditor(s.querySelector(".composite-table-editor"), o);
     }
     const p = s.querySelector(".reading-part-items");
-    (o.kind === "table" ? [] : o.items).forEach((b, g) => {
+    (o.kind === "table" ? [] : o.items).forEach((b, h) => {
       const u = document.createElement("section");
       u.className = "mcq-card reading-builder-card reading-item-card";
       const y = o.kind === "enumerate";
-      const x = o.kind === "mcq" ? `<div class="mcq-choice-fields">${[0, 1, 2, 3].map((S) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="composite-correct-${r}-${g}" value="${S}" ${S === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${n[S] || S + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e.optionPh}" aria-label="${e.kindMcq} ${n[S] || S + 1}"></label>`).join("")}</div>` : o.kind === "tf" ? `<div class="mcq-choice-fields">${[0, 1].map((S) => `<label class="mcq-choice-row"><input class="reading-tf-input" type="radio" name="composite-tf-${r}-${g}" value="${S}" ${S === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${a[S] || ""}</span></label>`).join("")}</div>` : o.kind === "fill" ? `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label>` : y ? `<label class="generic-subquestion-score-wrap"><span>${e.enumAnswerLabel}</span><input class="composite-enum-answer-input" type="text" placeholder="${e.enumAnswerPh}" aria-label="${e.enumAnswerLabel} ${g + 1}"></label>` : `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label><label class="generic-subquestion-score-wrap"><span>${e.linesLabel}</span><input class="reading-item-lines" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="${e.linesLabel}" placeholder="${o.kind === "essay" ? "5" : "2"}"></label>`;
-      u.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${y ? e.enumItemLabel : e.itemLabel} ${g + 1}</span><span><button type="button" class="reading-move-btn reading-item-up" aria-label="${e.moveUp}" ${g === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-item-down" aria-label="${e.moveDown}" ${g === o.items.length - 1 ? "disabled" : ""}>\u25BC</button>${o.items.length > 1 ? `<button type="button" class="mcq-card-remove reading-item-remove" aria-label="${e.removeItem}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="reading-sub-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div>${y ? "" : `<textarea class="reading-sub-text-input" rows="2" aria-label="${e.itemLabel} ${g + 1}" placeholder="${e.textPh}"></textarea>`}${x}`;
-      const d = u.querySelector(".reading-sub-text-input");
-      if (d) d.value = b.text || "";
+      const x = o.kind === "mcq" ? `<div class="mcq-choice-fields">${[0, 1, 2, 3].map((S) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="composite-correct-${r}-${h}" value="${S}" ${S === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${n[S] || S + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e.optionPh}" aria-label="${e.kindMcq} ${n[S] || S + 1}"></label>`).join("")}</div>` : o.kind === "tf" ? `<div class="mcq-choice-fields">${[0, 1].map((S) => `<label class="mcq-choice-row"><input class="reading-tf-input" type="radio" name="composite-tf-${r}-${h}" value="${S}" ${S === (Number(b.correctIndex) || 0) ? "checked" : ""} aria-label="${e.answerLabel}"><span class="mcq-choice-label">${a[S] || ""}</span></label>`).join("")}</div>` : o.kind === "fill" ? `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label>` : y ? `<label class="generic-subquestion-score-wrap"><span>${e.enumAnswerLabel}</span><input class="composite-enum-answer-input" type="text" placeholder="${e.enumAnswerPh}" aria-label="${e.enumAnswerLabel} ${h + 1}"></label>` : `<label class="generic-subquestion-score-wrap"><span>${e.answerLabel}</span><input class="reading-sub-answer-input" type="text" placeholder="${e.answerPh}" aria-label="${e.answerLabel}"></label><label class="generic-subquestion-score-wrap"><span>${e.linesLabel}</span><input class="reading-item-lines" type="number" min="0" max="30" step="1" inputmode="numeric" aria-label="${e.linesLabel}" placeholder="${o.kind === "essay" ? "5" : "2"}"></label>`;
+      u.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${y ? e.enumItemLabel : e.itemLabel} ${h + 1}</span><span><button type="button" class="reading-move-btn reading-item-up" aria-label="${e.moveUp}" ${h === 0 ? "disabled" : ""}>\u25B2</button><button type="button" class="reading-move-btn reading-item-down" aria-label="${e.moveDown}" ${h === o.items.length - 1 ? "disabled" : ""}>\u25BC</button>${o.items.length > 1 ? `<button type="button" class="mcq-card-remove reading-item-remove" aria-label="${e.removeItem}">\xD7</button>` : ""}</span></div><div class="reading-sub-kind-row"><label class="generic-subquestion-score-wrap"><span>${e.scoreLabel}</span><input class="reading-sub-score" type="number" min="0" step="0.5" inputmode="decimal" aria-label="${e.scoreLabel}" placeholder="${e.scorePh}"></label></div>${y ? "" : `<textarea class="reading-sub-text-input" rows="2" aria-label="${e.itemLabel} ${h + 1}" placeholder="${e.textPh}"></textarea>`}${x}`;
+      const m = u.querySelector(".reading-sub-text-input");
+      if (m) m.value = b.text || "";
       u.querySelectorAll(".mcq-choice-input").forEach((S, v) => S.value = (b.options || [])[v] || "");
-      const m = u.querySelector(".reading-sub-answer-input");
-      if (m) m.value = b.answer || "";
+      const d = u.querySelector(".reading-sub-answer-input");
+      if (d) d.value = b.answer || "";
       const f = u.querySelector(".composite-enum-answer-input");
       if (f) f.value = b.answer || "";
       const E = u.querySelector(".reading-item-lines");
@@ -13216,25 +13278,25 @@ function renderCompositeBuilder() {
       u.addEventListener("change", syncCompositeBuilderToBody);
       u.querySelector(".reading-item-up")?.addEventListener("click", () => {
         syncCompositeBuilderToBody();
-        if (g > 0) {
-          const S = o.items[g - 1];
-          o.items[g - 1] = o.items[g];
-          o.items[g] = S;
+        if (h > 0) {
+          const S = o.items[h - 1];
+          o.items[h - 1] = o.items[h];
+          o.items[h] = S;
         }
         renderCompositeBuilder();
       });
       u.querySelector(".reading-item-down")?.addEventListener("click", () => {
         syncCompositeBuilderToBody();
-        if (g < o.items.length - 1) {
-          const S = o.items[g + 1];
-          o.items[g + 1] = o.items[g];
-          o.items[g] = S;
+        if (h < o.items.length - 1) {
+          const S = o.items[h + 1];
+          o.items[h + 1] = o.items[h];
+          o.items[h] = S;
         }
         renderCompositeBuilder();
       });
       u.querySelector(".reading-item-remove")?.addEventListener("click", () => {
         syncCompositeBuilderToBody();
-        o.items.splice(g, 1);
+        o.items.splice(h, 1);
         if (!o.items.length) o.items.push(createReadingDraftItem());
         renderCompositeBuilder();
       });
@@ -13245,7 +13307,7 @@ function renderCompositeBuilder() {
       syncCompositeBuilderToBody();
     });
     s.querySelector(".reading-part-kind").addEventListener("change", (b) => {
-      const g = o.kind;
+      const h = o.kind;
       syncCompositeBuilderToBody();
       const u = b.currentTarget.value;
       o.kind = u;
@@ -13254,7 +13316,7 @@ function renderCompositeBuilder() {
       if (u === "essay") o.items.forEach((y) => {
         if (!y.lines || y.lines === 2) y.lines = 5;
       });
-      if (!o.instruction.trim() || o.instruction === readingPartInstructionDefault(g)) o.instruction = readingPartInstructionDefault(u);
+      if (!o.instruction.trim() || o.instruction === readingPartInstructionDefault(h)) o.instruction = readingPartInstructionDefault(u);
       renderCompositeBuilder();
     });
     s.querySelector(".reading-part-up")?.addEventListener("click", () => {
@@ -13528,9 +13590,9 @@ function renderMCQBuilder() {
     const s = document.createElement("section");
     s.className = "mcq-card";
     const l = getQuestionOptionLabels();
-    s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : currentLang === "en" ? "Question" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${i + 1}</span>${mcqDraftItems.length > 1 ? `<button type="button" class="mcq-card-remove" data-remove="${i}">${e ? "\u0698\u06CE\u0628\u0631\u0646" : currentLang === "en" ? "Remove" : "\u062D\u0630\u0641"}</button>` : ""}</div><textarea class="question-stem-input" rows="2" placeholder="${e ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0644 \u06A4\u06CE\u0631\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : currentLang === "en" ? "Enter the question text here" : "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0647\u0646\u0627"}" aria-label="${e ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : currentLang === "en" ? "Question text" : "\u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644"}"></textarea>${o ? `<div class="tf-choice-fields">${[e ? "\u0695\u0627\u0633\u062A" : currentLang === "en" ? "True" : "\u0635\u062D", e ? "\u062E\u06D5\u0644\u06D5\u062A" : currentLang === "en" ? "False" : "\u062E\u0637\u0623"].map((c, h) => `<label class="tf-choice"><input class="mcq-correct-input" type="radio" name="correct-${i}" value="${h}" ${h === (r.correctIndex || 0) ? "checked" : ""}><span>${c}</span></label>`).join("")}</div>` : a ? `<div class="mcq-choice-fields">${r.options.map((c, h) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="correct-${i}" value="${h}" ${h === (r.correctIndex || 0) ? "checked" : ""} aria-label="${e ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A" : currentLang === "en" ? "Correct answer" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629"}"><span class="mcq-choice-label">${l[h] || h + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : currentLang === "en" ? "Enter an option" : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631"}" aria-label="${e ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646" : currentLang === "en" ? "Option" : "\u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631"} ${l[h] || h + 1}"><button type="button" class="mcq-card-remove mcq-option-remove" data-option-remove="${h}" title="${e ? "\u0698\u06CE\u0628\u0631\u0646" : currentLang === "en" ? "Remove option" : "\u062D\u0630\u0641 \u0627\u0644\u062E\u064A\u0627\u0631"}">\xD7</button></label>`).join("")}</div><button type="button" class="mcq-add-button" data-add-option>${e ? "\uFF0B \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646\u0627 \u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE" : currentLang === "en" ? "\uFF0B Add option" : "\uFF0B \u0625\u0636\u0627\u0641\u0629 \u062E\u064A\u0627\u0631"}</button>` : ""}`;
+    s.innerHTML = `<div class="mcq-card-top"><span class="mcq-card-title">${e ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : currentLang === "en" ? "Question" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${i + 1}</span>${mcqDraftItems.length > 1 ? `<button type="button" class="mcq-card-remove" data-remove="${i}">${e ? "\u0698\u06CE\u0628\u0631\u0646" : currentLang === "en" ? "Remove" : "\u062D\u0630\u0641"}</button>` : ""}</div><textarea class="question-stem-input" rows="2" placeholder="${e ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0644 \u06A4\u06CE\u0631\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : currentLang === "en" ? "Enter the question text here" : "\u0627\u0643\u062A\u0628 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0647\u0646\u0627"}" aria-label="${e ? "\u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : currentLang === "en" ? "Question text" : "\u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644"}"></textarea>${o ? `<div class="tf-choice-fields">${[e ? "\u0695\u0627\u0633\u062A" : currentLang === "en" ? "True" : "\u0635\u062D", e ? "\u062E\u06D5\u0644\u06D5\u062A" : currentLang === "en" ? "False" : "\u062E\u0637\u0623"].map((c, g) => `<label class="tf-choice"><input class="mcq-correct-input" type="radio" name="correct-${i}" value="${g}" ${g === (r.correctIndex || 0) ? "checked" : ""}><span>${c}</span></label>`).join("")}</div>` : a ? `<div class="mcq-choice-fields">${r.options.map((c, g) => `<label class="mcq-choice-row"><input class="mcq-correct-input" type="radio" name="correct-${i}" value="${g}" ${g === (r.correctIndex || 0) ? "checked" : ""} aria-label="${e ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A" : currentLang === "en" ? "Correct answer" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629"}"><span class="mcq-choice-label">${l[g] || g + 1}</span><input class="mcq-choice-input" type="text" placeholder="${e ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE \u0628\u0646\u06A4\u06CC\u0633\u06D5" : currentLang === "en" ? "Enter an option" : "\u0627\u0643\u062A\u0628 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631"}" aria-label="${e ? "\u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646" : currentLang === "en" ? "Option" : "\u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631"} ${l[g] || g + 1}"><button type="button" class="mcq-card-remove mcq-option-remove" data-option-remove="${g}" title="${e ? "\u0698\u06CE\u0628\u0631\u0646" : currentLang === "en" ? "Remove option" : "\u062D\u0630\u0641 \u0627\u0644\u062E\u064A\u0627\u0631"}">\xD7</button></label>`).join("")}</div><button type="button" class="mcq-add-button" data-add-option>${e ? "\uFF0B \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646\u0627 \u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE" : currentLang === "en" ? "\uFF0B Add option" : "\uFF0B \u0625\u0636\u0627\u0641\u0629 \u062E\u064A\u0627\u0631"}</button>` : ""}`;
     s.querySelector(".question-stem-input").value = r.stem;
-    s.querySelectorAll(".mcq-choice-input").forEach((c, h) => c.value = r.options[h] || "");
+    s.querySelectorAll(".mcq-choice-input").forEach((c, g) => c.value = r.options[g] || "");
     s.addEventListener("input", syncMCQBuilderToBody);
     s.addEventListener("change", syncMCQBuilderToBody);
     s.querySelector("[data-add-option]")?.addEventListener("click", () => {
@@ -13539,10 +13601,10 @@ function renderMCQBuilder() {
       r.options.push("");
       renderMCQBuilder();
     });
-    s.querySelectorAll("[data-option-remove]").forEach((c) => c.addEventListener("click", (h) => {
+    s.querySelectorAll("[data-option-remove]").forEach((c) => c.addEventListener("click", (g) => {
       syncMCQBuilderToBody();
       if (r.options.length <= 2) return;
-      const p = Number(h.currentTarget.dataset.optionRemove);
+      const p = Number(g.currentTarget.dataset.optionRemove);
       r.options.splice(p, 1);
       if (r.correctIndex >= r.options.length) r.correctIndex = r.options.length - 1;
       else if (p < r.correctIndex) r.correctIndex--;
@@ -13619,18 +13681,45 @@ function formatGenericSubQuestionsForPaper(t, e = false, n = false) {
     const s = e && o.score !== "" && o.score != null && Number.isFinite(i) && i > 0;
     const l = s ? `<span class="essay-sub-question-score">(${formatDigits(Number.isInteger(i) ? String(i) : String(Number(i.toFixed(2))))} ${a ? "\u0646\u0645\u0631\u06D5" : "\u062F\u0631\u062C\u0629"})</span>` : "";
     const c = Math.max(0, Math.min(30, Number(o.lines) || 0));
-    const h = c ? `<div class="answer-lines" data-answer-line-count="${c}" style="height:${c * 28}px"></div>` : "";
+    const g = c ? `<div class="answer-lines" data-answer-line-count="${c}" style="height:${c * 28}px"></div>` : "";
     let p = `${r + 1}) ${escapeQuestionHtml(o.text.trim())}`;
     if (n) {
       const b = String(o.answer || "").trim();
       if (b) {
-        const g = p.match(/\.{3,}/);
-        if (g) p = p.replace(/\.{3,}/, `<span class="fill-blank-dots">${g[0]}</span><span class="fill-answer">${matchingText(b)}</span>`);
+        const h = p.match(/\.{3,}/);
+        if (h) p = p.replace(/\.{3,}/, `<span class="fill-blank-dots">${h[0]}</span><span class="fill-answer">${matchingText(b)}</span>`);
         else p += ` <span class="fill-answer">${matchingText(b)}</span>`;
       }
     }
-    return `<div class="generic-sub-question-block"><div class="sub-question-line generic-sub-question-line ${e ? "essay-sub-question" : ""}" data-sub-score="${s ? i : ""}" data-sub-lines="${c}"><span class="generic-sub-question-text ${e ? "essay-sub-question-text" : ""}">${p}</span>${l}</div>${h}</div>`;
+    return `<div class="generic-sub-question-block"><div class="sub-question-line generic-sub-question-line ${e ? "essay-sub-question" : ""}" data-sub-score="${s ? i : ""}" data-sub-lines="${c}"><span class="generic-sub-question-text ${e ? "essay-sub-question-text" : ""}">${p}</span>${l}</div>${g}</div>`;
   }).join("");
+}
+function buildPreservedBody(t, e, n) {
+  const a = formatGenericSubQuestionsForPaper(e, ["essay", "define"].includes(n), n === "fill");
+  const o = document.createElement("div");
+  o.innerHTML = a;
+  const r = [...o.querySelectorAll(".generic-sub-question-block")];
+  let i = 0;
+  const s = [];
+  let l = -1;
+  t.forEach((g) => {
+    if (g.kind === "generic") {
+      const p = Math.min(g.count || 1, r.length - i);
+      for (let b = 0; b < p; b++) {
+        s.push(r[i].outerHTML);
+        l = s.length - 1;
+        i++;
+      }
+    } else {
+      s.push(g.html);
+    }
+  });
+  const c = r.slice(i);
+  if (c.length) {
+    const g = l >= 0 ? l + 1 : s.length;
+    s.splice(g, 0, ...c.map((p) => p.outerHTML));
+  }
+  return s.join("");
 }
 function formatMCQBodyForEditor(t) {
   const e = document.createElement("div");
@@ -13639,10 +13728,10 @@ function formatMCQBodyForEditor(t) {
   const n = [...e.querySelectorAll(".mcq-question")];
   if (n.length) return n.map((i, s) => {
     const l = simplifyMathMarkup(i.querySelector(".mcq-stem")?.innerText.trim() || "").replace(/^\d{1,2}\)\s*/, "");
-    const c = [...i.querySelectorAll(".mcq-option")].map((h, p) => {
-      const b = simplifyMathMarkup(h.innerText.trim());
-      const g = b.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
-      const u = getQuestionOptionLabels()[getMCQLabelIndex(g?.[1])] || getQuestionOptionLabels()[p];
+    const c = [...i.querySelectorAll(".mcq-option")].map((g, p) => {
+      const b = simplifyMathMarkup(g.innerText.trim());
+      const h = b.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
+      const u = getQuestionOptionLabels()[getMCQLabelIndex(h?.[1])] || getQuestionOptionLabels()[p];
       return `${u} ${b.replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), "")}`;
     });
     return [`${s + 1}) ${l}`, ...c].filter(Boolean).join("\n");
@@ -13652,10 +13741,10 @@ function formatMCQBodyForEditor(t) {
   [...e.querySelectorAll(".mcq-option")].forEach((i, s) => {
     const l = i.innerText.trim();
     const c = l.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
-    const h = getQuestionOptionLabels()[getMCQLabelIndex(c?.[1])] || getQuestionOptionLabels()[s] || String(s + 1);
-    if (o.has(h)) return;
-    o.add(h);
-    a.push(`${h} ${simplifyMathMarkup(l.replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), "").trim())}`);
+    const g = getQuestionOptionLabels()[getMCQLabelIndex(c?.[1])] || getQuestionOptionLabels()[s] || String(s + 1);
+    if (o.has(g)) return;
+    o.add(g);
+    a.push(`${g} ${simplifyMathMarkup(l.replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), "").trim())}`);
   });
   e.querySelectorAll(".mcq-options").forEach((i) => i.remove());
   const r = simplifyMathMarkup(e.innerText.trim());
@@ -13676,6 +13765,11 @@ function openQuestionDialog(t = false) {
     document.getElementById("qBody").value = "";
     document.getElementById("answerLineCount").value = "0";
     document.getElementById("qAns").value = "";
+    qAnsRaw = null;
+    qAnsDisplay = "";
+    preservedBodySegments = null;
+    document.getElementById("preservedBodyBlocks").style.display = "none";
+    document.getElementById("preservedBodyBlocksContent").innerHTML = "";
     document.getElementById("questionDifficulty").value = "medium";
     document.getElementById("questionUnit").value = "";
     document.getElementById("qTypeSelect").value = "";
@@ -13713,6 +13807,9 @@ function closeQuestionDialog() {
 }
 function cancelQuestionDialog() {
   editingDiv = null;
+  qAnsRaw = null;
+  qAnsDisplay = "";
+  preservedBodySegments = null;
   closeQuestionDialog();
 }
 document.addEventListener("keydown", (t) => {
@@ -13736,6 +13833,7 @@ function applyQuestionPreset() {
   document.querySelectorAll("[data-question-tab]").forEach((u) => u.classList.toggle("active", u.dataset.questionTab === t));
   document.getElementById("mcqBuilder").style.display = ["mcq", "tf"].includes(t) ? "" : "none";
   document.getElementById("genericSubQuestionBuilder").style.display = l ? "" : "none";
+  document.getElementById("preservedBodyBlocks").style.display = l && preservedBodySegments ? "" : "none";
   document.getElementById("matchingBuilder").style.display = a ? "" : "none";
   document.getElementById("tableBuilder").style.display = o ? "" : "none";
   document.getElementById("readingBuilder").style.display = r ? "" : "none";
@@ -13754,34 +13852,34 @@ function applyQuestionPreset() {
   document.getElementById("lblQBody").style.display = e ? "none" : "";
   document.getElementById("helpQBody").style.display = e ? "none" : "";
   ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((u) => document.getElementById(u).style.display = e ? "none" : "");
-  const h = document.querySelectorAll(".question-item").length + (editingDiv ? 0 : 1);
-  const p = currentLang === "ku" ? `\u067E${h}/ ` : currentLang === "en" ? `Q${h}/ ` : `\u0633${h}/ `;
+  const g = document.querySelectorAll(".question-item").length + (editingDiv ? 0 : 1);
+  const p = currentLang === "ku" ? `\u067E${g}/ ` : currentLang === "en" ? `Q${g}/ ` : `\u0633${g}/ `;
   const b = document.getElementById("qTitle");
-  const g = document.getElementById("qBody");
+  const h = document.getElementById("qBody");
   if (t === "image") {
     b.value = p + (currentLang === "ku" ? "\u0633\u06D5\u062D\u06A9\u06D5 \u0644 \u0648\u06CE\u0646\u06D5\u06CC\u06CE \u0628\u06A9\u06D5 \u0648 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0628\u062F\u06D5:" : currentLang === "en" ? "Study the image and answer the question:" : "\u062A\u0623\u0645\u0644 \u0627\u0644\u0635\u0648\u0631\u0629 \u0648\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0633\u0624\u0627\u0644:");
-    renderImageQuestionBuilderFromText(g.value);
+    renderImageQuestionBuilderFromText(h.value);
   } else if (t === "mcq") {
     b.value = p + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u0698 \u06A4\u0627\u0646 \u064A\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0647\u06D5\u06B5\u0628\u0698\u06CE\u0631\u06D5:" : currentLang === "en" ? "Choose the correct answer from the options below:" : "\u0627\u062E\u062A\u0631 \u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0645\u0646 \u0628\u064A\u0646 \u0627\u0644\u0623\u0642\u0648\u0627\u0633 \u0644\u0643\u0644 \u0645\u0645\u0627 \u064A\u0623\u062A\u064A:");
   } else if (t === "tf") {
     b.value = p + (currentLang === "ku" ? "\u067E\u06D5\u06CC\u06A4\u0627 (\u0695\u0627\u0633\u062A) \u06CC\u0627\u0646 (\u062E\u06D5\u0644\u06D5\u062A) \u0644 \u0628\u06D5\u0631\u0627\u0645\u0628\u06D5\u0631 \u06A4\u0627\u0646 \u062F\u06D5\u0642\u0627\u0646 \u062F\u0627\u0646\u06D5:" : currentLang === "en" ? "Write (True) next to each correct statement and (False) next to each incorrect statement:" : "\u0636\u0639 \u0643\u0644\u0645\u0629 (\u0635\u062D) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u0635\u062D\u064A\u062D\u0629 \u0648\u0643\u0644\u0645\u0629 (\u062E\u0637\u0623) \u0623\u0645\u0627\u0645 \u0627\u0644\u0639\u0628\u0627\u0631\u0629 \u0627\u0644\u062E\u0627\u0637\u0626\u0629:");
-    if (!g.value) {
-      g.value = currentLang === "ku" ? "1) \u0645\u06D5\u0648\u062F\u0627\u06CC\u06CE \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u0695\u06D5\u06AF\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 R. (   )" : currentLang === "en" ? "1) Every natural number is a real number. (   )" : "1) \u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. (   )";
+    if (!h.value) {
+      h.value = currentLang === "ku" ? "1) \u0645\u06D5\u0648\u062F\u0627\u06CC\u06CE \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u0695\u06D5\u06AF\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 R. (   )" : currentLang === "en" ? "1) Every natural number is a real number. (   )" : "1) \u0643\u0644 \u0639\u062F\u062F \u0637\u0628\u064A\u0639\u064A \u0647\u0648 \u0639\u062F\u062F \u062D\u0642\u064A\u0642\u064A. (   )";
     }
   } else if (t === "fill") {
     b.value = p + (currentLang === "ku" ? "\u0628\u06C6\u0634\u0627\u06CC\u06CC\u06CE\u0646 \u0647\u0627\u062A\u064A\u0646 \u0628 \u0628\u06D5\u0631\u0633\u06A4\u0627 \u062F\u0631\u0648\u0633\u062A \u067E\u0631\u0628\u06A9\u06D5:" : currentLang === "en" ? "Fill in the following blanks:" : "\u0627\u0645\u0644\u0623 \u0627\u0644\u0641\u0631\u0627\u063A\u0627\u062A \u0627\u0644\u0622\u062A\u064A\u0629 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627:");
-    if (!g.value) {
-      g.value = currentLang === "ku" ? "1) \u06CC\u0627\u0633\u0627\u06CC\u0627 \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06D5\u06CC\u0627 \u062F\u0648\u0648\u062C\u0627\u06CC\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 ........................" : currentLang === "en" ? "1) The quadratic formula is ........................" : "1) \u0627\u0644\u0642\u0627\u0646\u0648\u0646 \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A\u0629 \u0647\u0648 ........................";
+    if (!h.value) {
+      h.value = currentLang === "ku" ? "1) \u06CC\u0627\u0633\u0627\u06CC\u0627 \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06D5\u06CC\u0627 \u062F\u0648\u0648\u062C\u0627\u06CC\u06CC \u0626\u06D5\u06A4\u06D5\u06CC\u06D5 ........................" : currentLang === "en" ? "1) The quadratic formula is ........................" : "1) \u0627\u0644\u0642\u0627\u0646\u0648\u0646 \u0627\u0644\u0639\u0627\u0645 \u0644\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u062A\u0631\u0628\u064A\u0639\u064A\u0629 \u0647\u0648 ........................";
     }
   } else if (t === "essay") {
     b.value = p + (currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u06A4\u0627\u0646 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5 \u0628 \u0695\u0648\u0648\u0646\u06A9\u0631\u062F\u0646\u0627 \u067E\u06CE\u0646\u06AF\u0627\u06A4\u0627\u0646:" : currentLang === "en" ? "Answer the following questions and show your working:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0639 \u062A\u0648\u0636\u064A\u062D \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:");
-    if (!g.value) {
-      g.value = currentLang === "ku" ? "\u06A9\u06C6\u0645\u0627 \u0686\u0627\u0631\u06D5\u0633\u06D5\u0631\u06CC\u0627 \u06A4\u06CE \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06CE \u0628\u0628\u064A\u0646\u06D5:" : currentLang === "en" ? "Solve the following equation and show your working:" : "\u062D\u0644 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0648\u0636\u062D\u064B\u0627 \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:";
+    if (!h.value) {
+      h.value = currentLang === "ku" ? "\u06A9\u06C6\u0645\u0627 \u0686\u0627\u0631\u06D5\u0633\u06D5\u0631\u06CC\u0627 \u06A4\u06CE \u0647\u06D5\u06A4\u06A9\u06CE\u0634\u06CE \u0628\u0628\u064A\u0646\u06D5:" : currentLang === "en" ? "Solve the following equation and show your working:" : "\u062D\u0644 \u0627\u0644\u0645\u0639\u0627\u062F\u0644\u0629 \u0627\u0644\u0622\u062A\u064A\u0629 \u0645\u0648\u0636\u062D\u064B\u0627 \u062E\u0637\u0648\u0627\u062A \u0627\u0644\u062D\u0644:";
     }
   } else if (t === "define") {
     b.value = p + (currentLang === "ku" ? "\u06A4\u0627\u0646 \u0686\u06D5\u0645\u06A9\u0627\u0646 \u067E\u06CE\u0646\u0627\u0633\u06D5 \u0628\u06A9\u06D5:" : currentLang === "en" ? "Define or explain the following terms:" : "\u0639\u0631\u0641 \u0623\u0648 \u0648\u0636\u062D \u0627\u0644\u0645\u0641\u0647\u0648\u0645\u064A\u0646 \u0627\u0644\u0622\u062A\u064A\u064A\u0646:");
-    if (!g.value) {
-      g.value = currentLang === "ku" ? "1) \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u062C\u0648\u0648\u062A:" : currentLang === "en" ? "1) Define an even function:" : "1) \u0639\u0631\u0651\u0641 \u0627\u0644\u062F\u0627\u0644\u0629 \u0627\u0644\u0632\u0648\u062C\u064A\u0629:";
+    if (!h.value) {
+      h.value = currentLang === "ku" ? "1) \u0646\u06D5\u062E\u0634\u06D5\u06CC\u0627 \u062C\u0648\u0648\u062A:" : currentLang === "en" ? "1) Define an even function:" : "1) \u0639\u0631\u0651\u0641 \u0627\u0644\u062F\u0627\u0644\u0629 \u0627\u0644\u0632\u0648\u062C\u064A\u0629:";
     }
   } else if (t === "matching") {
     b.value = p + (currentLang === "ku" ? "\u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u0633\u062A\u0648\u0648\u0646\u0627 \u0626\u06CE\u06A9\u06CE \u0628 \u0648\u0627\u0646\u06D5\u06CC\u06CE\u0646 \u06AF\u0648\u0646\u062C\u0627\u06CC \u0698 \u0633\u062A\u0648\u0648\u0646\u0627 \u062F\u0648\u0648\u06CE \u06AF\u0631\u06CE\u0628\u062F\u06D5:" : currentLang === "en" ? "Match each item in Column A with the correct item in Column B:" : "\u0635\u0644 \u0639\u0646\u0627\u0635\u0631 \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u0623\u0648\u0644 \u0628\u0645\u0627 \u064A\u0646\u0627\u0633\u0628\u0647\u0627 \u0641\u064A \u0627\u0644\u0639\u0645\u0648\u062F \u0627\u0644\u062B\u0627\u0646\u064A:");
@@ -13804,8 +13902,8 @@ function applyQuestionPreset() {
     if (!enumerateDraftItems.length) enumerateDraftItems = defaultEnumerateDraftItems();
     renderEnumerateBuilder();
   }
-  if (l) loadGenericSubQuestionsFromText(g.value);
-  if (["mcq", "tf"].includes(t)) loadMCQBuilderFromText(g.value);
+  if (l) loadGenericSubQuestionsFromText(h.value);
+  if (["mcq", "tf"].includes(t)) loadMCQBuilderFromText(h.value);
 }
 function insertSymbol(t) {
   const e = document.getElementById("qBody");
@@ -13891,7 +13989,7 @@ function updateExamAppearance(t, e, n = true) {
   const a = document.getElementById("examFontSizeInput");
   const o = document.getElementById("examFontColorInput");
   const r = Math.max(10, Math.min(28, Number(t ?? a?.value) || 12));
-  const i = [10, 11, 12, 14, 16, 18, 20, 24].reduce((h, p) => Math.abs(p - r) < Math.abs(h - r) ? p : h, 12);
+  const i = [10, 11, 12, 14, 16, 18, 20, 24].reduce((g, p) => Math.abs(p - r) < Math.abs(g - r) ? p : g, 12);
   const s = /^#[0-9a-f]{6}$/i.test(String(e ?? o?.value ?? "")) ? String(e ?? o?.value) : "#000000";
   if (a) a.value = String(i);
   if (o) o.value = s;
@@ -13956,31 +14054,31 @@ function updateHeader() {
   const i = document.getElementById("teacherInput").value.trim();
   document.getElementById("dispTeacherName").innerText = i;
   document.getElementById("teacherSignatureEntry").hidden = !i;
-  const s = document.getElementById("committeeInput").value.split(/\r?\n/).map((g) => g.trim()).filter(Boolean);
+  const s = document.getElementById("committeeInput").value.split(/\r?\n/).map((h) => h.trim()).filter(Boolean);
   const l = document.getElementById("committeeSignatureBlock");
   l.replaceChildren();
   l.style.display = s.length ? "grid" : "none";
   document.querySelector(".teacher-signature-row").style.display = i || s.length ? "" : "none";
-  s.forEach((g) => {
+  s.forEach((h) => {
     const u = document.createElement("div");
     u.className = "committee-signature-entry";
     const y = document.createElement("span");
     const x = document.createElement("strong");
     x.innerText = currentLang === "ku" ? "\u0626\u06D5\u0646\u062F\u0627\u0645\u06CE \u0644\u06CC\u0698\u0646\u06D5\u06CC\u06CE: " : currentLang === "en" ? "Committee member: " : "\u0639\u0636\u0648 \u0644\u062C\u0646\u0629 \u0627\u0644\u0645\u0627\u062F\u0629: ";
-    y.append(x, document.createTextNode(g));
-    const d = document.createElement("span");
-    const m = document.createElement("strong");
-    m.innerText = i18n[currentLang].committeeSignature;
-    d.append(m, document.createTextNode(" __________________"));
-    u.append(y, d);
+    y.append(x, document.createTextNode(h));
+    const m = document.createElement("span");
+    const d = document.createElement("strong");
+    d.innerText = i18n[currentLang].committeeSignature;
+    m.append(d, document.createTextNode(" __________________"));
+    u.append(y, m);
     l.appendChild(u);
   });
   document.getElementById("dispGrade").innerText = document.getElementById("gradeInput").value;
   if (!document.body.classList.contains("show-answers")) document.getElementById("examTitleType").innerText = getExamTitleText();
   document.getElementById("dispTime").innerText = document.getElementById("timeInput").value;
   const c = document.getElementById("examDateInput").value;
-  const h = c ? c.split("-").reverse().join("/") : "____ / ____ / ______";
-  document.getElementById("dispExamDate").innerText = formatDigits(h);
+  const g = c ? c.split("-").reverse().join("/") : "____ / ____ / ______";
+  document.getElementById("dispExamDate").innerText = formatDigits(g);
   const p = document.getElementById("modelInput").value;
   lastSelectedExamModel = p || "A";
   const b = currentLang === "ku" ? "\u0645\u06C6\u062F\u06CE\u0644\u0627 ( " + p + " )" : currentLang === "en" ? "Model ( " + p + " )" : "\u0627\u0644\u0646\u0645\u0648\u0630\u062C ( " + p + " )";
@@ -14012,26 +14110,26 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
           x = JSON.parse(a.dataset.matchingModelOrders || "{}");
         } catch (f) {
         }
-        const d = y.map((f) => f.dataset.matchId);
-        if (!x[t]) x[t] = d;
+        const m = y.map((f) => f.dataset.matchId);
+        if (!x[t]) x[t] = m;
         if (!x[e]) {
           const f = new Set(Object.values(x).map((S) => Array.isArray(S) ? S.join("|") : ""));
-          let E = d.slice();
+          let E = m.slice();
           for (let S = 0; S < 80; S++) {
-            E = d.slice();
+            E = m.slice();
             for (let v = E.length - 1; v > 0; v--) {
               const w = Math.floor(Math.random() * (v + 1));
               [E[v], E[w]] = [E[w], E[v]];
             }
             if (!f.has(E.join("|"))) break;
           }
-          if (E.join("|") === d.join("|")) E = d.slice(1).concat(d[0]);
+          if (E.join("|") === m.join("|")) E = m.slice(1).concat(m[0]);
           x[e] = E;
         }
         a.dataset.matchingModelOrders = JSON.stringify(x);
-        const m = new Map(y.map((f) => [f.dataset.matchId, f]));
-        (x[e] || d).forEach((f, E) => {
-          const S = m.get(f);
+        const d = new Map(y.map((f) => [f.dataset.matchId, f]));
+        (x[e] || m).forEach((f, E) => {
+          const S = d.get(f);
           if (!S) return;
           S.querySelector(".matching-item-label").textContent = `${["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"][E] || formatDigits(E + 1)}.`;
           u.appendChild(S);
@@ -14059,9 +14157,9 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
       let y = c.slice();
       for (let x = 0; x < 80; x++) {
         y = c.slice();
-        for (let d = y.length - 1; d > 0; d--) {
-          const m = Math.floor(Math.random() * (d + 1));
-          [y[d], y[m]] = [y[m], y[d]];
+        for (let m = y.length - 1; m > 0; m--) {
+          const d = Math.floor(Math.random() * (m + 1));
+          [y[m], y[d]] = [y[d], y[m]];
         }
         if (!u.has(y.join("|"))) break;
       }
@@ -14069,22 +14167,22 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
       l[e] = y;
     }
     a.dataset.modelOrders = JSON.stringify(l);
-    const h = new Map(s.map((u) => [u.dataset.modelItemId, u]));
-    const p = (l[e] || c).map((u) => h.get(u)).filter(Boolean);
+    const g = new Map(s.map((u) => [u.dataset.modelItemId, u]));
+    const p = (l[e] || c).map((u) => g.get(u)).filter(Boolean);
     const b = /* @__PURE__ */ new Map();
-    const g = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648"];
+    const h = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648"];
     p.forEach((u, y) => {
       const x = normalizeDigitsToLatin(u.textContent).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
-      const d = x && /^\d+$/.test(x) ? String(y + 1) : g[y] || String(y + 1);
-      if (x) b.set(x, d);
-      const m = document.createTreeWalker(u, NodeFilter.SHOW_TEXT);
+      const m = x && /^\d+$/.test(x) ? String(y + 1) : h[y] || String(y + 1);
+      if (x) b.set(x, m);
+      const d = document.createTreeWalker(u, NodeFilter.SHOW_TEXT);
       let f;
-      while (f = m.nextNode()) {
+      while (f = d.nextNode()) {
         if (f.parentElement?.closest("svg")) continue;
         const E = normalizeDigitsToLatin(f.nodeValue).match(/^(\s*)(\d+|[أبجدهو])(\s*[)）.])/);
         if (E) {
           const S = /^\s*(?:[٠-٩۰-۹\d]+|[أبجدهو])\s*[)）.]/;
-          f.nodeValue = `${E[1]}${formatDigits(d)}${E[3]}${f.nodeValue.replace(S, "")}`;
+          f.nodeValue = `${E[1]}${formatDigits(m)}${E[3]}${f.nodeValue.replace(S, "")}`;
           break;
         }
       }
@@ -14098,8 +14196,8 @@ function shuffleQuestionPartsForModel(t, e, n = document) {
       const u = a.querySelector(".answer-body");
       if (u) writeAnswerBodyLines(u, answerBodyLines(u).map((y) => {
         const x = normalizeDigitsToLatin(y).match(/^\s*(\d+|[أبجدهو])\s*[)）.]/)?.[1];
-        const d = x && b.get(x);
-        return d ? y.replace(/^\s*(?:[٠-٩\d]+|[أبجدهو])\s*[)）.]/, `${formatDigits(d)})`) : y;
+        const m = x && b.get(x);
+        return m ? y.replace(/^\s*(?:[٠-٩\d]+|[أبجدهو])\s*[)）.]/, `${formatDigits(m)})`) : y;
       }));
     }
   });
@@ -14161,58 +14259,58 @@ function shuffleMCQAnswers(t = document, e, n) {
     const i = answerBodyLines(r);
     const s = /* @__PURE__ */ new Map();
     i.forEach((b) => {
-      const g = normalizeDigitsToLatin(b).match(new RegExp(`^\\s*(\\d+)\\s*[)\uFF09.]\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(.*)$`, "i"));
-      if (g) s.set(g[1], { oldLabel: g[2], text: g[3] });
+      const h = normalizeDigitsToLatin(b).match(new RegExp(`^\\s*(\\d+)\\s*[)\uFF09.]\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(.*)$`, "i"));
+      if (h) s.set(h[1], { oldLabel: h[2], text: h[3] });
     });
     ensureMcqOptionIds(o);
     const l = e || lastSelectedExamModel || "A";
     const c = n || document.getElementById("modelInput")?.value || l;
-    const h = readMcqModelOrders(o);
+    const g = readMcqModelOrders(o);
     let p = false;
-    o.querySelectorAll(".mcq-question").forEach((b, g) => {
+    o.querySelectorAll(".mcq-question").forEach((b, h) => {
       const u = b.querySelector(".mcq-stem")?.innerText || "";
-      const y = normalizeDigitsToLatin(u).match(/^\s*(\d+)\s*[)）.]/)?.[1] || String(g + 1);
+      const y = normalizeDigitsToLatin(u).match(/^\s*(\d+)\s*[)）.]/)?.[1] || String(h + 1);
       const x = [...b.querySelectorAll(".mcq-option")].map((w) => {
         const q = w.querySelector(".mcq-direct-label");
-        const I = w.querySelector(".mcq-direct-text");
-        if (q && I) {
+        const B = w.querySelector(".mcq-direct-text");
+        if (q && B) {
           const T = w.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
           return { node: w, id: w.dataset.mcqOptionId || "", oldLabel: T?.[1] || "", content: null, labelSpan: q };
         }
-        const B = w.innerHTML;
-        const A = B.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
-        return { node: w, id: w.dataset.mcqOptionId || "", oldLabel: A?.[1] || "", content: B.replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), ""), labelSpan: null };
+        const I = w.innerHTML;
+        const A = I.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
+        return { node: w, id: w.dataset.mcqOptionId || "", oldLabel: A?.[1] || "", content: I.replace(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"), ""), labelSpan: null };
       });
-      const d = String(g);
-      if (!h[d]) h[d] = {};
-      const m = h[d];
+      const m = String(h);
+      if (!g[m]) g[m] = {};
+      const d = g[m];
       const f = x.map((w) => w.id);
-      if (!Array.isArray(m[l])) {
-        m[l] = f;
+      if (!Array.isArray(d[l])) {
+        d[l] = f;
         p = true;
       }
-      if (!Array.isArray(m[c])) {
-        const w = new Set(Object.values(m).filter(Array.isArray).map((I) => I.join("|")));
+      if (!Array.isArray(d[c])) {
+        const w = new Set(Object.values(d).filter(Array.isArray).map((B) => B.join("|")));
         let q = f.slice();
-        for (let I = 0; I < 80; I++) {
+        for (let B = 0; B < 80; B++) {
           q = f.slice();
-          for (let B = q.length - 1; B > 0; B--) {
-            const A = Math.floor(Math.random() * (B + 1));
-            [q[B], q[A]] = [q[A], q[B]];
+          for (let I = q.length - 1; I > 0; I--) {
+            const A = Math.floor(Math.random() * (I + 1));
+            [q[I], q[A]] = [q[A], q[I]];
           }
           if (!w.has(q.join("|"))) break;
         }
         if (q.join("|") === f.join("|") && f.length > 1) q = f.slice(1).concat(f[0]);
-        m[c] = q;
+        d[c] = q;
         p = true;
       }
-      const E = m[c] || f;
+      const E = d[c] || f;
       const S = new Map(E.map((w, q) => [w, q]));
       x.sort((w, q) => (S.has(w.id) ? S.get(w.id) : 999) - (S.has(q.id) ? S.get(q.id) : 999));
       x.forEach((w, q) => {
-        const I = a[q] || String(q + 1);
-        if (w.labelSpan) w.labelSpan.textContent = `${I} `;
-        else w.node.innerHTML = `${I} ${w.content}`;
+        const B = a[q] || String(q + 1);
+        if (w.labelSpan) w.labelSpan.textContent = `${B} `;
+        else w.node.innerHTML = `${B} ${w.content}`;
         b.querySelector(".mcq-options")?.appendChild(w.node);
       });
       const v = s.get(y);
@@ -14221,12 +14319,12 @@ function shuffleMCQAnswers(t = document, e, n) {
         if (w >= 0) v.newLabel = a[w] || String(w + 1);
       }
     });
-    if (p) o.dataset.mcqModelOrders = JSON.stringify(h);
+    if (p) o.dataset.mcqModelOrders = JSON.stringify(g);
     if (r && s.size) {
       writeAnswerBodyLines(r, i.map((b) => {
-        const g = normalizeDigitsToLatin(b).match(new RegExp(`^\\s*(\\d+)\\s*[)\uFF09.]\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(.*)$`, "i"));
-        const u = g && s.get(g[1]);
-        return u?.newLabel ? `${formatDigits(g[1])}) ${u.newLabel}) ${g[3]}` : b;
+        const h = normalizeDigitsToLatin(b).match(new RegExp(`^\\s*(\\d+)\\s*[)\uFF09.]\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(.*)$`, "i"));
+        const u = h && s.get(h[1]);
+        return u?.newLabel ? `${formatDigits(h[1])}) ${u.newLabel}) ${h[3]}` : b;
       }));
     }
   });
@@ -14266,8 +14364,8 @@ function addQuestion() {
   if (n === "enumerate") syncEnumerateBuilderToBody();
   let i = document.getElementById("qScore").value;
   if (["essay", "define"].includes(n)) {
-    const x = genericSubQuestionDraftItems.filter((m) => m.text.trim());
-    const d = x.reduce((m, f) => m + (f.score !== "" ? Math.max(0, Number(f.score) || 0) : 0), 0);
+    const m = genericSubQuestionDraftItems.filter((f) => f.text.trim());
+    const d = m.reduce((f, E) => f + (E.score !== "" ? Math.max(0, Number(E.score) || 0) : 0), 0);
     if (i.trim() !== "") {
       if (!Number.isFinite(Number(i)) || Number(i) < 0) {
         alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u06CE \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u062F\u0631\u062C\u0629 \u0645\u062E\u0635\u0635\u0629 \u0635\u062D\u064A\u062D\u0629 \u0644\u0644\u0633\u0624\u0627\u0644.");
@@ -14280,8 +14378,8 @@ function addQuestion() {
     document.getElementById("qScore").value = i;
   }
   if (n === "reading") {
-    const x = readingDraftParts.flatMap((m) => m.items || []).filter((m) => m.text.trim());
-    const d = x.reduce((m, f) => m + (f.score !== "" ? Math.max(0, Number(f.score) || 0) : 0), 0);
+    const m = readingDraftParts.flatMap((f) => f.items || []).filter((f) => f.text.trim());
+    const d = m.reduce((f, E) => f + (E.score !== "" ? Math.max(0, Number(E.score) || 0) : 0), 0);
     if (i.trim() !== "") {
       if (!Number.isFinite(Number(i)) || Number(i) < 0) {
         alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u06CE \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u062F\u0631\u062C\u0629 \u0645\u062E\u0635\u0635\u0629 \u0635\u062D\u064A\u062D\u0629 \u0644\u0644\u0633\u0624\u0627\u0644.");
@@ -14294,10 +14392,10 @@ function addQuestion() {
     document.getElementById("qScore").value = i;
   }
   if (n === "composite") {
-    const x = compositeDraftParts.flatMap((E) => E.items || []).filter((E) => String(E.text || "").trim() || String(E.answer || "").trim());
-    const d = x.reduce((E, S) => E + (S.score !== "" ? Math.max(0, Number(S.score) || 0) : 0), 0);
-    const m = compositeDraftParts.filter((E) => E.kind === "table" && compositeTableHasContent(E.table)).reduce((E, S) => E + (S.score !== "" ? Math.max(0, Number(S.score) || 0) : 0), 0);
-    const f = d + m;
+    const m = compositeDraftParts.flatMap((S) => S.items || []).filter((S) => String(S.text || "").trim() || String(S.answer || "").trim());
+    const d = m.reduce((S, v) => S + (v.score !== "" ? Math.max(0, Number(v.score) || 0) : 0), 0);
+    const f = compositeDraftParts.filter((S) => S.kind === "table" && compositeTableHasContent(S.table)).reduce((S, v) => S + (v.score !== "" ? Math.max(0, Number(v.score) || 0) : 0), 0);
+    const E = d + f;
     if (i.trim() !== "") {
       if (!Number.isFinite(Number(i)) || Number(i) < 0) {
         alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u06CE \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u062F\u0631\u062C\u0629 \u0645\u062E\u0635\u0635\u0629 \u0635\u062D\u064A\u062D\u0629 \u0644\u0644\u0633\u0624\u0627\u0644.");
@@ -14305,12 +14403,12 @@ function addQuestion() {
       }
       i = String(Number(Number(i).toFixed(2)));
     } else {
-      i = f ? String(Number(f.toFixed(2))) : "";
+      i = E ? String(Number(E.toFixed(2))) : "";
     }
     document.getElementById("qScore").value = i;
   }
   if (n === "enumerate") {
-    const x = enumerateDraftItems.reduce((d, m) => d + (m.score !== "" ? Math.max(0, Number(m.score) || 0) : 0), 0);
+    const m = enumerateDraftItems.reduce((d, f) => d + (f.score !== "" ? Math.max(0, Number(f.score) || 0) : 0), 0);
     if (i.trim() !== "") {
       if (!Number.isFinite(Number(i)) || Number(i) < 0) {
         alert(currentLang === "ku" ? "\u0646\u0645\u0631\u06D5\u06CC\u06CE \u06AF\u0634\u062A\u06CC \u06CC\u0627 \u062F\u0631\u0648\u0633\u062A \u0628\u0646\u06A4\u06CC\u0633\u06D5." : "\u0623\u062F\u062E\u0644 \u062F\u0631\u062C\u0629 \u0645\u062E\u0635\u0635\u0629 \u0635\u062D\u064A\u062D\u0629 \u0644\u0644\u0633\u0624\u0627\u0644.");
@@ -14318,18 +14416,19 @@ function addQuestion() {
       }
       i = String(Number(Number(i).toFixed(2)));
     } else {
-      i = x ? String(Number(x.toFixed(2))) : "";
+      i = m ? String(Number(m.toFixed(2))) : "";
     }
     document.getElementById("qScore").value = i;
   }
   const s = simplifyMathMarkup(englishizeQuestionLabels(document.getElementById("qBody").value));
-  const l = n === "image" ? formatImageQuestionBody(s) : n === "matching" ? formatMatchingBodyForPaper(matchingDraftItems) : n === "table" ? formatTableBodyForPaper(tableDraftItems, o, a, r) : n === "reading" ? formatReadingBodyForPaper(readingPassageDraft, readingIsPoemDraft, readingDraftParts) : n === "composite" ? formatCompositeBodyForPaper(compositeDraftParts) : n === "enumerate" ? formatEnumerateBodyForPaper(enumerateDraftItems) : n === "mcq" ? formatMCQBodyForPaper(s) : ["fill", "essay", "define"].includes(n) ? formatGenericSubQuestionsForPaper(genericSubQuestionDraftItems, ["essay", "define"].includes(n), n === "fill") : n ? formatSubQuestionBodyForPaper(s) : s;
+  const l = n === "image" ? formatImageQuestionBody(s) : n === "matching" ? formatMatchingBodyForPaper(matchingDraftItems) : n === "table" ? formatTableBodyForPaper(tableDraftItems, o, a, r) : n === "reading" ? formatReadingBodyForPaper(readingPassageDraft, readingIsPoemDraft, readingDraftParts) : n === "composite" ? formatCompositeBodyForPaper(compositeDraftParts) : n === "enumerate" ? formatEnumerateBodyForPaper(enumerateDraftItems) : n === "mcq" ? formatMCQBodyForPaper(s) : ["fill", "essay", "define"].includes(n) ? editingDiv && preservedBodySegments ? buildPreservedBody(preservedBodySegments, genericSubQuestionDraftItems, n) : formatGenericSubQuestionsForPaper(genericSubQuestionDraftItems, ["essay", "define"].includes(n), n === "fill") : n ? formatSubQuestionBodyForPaper(s) : s;
   const c = ["fill", "essay", "define"].includes(n);
-  const h = c || n === "image" || n === "enumerate" ? 0 : Math.max(0, Math.min(30, Number(document.getElementById("answerLineCount").value) || 0));
-  const p = renderEditorObjects(l) + (h ? '<div class="answer-lines" style="height: ' + h * 28 + 'px;" data-answer-line-count="' + h + '"></div>' : "");
+  const g = c || n === "image" || n === "enumerate" ? 0 : Math.max(0, Math.min(30, Number(document.getElementById("answerLineCount").value) || 0));
+  const p = renderEditorObjects(l) + (g ? '<div class="answer-lines" style="height: ' + g * 28 + 'px;" data-answer-line-count="' + g + '"></div>' : "");
   const b = document.getElementById("qAns").value;
-  let g = false;
-  if (!p || n === "matching" && !matchingDraftItems.some((x) => x.left.trim() || x.right.trim()) || n === "table" && !tableDraftItems.some((x) => String(x.title || "").trim() || (x.headers || []).some((d) => String(d || "").trim()) || (x.rows || []).some((d) => (d.cells || []).some((m) => String(m.text || "").trim()))) || n === "reading" && !readingDraftParts.some((x) => (x.items || []).some((d) => String(d.text || "").trim())) || n === "composite" && !compositeDraftParts.some((x) => (x.items || []).some((d) => String(d.text || "").trim() || String(d.answer || "").trim()) || x.kind === "table" && compositeTableHasContent(x.table)) || n === "enumerate" && !enumerateDraftItems.some((x) => String(x.answer || "").trim())) {
+  const h = editingDiv && qAnsRaw != null && b === qAnsDisplay ? qAnsRaw : b;
+  let u = false;
+  if (!p || n === "matching" && !matchingDraftItems.some((m) => m.left.trim() || m.right.trim()) || n === "table" && !tableDraftItems.some((m) => String(m.title || "").trim() || (m.headers || []).some((d) => String(d || "").trim()) || (m.rows || []).some((d) => (d.cells || []).some((f) => String(f.text || "").trim()))) || n === "reading" && !readingDraftParts.some((m) => (m.items || []).some((d) => String(d.text || "").trim())) || n === "composite" && !compositeDraftParts.some((m) => (m.items || []).some((d) => String(d.text || "").trim() || String(d.answer || "").trim()) || m.kind === "table" && compositeTableHasContent(m.table)) || n === "enumerate" && !enumerateDraftItems.some((m) => String(m.answer || "").trim())) {
     alert(currentLang === "ku" ? "\u0647\u06CC\u06A4\u064A\u06CC\u06D5 \u062F\u06D5\u0642\u06CE \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE \u0628 \u062A\u06D5\u0645\u0627\u0645\u06CC \u0628 \u0646\u06A4\u06CE\u0633\u06D5." : "\u064A\u0631\u062C\u0649 \u0643\u062A\u0627\u0628\u0629 \u0646\u0635 \u0627\u0644\u0633\u0624\u0627\u0644 \u0643\u0627\u0645\u0644\u0627\u064B.");
     return;
   }
@@ -14338,14 +14437,14 @@ function addQuestion() {
     return;
   }
   if (!e) {
-    const x = document.querySelectorAll(".question-item").length + 1;
+    const m = document.querySelectorAll(".question-item").length + 1;
     const d = currentLang === "ku" ? "\u067E" : "\u0633";
-    const m = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0622\u062A\u064A:";
-    e = `${d}${x}/ ${m}`;
-    g = true;
+    const f = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u0627 \u062E\u0648\u0627\u0631\u06CE \u0628\u062F\u06D5:" : "\u0623\u062C\u0628 \u0639\u0646 \u0627\u0644\u0622\u062A\u064A:";
+    e = `${d}${m}/ ${f}`;
+    u = true;
   }
-  const u = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC:\n" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629:\n";
-  const y = i18n[currentLang].scoreUnit;
+  const y = currentLang === "ku" ? "\u0628\u06D5\u0631\u0633\u06A4\u0627 \u0645\u0646\u0645\u0648\u0648\u0646\u06D5\u06CC\u06CC:\n" : "\u0627\u0644\u0625\u062C\u0627\u0628\u0629 \u0627\u0644\u0646\u0645\u0648\u0630\u062C\u064A\u0629:\n";
+  const x = i18n[currentLang].scoreUnit;
   if (editingDiv) {
     editingDiv.dataset.questionType = n;
     editingDiv.dataset.tableLayout = a;
@@ -14353,11 +14452,11 @@ function addQuestion() {
     editingDiv.dataset.tableSplit = String(r);
     editingDiv.dataset.difficulty = document.getElementById("questionDifficulty").value;
     editingDiv.dataset.unit = document.getElementById("questionUnit").value.trim();
-    editingDiv.dataset.answerLines = String(h);
-    const x = editingDiv.querySelector(".question-title span:first-child");
-    x.innerText = e;
-    x.setAttribute("data-auto-num", g);
-    editingDiv.querySelector(".question-title span:last-child").innerText = `(${i ? i : "0"} ${y})`;
+    editingDiv.dataset.answerLines = String(g);
+    const m = editingDiv.querySelector(".question-title span:first-child");
+    m.innerText = e;
+    m.setAttribute("data-auto-num", u);
+    editingDiv.querySelector(".question-title span:last-child").innerText = `(${i ? i : "0"} ${x})`;
     editingDiv.querySelector(".question-body").innerHTML = p;
     if (n === "mcq") resetMcqModelOrders(editingDiv);
     prepareQuestionImages(editingDiv);
@@ -14365,7 +14464,7 @@ function addQuestion() {
     prepareTableSplit(editingDiv);
     let d = editingDiv.querySelector(".answer-body");
     if (d) {
-      d.innerHTML = b ? escapeHtmlText(u + b) : "";
+      d.innerHTML = h ? escapeHtmlText(y + h) : "";
     }
     decorateQuestionInlineAnswers(editingDiv);
     if (window.MathJax && typeof MathJax.typesetPromise === "function") {
@@ -14376,13 +14475,13 @@ function addQuestion() {
     document.getElementById("addBtn").innerText = i18n[currentLang].addBtn;
     document.getElementById("addBtn").style.background = "var(--accent)";
   } else {
-    const x = document.getElementById("questionsContainer");
+    const m = document.getElementById("questionsContainer");
     const d = document.createElement("div");
     d.className = "question-item";
     d.dataset.questionType = n;
     d.dataset.difficulty = document.getElementById("questionDifficulty").value;
     d.dataset.unit = document.getElementById("questionUnit").value.trim();
-    d.dataset.answerLines = String(h);
+    d.dataset.answerLines = String(g);
     d.dataset.tableLayout = a;
     d.dataset.tablePassage = o;
     d.dataset.tableSplit = String(r);
@@ -14397,17 +14496,17 @@ function addQuestion() {
                     <button type="button" class="action-btn question-drag-handle" draggable="true" aria-label="\u0627\u0633\u062D\u0628 \u0644\u0625\u0639\u0627\u062F\u0629 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0633\u0624\u0627\u0644" title="\u0627\u0633\u062D\u0628 \u0644\u0625\u0639\u0627\u062F\u0629 \u062A\u0631\u062A\u064A\u0628 \u0627\u0644\u0633\u0624\u0627\u0644">\u283F</button>
                 </div>
                 <div class="question-title">
-                    <span data-auto-num="${g}">${e}</span>
-                    <span>(${i ? i : "0"} ${y})</span>
+                    <span data-auto-num="${u}">${e}</span>
+                    <span>(${i ? i : "0"} ${x})</span>
                 </div>
                 <div class="question-body">${p}</div>
-                <div class="answer-body">${b ? u + b : ""}</div>
+                <div class="answer-body">${h ? y + h : ""}</div>
             `;
     if (n === "mcq") resetMcqModelOrders(d);
     prepareQuestionImages(d);
     prepareTableResize(d);
     prepareTableSplit(d);
-    x.appendChild(d);
+    m.appendChild(d);
     decorateQuestionInlineAnswers(d);
     if (window.MathJax && typeof MathJax.typesetPromise === "function") {
       MathJax.typesetPromise([d]).catch(() => {
@@ -14422,6 +14521,11 @@ function addQuestion() {
   document.getElementById("qBody").value = "";
   document.getElementById("answerLineCount").value = "0";
   document.getElementById("qAns").value = "";
+  qAnsRaw = null;
+  qAnsDisplay = "";
+  preservedBodySegments = null;
+  document.getElementById("preservedBodyBlocks").style.display = "none";
+  document.getElementById("preservedBodyBlocksContent").innerHTML = "";
   document.getElementById("questionDifficulty").value = "medium";
   document.getElementById("questionUnit").value = "";
   document.getElementById("qTypeSelect").value = "";
@@ -14440,7 +14544,7 @@ function addQuestion() {
   document.getElementById("lblQBody").style.display = "";
   document.getElementById("helpQBody").style.display = "";
   document.querySelector(".answer-line-control").style.display = "";
-  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((x) => document.getElementById(x).style.display = "");
+  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((m) => document.getElementById(m).style.display = "");
   mcqDraftItems = [];
   document.getElementById("mcqCards").replaceChildren();
   genericSubQuestionDraftItems = [""];
@@ -14500,18 +14604,18 @@ function prepareDailyExamModelCopies() {
     }
     l.querySelectorAll(".mcq-options").forEach((y) => {
       const x = getQuestionOptionLabels().slice(0, 4);
-      const d = [...y.children].filter((E) => E.classList.contains("mcq-option")).slice(0, 4);
-      while (d.length < 4) {
+      const m = [...y.children].filter((E) => E.classList.contains("mcq-option")).slice(0, 4);
+      while (m.length < 4) {
         const E = document.createElement("div");
         E.className = "mcq-option";
         y.appendChild(E);
-        d.push(E);
+        m.push(E);
       }
-      const m = document.createElement("table");
-      m.className = "daily-mcq-options";
-      m.setAttribute("dir", "rtl");
-      const f = m.insertRow();
-      d.forEach((E, S) => {
+      const d = document.createElement("table");
+      d.className = "daily-mcq-options";
+      d.setAttribute("dir", "rtl");
+      const f = d.insertRow();
+      m.forEach((E, S) => {
         const v = E.innerHTML.replace(new RegExp(`^\\s*(?:(?:<span\\b[^>]*>)?\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*(?:<\\/span>)?\\s*)`, "i"), "").trim();
         E.innerHTML = `<span class="mcq-option-label">${x[S]}</span>${v ? ` ${v}` : " ________"}`;
         E.style.cssText = "display:block;width:100%;max-width:none;min-width:0;margin:0;padding:0;white-space:normal;overflow:visible;overflow-wrap:anywhere;word-break:break-word;box-sizing:border-box;line-height:1.2";
@@ -14520,16 +14624,16 @@ function prepareDailyExamModelCopies() {
         w.style.cssText = "width:25%;min-width:0;padding:0;vertical-align:top;overflow:visible";
         w.appendChild(E);
       });
-      y.replaceWith(m);
+      y.replaceWith(d);
     });
-    const h = document.createElement("section");
-    h.className = "daily-exam-print-copy";
-    h.setAttribute("aria-label", r(i));
+    const g = document.createElement("section");
+    g.className = "daily-exam-print-copy";
+    g.setAttribute("aria-label", r(i));
     const p = document.createElement("div");
     p.className = "daily-exam-print-label";
     p.textContent = r(i);
-    h.append(p, l);
-    o.appendChild(h);
+    g.append(p, l);
+    o.appendChild(g);
     l.style.setProperty("display", "block", "important");
     l.style.setProperty("width", "100%", "important");
     l.style.setProperty("min-width", "0", "important");
@@ -14545,29 +14649,29 @@ function prepareDailyExamModelCopies() {
       y.style.cssText = "display:inline-table;table-layout:auto;border-collapse:collapse;direction:rtl;width:auto;max-width:100%;margin:0;padding:0;border-spacing:0;vertical-align:top";
     });
     const b = 134 * 96 / 25.4;
-    let g = Math.min(1, b / Math.max(l.scrollHeight, 1)) * 0.95;
+    let h = Math.min(1, b / Math.max(l.scrollHeight, 1)) * 0.95;
     const u = (y) => {
-      g = y;
-      if (g >= 0.999) {
+      h = y;
+      if (h >= 0.999) {
         l.style.removeProperty("zoom");
         l.style.setProperty("width", "100%", "important");
         return;
       }
-      l.style.setProperty("zoom", String(g), "important");
-      l.style.setProperty("width", `${dailyZoomIsStandard() ? 100 : 100 / g}%`, "important");
+      l.style.setProperty("zoom", String(h), "important");
+      l.style.setProperty("width", `${dailyZoomIsStandard() ? 100 : 100 / h}%`, "important");
     };
-    u(g);
+    u(h);
     for (let y = 0; y < 8; y++) {
       const x = l.getBoundingClientRect().height;
       if (!x) break;
-      const d = b * 0.97 / x;
-      if (d > 0.99 && d < 1.04) break;
-      const m = Math.min(1, g * d);
-      if (Math.abs(m - g) < 4e-3) break;
-      u(m);
+      const m = b * 0.97 / x;
+      if (m > 0.99 && m < 1.04) break;
+      const d = Math.min(1, h * m);
+      if (Math.abs(d - h) < 4e-3) break;
+      u(d);
     }
     for (let y = 0; y < 4 && l.getBoundingClientRect().height > b; y++) {
-      u(g * 0.93);
+      u(h * 0.93);
     }
   });
   o.removeAttribute("style");
@@ -14619,13 +14723,13 @@ async function printExam(t) {
     if (window.MathJax?.typesetPromise) await window.MathJax.typesetPromise([document.querySelector(".paper-page")]);
   } catch (p) {
   }
-  const h = document.getElementById("examKindInput").value === "daily" ? prepareDailyExamModelCopies() : null;
-  if (h) {
+  const g = document.getElementById("examKindInput").value === "daily" ? prepareDailyExamModelCopies() : null;
+  if (g) {
     let p = false;
     const b = () => {
       if (p) return;
       p = true;
-      h();
+      g();
       window.removeEventListener("afterprint", b);
     };
     window.addEventListener("afterprint", b);
@@ -14728,28 +14832,28 @@ async function exportExamToPdf() {
 function printAnswerSheet() {
   const t = currentLang === "ku";
   const e = t ? { title: "\u067E\u06D5\u0695\u0627 \u0628\u06D5\u0631\u0633\u06A4\u0627\u0646", school: "\u0642\u0648\u062A\u0627\u0628\u062E\u0627\u0646\u06D5", subject: "\u0628\u0627\u0628\u06D5\u062A", grade: "\u067E\u06C6\u0644", time: "\u062F\u06D5\u0645", model: "\u0645\u06C6\u062F\u06CE\u0644", student: "\u0646\u0627\u06A4\u06CE \u0642\u0648\u062A\u0627\u0628\u06CC", date: "\u0695\u06CE\u06A9\u06D5\u0641\u062A", foldNote: "\u0628\u06C6 \u06A4\u06D5\u0634\u0627\u0631\u062A\u0646\u0627 \u0646\u0627\u06A4\u06CC\u060C \u0626\u06D5\u06A4 \u0628\u06D5\u0634\u06D5 \u0628\u06C6 \u067E\u0634\u062A\u06CE \u067E\u06D5\u0695\u06D5\u06CC\u06CE \u062F\u0627\u0628\u062E\u06D5.", answer: "\u0628\u06D5\u0631\u0633\u06A4", true: "\u0695\u0627\u0633\u062A", false: "\u062E\u06D5\u0644\u06D5\u062A", page: "\u067E\u06D5\u0695\u06D5", empty: "\u0647\u06CC\u0686 \u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." } : currentLang === "en" ? { title: "Answer Sheet", school: "School", subject: "Subject", grade: "Grade", time: "Duration", model: "Model", student: "Student name", date: "Date", foldNote: "Fold this section behind the page to hide the name from the marker.", answer: "Answer", true: "True", false: "False", page: "Page", empty: "No questions have been added." } : { title: "\u0648\u0631\u0642\u0629 \u0627\u0644\u0625\u062C\u0627\u0628\u0629", school: "\u0627\u0644\u0645\u062F\u0631\u0633\u0629", subject: "\u0627\u0644\u0645\u0627\u062F\u0629", grade: "\u0627\u0644\u0635\u0641", time: "\u0627\u0644\u0632\u0645\u0646", model: "\u0627\u0644\u0646\u0645\u0648\u0630\u062C", student: "\u0627\u0633\u0645 \u0627\u0644\u0637\u0627\u0644\u0628", date: "\u0627\u0644\u062A\u0627\u0631\u064A\u062E", foldNote: "\u0644\u0625\u062E\u0641\u0627\u0621 \u0627\u0644\u0627\u0633\u0645 \u0639\u0646 \u0627\u0644\u0645\u0635\u062D\u062D\u060C \u0627\u0637\u0648\u0650 \u0647\u0630\u0627 \u0627\u0644\u062C\u0632\u0621 \u0625\u0644\u0649 \u062E\u0644\u0641 \u0627\u0644\u0648\u0631\u0642\u0629.", answer: "\u0627\u0644\u0625\u062C\u0627\u0628\u0629", true: "\u0635\u062D", false: "\u062E\u0637\u0623", page: "\u0627\u0644\u0635\u0641\u062D\u0629", empty: "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F." };
-  const n = (x) => String(x ?? "").replace(/[&<>"']/g, (d) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[d]);
+  const n = (x) => String(x ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
   const a = [];
-  document.querySelectorAll(".question-item").forEach((x, d) => {
-    const m = x.dataset.questionType || (x.querySelector(".mcq-options") ? "mcq" : "");
+  document.querySelectorAll(".question-item").forEach((x, m) => {
+    const d = x.dataset.questionType || (x.querySelector(".mcq-options") ? "mcq" : "");
     const f = x.querySelector(".question-body");
-    if (m === "mcq") {
+    if (d === "mcq") {
       f.querySelectorAll(".mcq-question").forEach((E, S) => {
         const v = (E.querySelector(".mcq-stem")?.innerText || "").replace(/^\s*\d+\s*[)）.]\s*/, "").trim();
         const w = [...E.querySelectorAll(".mcq-option")].map((q) => {
-          const I = q.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
-          return getQuestionOptionLabels()[getMCQLabelIndex(I)];
+          const B = q.innerText.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?`, "i"))?.[1];
+          return getQuestionOptionLabels()[getMCQLabelIndex(B)];
         }).filter(Boolean);
-        a.push({ number: `${d + 1}-${S + 1}`, text: v || `${e.answer} ${S + 1}`, type: "mcq", choices: w.length ? w : getQuestionOptionLabels().slice(0, 4) });
+        a.push({ number: `${m + 1}-${S + 1}`, text: v || `${e.answer} ${S + 1}`, type: "mcq", choices: w.length ? w : getQuestionOptionLabels().slice(0, 4) });
       });
-    } else if (m === "tf") {
+    } else if (d === "tf") {
       const E = [...f.querySelectorAll(".sub-question-line")].map((S) => S.innerText.trim()).filter(Boolean);
       if (!E.length && f.innerText.trim()) E.push(...f.innerText.split(/\n+/).map((S) => S.trim()).filter(Boolean));
-      E.forEach((S, v) => a.push({ number: `${d + 1}-${v + 1}`, text: S.replace(/^\s*\d+\s*[)）.]\s*/, "").replace(/\s*\((?:صح\s*\/\s*خطأ|ڕاست\s*\/\s*خەلەت)\)\s*$/, ""), type: "tf" }));
+      E.forEach((S, v) => a.push({ number: `${m + 1}-${v + 1}`, text: S.replace(/^\s*\d+\s*[)）.]\s*/, "").replace(/\s*\((?:صح\s*\/\s*خطأ|ڕاست\s*\/\s*خەلەت)\)\s*$/, ""), type: "tf" }));
     } else {
       const E = [...f.querySelectorAll(".sub-question-line")].map((v) => v.innerText.trim()).filter(Boolean);
       const S = E.length ? E : [f.innerText.trim()];
-      S.filter(Boolean).forEach((v, w) => a.push({ number: E.length ? `${d + 1}-${w + 1}` : `${d + 1}`, text: v.replace(/^\s*\d+\s*[)）.]\s*/, ""), type: "written" }));
+      S.filter(Boolean).forEach((v, w) => a.push({ number: E.length ? `${m + 1}-${w + 1}` : `${m + 1}`, text: v.replace(/^\s*\d+\s*[)）.]\s*/, ""), type: "written" }));
     }
   });
   const o = 6;
@@ -14760,11 +14864,11 @@ function printAnswerSheet() {
   const s = document.getElementById("subjectInput").value;
   const l = document.getElementById("gradeInput").value;
   const c = document.getElementById("timeInput").value;
-  const h = document.getElementById("dispExamDate").innerText;
+  const g = document.getElementById("dispExamDate").innerText;
   const p = document.getElementById("modelInput").value;
   const b = getSelectedExamFontStack();
-  const g = document.getElementById("showModelInput").checked;
-  const u = r.map((x, d) => `<section class="answer-sheet-page"><div class="student-fold-flap"><span><b>${n(e.student)}:</b> __________________________________</span><small class="student-fold-hint">${n(e.foldNote)}</small></div><header class="sheet-header"><h1>${n(e.title)}</h1><div class="school-name">${n(i)}</div><div class="exam-meta"><span>${n(e.subject)}: ${n(s)}</span><span>${n(e.grade)}: ${n(l)}</span><span>${n(e.time)}: ${n(c)}</span>${g ? `<span>${n(e.model)}: ${n(p)}</span>` : ""}</div><div class="student-meta"><span>${n(e.date)}: ${n(h)}</span></div></header><main>${x.length ? x.map((m) => `<article class="answer-item ${m.type}"><div class="item-prompt"><b>${n(m.number)}.</b> ${n(m.text)}</div>${m.type === "mcq" ? `<div class="answer-choices">${m.choices.map((f) => `<span class="choice-bubble"><i></i>${n(f)}</span>`).join("")}</div>` : m.type === "tf" ? `<div class="answer-choices tf-choices"><span class="choice-bubble"><i></i>${n(e.true)}</span><span class="choice-bubble"><i></i>${n(e.false)}</span></div>` : `<div class="writing-lines"><i></i><i></i><i></i></div>`}</article>`).join("") : `<p class="empty-note">${n(e.empty)}</p>`}</main><footer>${n(e.page)} ${d + 1} / ${r.length}</footer></section>`).join("");
+  const h = document.getElementById("showModelInput").checked;
+  const u = r.map((x, m) => `<section class="answer-sheet-page"><div class="student-fold-flap"><span><b>${n(e.student)}:</b> __________________________________</span><small class="student-fold-hint">${n(e.foldNote)}</small></div><header class="sheet-header"><h1>${n(e.title)}</h1><div class="school-name">${n(i)}</div><div class="exam-meta"><span>${n(e.subject)}: ${n(s)}</span><span>${n(e.grade)}: ${n(l)}</span><span>${n(e.time)}: ${n(c)}</span>${h ? `<span>${n(e.model)}: ${n(p)}</span>` : ""}</div><div class="student-meta"><span>${n(e.date)}: ${n(g)}</span></div></header><main>${x.length ? x.map((d) => `<article class="answer-item ${d.type}"><div class="item-prompt"><b>${n(d.number)}.</b> ${n(d.text)}</div>${d.type === "mcq" ? `<div class="answer-choices">${d.choices.map((f) => `<span class="choice-bubble"><i></i>${n(f)}</span>`).join("")}</div>` : d.type === "tf" ? `<div class="answer-choices tf-choices"><span class="choice-bubble"><i></i>${n(e.true)}</span><span class="choice-bubble"><i></i>${n(e.false)}</span></div>` : `<div class="writing-lines"><i></i><i></i><i></i></div>`}</article>`).join("") : `<p class="empty-note">${n(e.empty)}</p>`}</main><footer>${n(e.page)} ${m + 1} / ${r.length}</footer></section>`).join("");
   const y = window.open("", "_blank");
   if (!y) {
     alert(t ? "\u0698\u06A4\u06D5\u06A9\u0631\u0646\u0627 \u067E\u06D5\u0646\u062C\u06D5\u0631\u06CE \u0686\u0627\u067E\u06CE \u0695\u06CE\u067E\u06CE\u062F\u0627\u0646 \u0646\u06D5\u0647\u0627\u062A\u06D5 \u062F\u0627\u0646." : "\u0627\u0633\u0645\u062D \u0628\u0641\u062A\u062D \u0646\u0627\u0641\u0630\u0629 \u0627\u0644\u0637\u0628\u0627\u0639\u0629 \u062B\u0645 \u0623\u0639\u062F \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629.");
@@ -14843,9 +14947,9 @@ async function bulkReadXlsx(t) {
   const n = new DataView(t);
   const a = new TextDecoder();
   let o = -1;
-  for (let d = t.byteLength - 22; d >= Math.max(0, t.byteLength - 65558); d--) {
-    if (n.getUint32(d, true) === 101010256) {
-      o = d;
+  for (let m = t.byteLength - 22; m >= Math.max(0, t.byteLength - 65558); m--) {
+    if (n.getUint32(m, true) === 101010256) {
+      o = m;
       break;
     }
   }
@@ -14853,90 +14957,90 @@ async function bulkReadXlsx(t) {
   const r = n.getUint16(o + 10, true);
   let i = n.getUint32(o + 16, true);
   const s = {};
-  for (let d = 0; d < r; d++) {
+  for (let m = 0; m < r; m++) {
     if (n.getUint32(i, true) !== 33639248) break;
-    const m = n.getUint16(i + 10, true);
+    const d = n.getUint16(i + 10, true);
     const f = n.getUint32(i + 20, true);
     const E = n.getUint16(i + 28, true);
     const S = n.getUint16(i + 30, true);
     const v = n.getUint16(i + 32, true);
     const w = n.getUint32(i + 42, true);
     const q = a.decode(new Uint8Array(t, i + 46, E));
-    s[q] = { method: m, compSize: f, localOff: w };
+    s[q] = { method: d, compSize: f, localOff: w };
     i += 46 + E + S + v;
   }
-  async function l(d) {
-    const m = s[d];
-    if (!m) return null;
-    const f = m.localOff;
+  async function l(m) {
+    const d = s[m];
+    if (!d) return null;
+    const f = d.localOff;
     const E = n.getUint16(f + 26, true);
     const S = n.getUint16(f + 28, true);
     const v = f + 30 + E + S;
-    const w = e.slice(v, v + m.compSize);
-    if (m.method === 0) return w;
-    if (m.method === 8) {
+    const w = e.slice(v, v + d.compSize);
+    if (d.method === 0) return w;
+    if (d.method === 8) {
       const q = new Blob([w]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
       return new Uint8Array(await new Response(q).arrayBuffer());
     }
     throw new Error("zip-method");
   }
-  async function c(d) {
-    const m = await l(d);
-    return m ? a.decode(m) : null;
+  async function c(m) {
+    const d = await l(m);
+    return d ? a.decode(d) : null;
   }
-  let h = "xl/worksheets/sheet1.xml";
+  let g = "xl/worksheets/sheet1.xml";
   try {
-    const d = await c("xl/workbook.xml");
-    const m = await c("xl/_rels/workbook.xml.rels");
-    if (d && m) {
+    const m = await c("xl/workbook.xml");
+    const d = await c("xl/_rels/workbook.xml.rels");
+    if (m && d) {
       const f = new DOMParser();
-      const E = f.parseFromString(d, "text/xml");
+      const E = f.parseFromString(m, "text/xml");
       const S = E.querySelector("sheet");
       const v = S && S.getAttribute("r:id");
-      const w = f.parseFromString(m, "text/xml");
-      const q = v && [...w.querySelectorAll("Relationship")].find((B) => B.getAttribute("Id") === v);
-      const I = q && q.getAttribute("Target");
-      if (I) h = I.charAt(0) === "/" ? I.slice(1) : "xl/" + I;
+      const w = f.parseFromString(d, "text/xml");
+      const q = v && [...w.querySelectorAll("Relationship")].find((I) => I.getAttribute("Id") === v);
+      const B = q && q.getAttribute("Target");
+      if (B) g = B.charAt(0) === "/" ? B.slice(1) : "xl/" + B;
     }
-  } catch (d) {
+  } catch (m) {
   }
   const p = await c("xl/sharedStrings.xml");
-  const b = await c(h);
+  const b = await c(g);
   if (!b) throw new Error("sheet");
-  const g = new DOMParser();
+  const h = new DOMParser();
   const u = [];
   if (p) {
-    const d = g.parseFromString(p, "text/xml");
-    d.querySelectorAll("si").forEach((m) => {
+    const m = h.parseFromString(p, "text/xml");
+    m.querySelectorAll("si").forEach((d) => {
       let f = "";
-      m.querySelectorAll("t").forEach((E) => {
+      d.querySelectorAll("t").forEach((E) => {
         f += E.textContent;
       });
       u.push(f);
     });
   }
-  const y = g.parseFromString(b, "text/xml");
+  const y = h.parseFromString(b, "text/xml");
   const x = [];
-  y.querySelectorAll("row").forEach((d) => {
-    const m = [];
-    d.querySelectorAll("c").forEach((E) => {
+  y.querySelectorAll("row").forEach((m) => {
+    const d = [];
+    m.querySelectorAll("c").forEach((E) => {
       const S = E.getAttribute("r") || "";
       const v = bulkColIndex(S.replace(/[0-9]/g, ""));
       const w = E.getAttribute("t");
       let q = "";
       if (w === "s") {
-        const I = E.querySelector("v");
-        q = I ? u[parseInt(I.textContent, 10)] || "" : "";
+        const B = E.querySelector("v");
+        q = B ? u[parseInt(B.textContent, 10)] || "" : "";
       } else if (w === "inlineStr") {
-        const I = E.querySelector("is");
-        q = I ? I.textContent : "";
+        const B = E.querySelector("is");
+        q = B ? B.textContent : "";
       } else {
-        const I = E.querySelector("v");
-        q = I ? I.textContent : "";
+        const B = E.querySelector("v");
+        q = B ? B.textContent : "";
       }
-      m[v] = q;
+      d[v] = q;
     });
-    const f = m.map((E) => (E == null ? "" : String(E)).trim());
+    const f = d.map((E) => (E == null ? "" : String(E)).trim());
     while (f.length && f[f.length - 1] === "") f.pop();
     if (f.some((E) => E !== "")) x.push(f);
   });
@@ -14953,13 +15057,13 @@ function bulkParseCsv(t) {
     if (!i.trim()) continue;
     const s = [];
     let l = "", c = false;
-    for (let h = 0; h < i.length; h++) {
-      const p = i[h];
+    for (let g = 0; g < i.length; g++) {
+      const p = i[g];
       if (c) {
         if (p === '"') {
-          if (i[h + 1] === '"') {
+          if (i[g + 1] === '"') {
             l += '"';
-            h++;
+            g++;
           } else c = false;
         } else l += p;
       } else if (p === '"') c = true;
@@ -14969,7 +15073,7 @@ function bulkParseCsv(t) {
       } else l += p;
     }
     s.push(l.trim());
-    if (s.some((h) => h !== "")) r.push(s);
+    if (s.some((g) => g !== "")) r.push(s);
   }
   return r;
 }
@@ -15133,13 +15237,13 @@ function bulkPrint() {
   const r = [...document.querySelectorAll('link[rel="stylesheet"]')].map((l) => l.outerHTML).join("\n");
   const i = currentLang === "en" ? "ltr" : "rtl";
   const s = t.map((l, c) => {
-    const h = n.cloneNode(true);
-    h.querySelectorAll(".action-btns").forEach((b) => b.remove());
-    stripTableResizeGrips(h);
-    bulkFillStudentPaper(h, l);
+    const g = n.cloneNode(true);
+    g.querySelectorAll(".action-btns").forEach((b) => b.remove());
+    stripTableResizeGrips(g);
+    bulkFillStudentPaper(g, l);
     const p = document.createElement("div");
     if (c < t.length - 1) p.setAttribute("style", "break-after:page;page-break-after:always;");
-    p.appendChild(h);
+    p.appendChild(g);
     return p.outerHTML;
   }).join("");
   a.document.open();
@@ -15171,8 +15275,8 @@ function setupQuestionDragAndDrop() {
   let o = null;
   let r = false;
   const i = () => {
-    t.querySelectorAll(".is-dragging, .drop-before, .drop-after, .image-drop-target").forEach((d) => {
-      d.classList.remove("is-dragging", "drop-before", "drop-after", "image-drop-target");
+    t.querySelectorAll(".is-dragging, .drop-before, .drop-after, .image-drop-target").forEach((m) => {
+      m.classList.remove("is-dragging", "drop-before", "drop-after", "image-drop-target");
     });
     e = null;
   };
@@ -15191,14 +15295,14 @@ function setupQuestionDragAndDrop() {
     o = null;
     s.hidden = true;
   };
-  const h = () => {
+  const g = () => {
     if (!a?.isConnected) {
       c();
       return;
     }
-    const d = document.getElementById("questionModalOverlay");
-    const m = document.getElementById("drawModal");
-    if (d && getComputedStyle(d).display !== "none" || m && getComputedStyle(m).display !== "none") {
+    const m = document.getElementById("questionModalOverlay");
+    const d = document.getElementById("drawModal");
+    if (m && getComputedStyle(m).display !== "none" || d && getComputedStyle(d).display !== "none") {
       s.hidden = true;
       return;
     }
@@ -15218,25 +15322,25 @@ function setupQuestionDragAndDrop() {
     l.setAttribute("aria-valuemin", "48");
     l.setAttribute("aria-valuemax", String(Math.round((a.closest(".paper-page")?.clientWidth || a.parentElement.clientWidth || 800) * 0.9)));
   };
-  const p = (d, m) => {
-    const f = d.closest(".paper-page");
-    const E = f?.clientWidth || d.parentElement?.clientWidth || 800;
-    const S = Math.round(Math.max(48, Math.min(E * 0.9, m)));
-    d.style.setProperty("width", `${S}px`, "important");
-    d.style.maxWidth = "100%";
-    d.style.height = "auto";
-    d.dataset.previewWidth = String(S);
-    d.dataset.printWidth = String(S);
-    h();
+  const p = (m, d) => {
+    const f = m.closest(".paper-page");
+    const E = f?.clientWidth || m.parentElement?.clientWidth || 800;
+    const S = Math.round(Math.max(48, Math.min(E * 0.9, d)));
+    m.style.setProperty("width", `${S}px`, "important");
+    m.style.maxWidth = "100%";
+    m.style.height = "auto";
+    m.dataset.previewWidth = String(S);
+    m.dataset.printWidth = String(S);
+    g();
   };
-  const b = (d) => {
+  const b = (m) => {
     a?.classList.remove("image-resize-selected");
-    a = d;
+    a = m;
     a.classList.add("image-resize-selected");
-    h();
+    g();
   };
-  const g = (d, m) => {
-    const f = document.elementFromPoint(d, m);
+  const h = (m, d) => {
+    const f = document.elementFromPoint(m, d);
     const E = f instanceof Element ? f.closest(".question-body") : null;
     if (!E || !t.contains(E) || E.closest(".question-item")?.dataset.questionType === "image") return null;
     return E;
@@ -15244,176 +15348,176 @@ function setupQuestionDragAndDrop() {
   const u = () => {
     n?.image.classList.remove("image-pointer-dragging");
     n?.preview?.remove();
-    t.querySelectorAll(".image-drop-target").forEach((d) => d.classList.remove("image-drop-target"));
+    t.querySelectorAll(".image-drop-target").forEach((m) => m.classList.remove("image-drop-target"));
     n = null;
   };
   t.querySelectorAll(".question-item").forEach(prepareQuestionImages);
-  t.addEventListener("pointerdown", (d) => {
-    const m = d.target instanceof Element ? d.target : null;
-    const f = m?.closest("img.question-img");
-    if (!f || d.button !== 0 || f.closest(".iq-side")) return;
-    d.preventDefault();
+  t.addEventListener("pointerdown", (m) => {
+    const d = m.target instanceof Element ? m.target : null;
+    const f = d?.closest("img.question-img");
+    if (!f || m.button !== 0 || f.closest(".iq-side")) return;
+    m.preventDefault();
     b(f);
     n = {
       image: f,
-      pointerId: d.pointerId,
-      startX: d.clientX,
-      startY: d.clientY,
+      pointerId: m.pointerId,
+      startX: m.clientX,
+      startY: m.clientY,
       startWidth: parseFloat(getComputedStyle(f).width) || f.offsetWidth,
       dragging: false,
       preview: null
     };
   });
-  window.addEventListener("pointermove", (d) => {
-    const m = n;
-    if (!m || d.pointerId !== m.pointerId) return;
-    const f = d.clientX - m.startX;
-    const E = d.clientY - m.startY;
-    if (!m.dragging && Math.hypot(f, E) < 6) return;
-    d.preventDefault();
-    if (!m.dragging) {
-      m.dragging = true;
-      m.image.classList.add("image-pointer-dragging");
-      m.preview = m.image.cloneNode(false);
-      m.preview.id = "questionImageDragPreview";
-      m.preview.style.cssFloat = "none";
-      m.preview.style.position = "fixed";
-      m.preview.style.width = `${m.image.getBoundingClientRect().width}px`;
-      m.preview.style.height = "auto";
-      m.preview.style.maxWidth = "none";
-      m.preview.style.maxHeight = "none";
-      m.preview.style.margin = "0";
-      m.preview.style.transform = "translate(-50%, -50%)";
-      document.body.appendChild(m.preview);
+  window.addEventListener("pointermove", (m) => {
+    const d = n;
+    if (!d || m.pointerId !== d.pointerId) return;
+    const f = m.clientX - d.startX;
+    const E = m.clientY - d.startY;
+    if (!d.dragging && Math.hypot(f, E) < 6) return;
+    m.preventDefault();
+    if (!d.dragging) {
+      d.dragging = true;
+      d.image.classList.add("image-pointer-dragging");
+      d.preview = d.image.cloneNode(false);
+      d.preview.id = "questionImageDragPreview";
+      d.preview.style.cssFloat = "none";
+      d.preview.style.position = "fixed";
+      d.preview.style.width = `${d.image.getBoundingClientRect().width}px`;
+      d.preview.style.height = "auto";
+      d.preview.style.maxWidth = "none";
+      d.preview.style.maxHeight = "none";
+      d.preview.style.margin = "0";
+      d.preview.style.transform = "translate(-50%, -50%)";
+      document.body.appendChild(d.preview);
     }
-    m.preview.style.left = `${d.clientX}px`;
-    m.preview.style.top = `${d.clientY}px`;
+    d.preview.style.left = `${m.clientX}px`;
+    d.preview.style.top = `${m.clientY}px`;
     t.querySelectorAll(".image-drop-target").forEach((S) => S.classList.remove("image-drop-target"));
-    g(d.clientX, d.clientY)?.classList.add("image-drop-target");
+    h(m.clientX, m.clientY)?.classList.add("image-drop-target");
   });
-  const y = (d) => {
-    const m = n;
-    if (!m || d.pointerId !== m.pointerId) return;
-    if (m.dragging) {
+  const y = (m) => {
+    const d = n;
+    if (!d || m.pointerId !== d.pointerId) return;
+    if (d.dragging) {
       r = true;
       window.setTimeout(() => {
         r = false;
       }, 0);
-      const f = g(d.clientX, d.clientY);
+      const f = h(m.clientX, m.clientY);
       if (f) {
         const E = f.getBoundingClientRect();
-        const S = d.clientX < E.left + E.width / 2 ? "left" : "right";
-        f.insertBefore(m.image, f.firstChild);
-        m.image.style.width = `${Math.round(m.startWidth)}px`;
-        m.image.style.cssFloat = S;
-        m.image.style.maxWidth = "100%";
-        m.image.style.maxHeight = "none";
-        m.image.style.height = "auto";
-        m.image.style.margin = S === "left" ? "6px 12px 8px 0" : "6px 0 8px 12px";
+        const S = m.clientX < E.left + E.width / 2 ? "left" : "right";
+        f.insertBefore(d.image, f.firstChild);
+        d.image.style.width = `${Math.round(d.startWidth)}px`;
+        d.image.style.cssFloat = S;
+        d.image.style.maxWidth = "100%";
+        d.image.style.maxHeight = "none";
+        d.image.style.height = "auto";
+        d.image.style.margin = S === "left" ? "6px 12px 8px 0" : "6px 0 8px 12px";
         recalculate();
         saveData();
       }
     }
     u();
-    h();
+    g();
   };
   window.addEventListener("pointerup", y);
   window.addEventListener("pointercancel", u);
-  t.addEventListener("click", (d) => {
+  t.addEventListener("click", (m) => {
     if (r) {
       r = false;
-      d.stopPropagation();
+      m.stopPropagation();
       return;
     }
-    const m = d.target instanceof Element ? d.target : null;
-    const f = m?.closest("img.question-img");
+    const d = m.target instanceof Element ? m.target : null;
+    const f = d?.closest("img.question-img");
     if (f) {
       b(f);
-    } else if (!m?.closest("#questionImageResizeOverlay")) {
+    } else if (!d?.closest("#questionImageResizeOverlay")) {
       c();
     }
   });
-  document.addEventListener("click", (d) => {
-    const m = d.target instanceof Element ? d.target : null;
-    if (m?.closest("img.question-img, #questionImageResizeOverlay")) return;
+  document.addEventListener("click", (m) => {
+    const d = m.target instanceof Element ? m.target : null;
+    if (d?.closest("img.question-img, #questionImageResizeOverlay")) return;
     c();
   });
-  l.addEventListener("pointerdown", (d) => {
+  l.addEventListener("pointerdown", (m) => {
     if (!a) return;
-    d.preventDefault();
-    d.stopPropagation();
-    const m = a.getBoundingClientRect();
+    m.preventDefault();
+    m.stopPropagation();
+    const d = a.getBoundingClientRect();
     o = {
       image: a,
-      pointerId: d.pointerId,
-      startX: d.clientX,
-      startY: d.clientY,
+      pointerId: m.pointerId,
+      startX: m.clientX,
+      startY: m.clientY,
       startWidth: parseFloat(getComputedStyle(a).width) || a.offsetWidth,
-      scale: m.width / (a.offsetWidth || m.width),
+      scale: d.width / (a.offsetWidth || d.width),
       changed: false
     };
-    if (d.isTrusted && l.setPointerCapture) l.setPointerCapture(d.pointerId);
+    if (m.isTrusted && l.setPointerCapture) l.setPointerCapture(m.pointerId);
   });
-  window.addEventListener("pointermove", (d) => {
-    if (!o || d.pointerId !== o.pointerId) return;
-    d.preventDefault();
-    const m = d.clientX - o.startX;
-    const f = d.clientY - o.startY;
-    const E = Math.abs(m) > Math.abs(f) ? m : f;
+  window.addEventListener("pointermove", (m) => {
+    if (!o || m.pointerId !== o.pointerId) return;
+    m.preventDefault();
+    const d = m.clientX - o.startX;
+    const f = m.clientY - o.startY;
+    const E = Math.abs(d) > Math.abs(f) ? d : f;
     const S = o.startWidth + E / (o.scale || 1);
     p(o.image, S);
     o.changed = true;
   });
-  const x = (d) => {
-    if (!o || d.pointerId !== o.pointerId) return;
-    const m = o.changed;
+  const x = (m) => {
+    if (!o || m.pointerId !== o.pointerId) return;
+    const d = o.changed;
     o = null;
-    if (m) saveData();
-    h();
+    if (d) saveData();
+    g();
   };
   window.addEventListener("pointerup", x);
   window.addEventListener("pointercancel", x);
-  l.addEventListener("keydown", (d) => {
+  l.addEventListener("keydown", (m) => {
     if (!a) return;
-    const m = d.shiftKey ? 24 : 10;
-    const f = ["ArrowRight", "ArrowUp"].includes(d.key) ? 1 : ["ArrowLeft", "ArrowDown"].includes(d.key) ? -1 : 0;
+    const d = m.shiftKey ? 24 : 10;
+    const f = ["ArrowRight", "ArrowUp"].includes(m.key) ? 1 : ["ArrowLeft", "ArrowDown"].includes(m.key) ? -1 : 0;
     if (!f) return;
-    d.preventDefault();
-    p(a, (parseFloat(getComputedStyle(a).width) || a.offsetWidth) + f * m);
+    m.preventDefault();
+    p(a, (parseFloat(getComputedStyle(a).width) || a.offsetWidth) + f * d);
     saveData();
   });
-  window.addEventListener("resize", h);
-  document.addEventListener("scroll", h, true);
-  t.addEventListener("dragstart", (d) => {
-    const m = d.target instanceof Element ? d.target : null;
+  window.addEventListener("resize", g);
+  document.addEventListener("scroll", g, true);
+  t.addEventListener("dragstart", (m) => {
+    const d = m.target instanceof Element ? m.target : null;
     e = null;
-    const f = m?.closest(".question-drag-handle");
+    const f = d?.closest(".question-drag-handle");
     if (f) {
       e = f.closest(".question-item");
       if (!e) return;
-      d.dataTransfer.effectAllowed = "move";
-      d.dataTransfer.setData("text/plain", "question");
+      m.dataTransfer.effectAllowed = "move";
+      m.dataTransfer.setData("text/plain", "question");
       e.classList.add("is-dragging");
       return;
     }
   });
-  t.addEventListener("dragover", (d) => {
-    const m = d.target instanceof Element ? d.target : null;
+  t.addEventListener("dragover", (m) => {
+    const d = m.target instanceof Element ? m.target : null;
     if (e) {
-      const f = m?.closest(".question-item");
+      const f = d?.closest(".question-item");
       if (!f || f === e) return;
-      d.preventDefault();
+      m.preventDefault();
       t.querySelectorAll(".drop-before, .drop-after").forEach((S) => S.classList.remove("drop-before", "drop-after"));
       const E = f.getBoundingClientRect();
-      f.classList.add(d.clientY < E.top + E.height / 2 ? "drop-before" : "drop-after");
+      f.classList.add(m.clientY < E.top + E.height / 2 ? "drop-before" : "drop-after");
     }
   });
-  t.addEventListener("drop", (d) => {
-    const m = d.target instanceof Element ? d.target : null;
+  t.addEventListener("drop", (m) => {
+    const d = m.target instanceof Element ? m.target : null;
     if (e) {
-      const f = m?.closest(".question-item");
+      const f = d?.closest(".question-item");
       if (!f || f === e) return;
-      d.preventDefault();
+      m.preventDefault();
       const E = [...t.children];
       const S = E.indexOf(e);
       const v = E.indexOf(f);
@@ -15502,7 +15606,7 @@ function bindDirectPaperQuestion(t) {
       ...o.querySelectorAll(".matching-paper-heading, .matching-item-label, .matching-paper-item > span:last-child"),
       ...o.querySelectorAll(".exam-table-title, .exam-table th, .exam-table td:not(.exam-table-blank)")
     ];
-    l.forEach((c, h) => {
+    l.forEach((c, g) => {
       if (c.dataset.directTextEditable === "true") return;
       c.dataset.directTextEditable = "true";
       c.contentEditable = "true";
@@ -15514,10 +15618,10 @@ function bindDirectPaperQuestion(t) {
     o.querySelectorAll(".mcq-option").forEach((c) => {
       if (c.dataset.directOptionBound === "true") return;
       c.dataset.directOptionBound = "true";
-      const h = c.innerText.trim();
-      const p = h.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
+      const g = c.innerText.trim();
+      const p = g.match(new RegExp(`^\\s*${mcqOptionPattern()}\\s*[)\uFF09.]?\\s*`, "i"));
       const b = p?.[1] || "";
-      const g = b ? h.replace(p[0], "").trim() : h;
+      const h = b ? g.replace(p[0], "").trim() : g;
       const u = document.createElement("span");
       u.className = "mcq-direct-label";
       u.contentEditable = "false";
@@ -15528,27 +15632,27 @@ function bindDirectPaperQuestion(t) {
       y.spellcheck = false;
       y.setAttribute("role", "textbox");
       y.setAttribute("aria-label", currentLang === "ku" ? "\u062F\u06D5\u0642\u06CE \u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE \u062F\u06D5\u0633\u062A\u06A9\u0627\u0631\u06CC \u0628\u06A9\u06D5" : currentLang === "en" ? "Edit answer option" : "\u062A\u0639\u062F\u064A\u0644 \u0646\u0635 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631");
-      y.textContent = g;
+      y.textContent = h;
       c.replaceChildren(u, y);
       y.addEventListener("input", () => {
         const x = c.closest(".mcq-question");
-        const d = [...t.querySelectorAll(".mcq-question")].indexOf(x);
-        const m = x ? [...x.querySelectorAll(".mcq-option")].indexOf(c) : -1;
+        const m = [...t.querySelectorAll(".mcq-question")].indexOf(x);
+        const d = x ? [...x.querySelectorAll(".mcq-option")].indexOf(c) : -1;
         const f = t.querySelector(".answer-body");
-        if (f && d >= 0 && m >= 0) {
+        if (f && m >= 0 && d >= 0) {
           const E = answerBodyLines(f).join("\n");
           const S = E.match(/^(الإجابة النموذجية:|بەرسڤا منموونەیی:|Model answer:)/i);
           const v = S?.[1] || "";
           const w = v ? E.slice(v.length).replace(/^\s*\n?/, "") : E;
           const q = w.split(/\r?\n/).filter((T) => T.trim());
-          const I = getQuestionOptionLabels();
-          const B = I[m];
-          const A = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"][d] || "";
+          const B = getQuestionOptionLabels();
+          const I = B[d];
+          const A = ["\u0623", "\u0628", "\u062C", "\u062F", "\u0647\u0640", "\u0648", "\u0632", "\u062D", "\u0637", "\u064A"][m] || "";
           q.forEach((T, C) => {
-            const k = T.match(new RegExp(`^\\s*(?:${d + 1}${A ? `|${A}` : ""})\\s*[)\uFF09.]`));
-            if (!k || !new RegExp(`^\\s*${B}\\s*`).test(T.slice(k[0].length))) return;
+            const k = T.match(new RegExp(`^\\s*(?:${m + 1}${A ? `|${A}` : ""})\\s*[)\uFF09.]`));
+            if (!k || !new RegExp(`^\\s*${I}\\s*`).test(T.slice(k[0].length))) return;
             const L = T.match(/\s*\(\s*\d+(?:\.\d+)?\s*(?:درجة|نمرە)\)\s*$/);
-            q[C] = `${k[0].trim()} ${B} ${y.textContent.trim()}${L ? L[0] : ""}`;
+            q[C] = `${k[0].trim()} ${I} ${y.textContent.trim()}${L ? L[0] : ""}`;
           });
           writeAnswerBodyLines(f, v ? [v, ...q] : q);
         }
@@ -15784,31 +15888,54 @@ function editQuestion(t) {
   const r = cleanQuestionBodyHtml(t.querySelector(".question-body"));
   const i = t.dataset.questionType || (t.querySelector(".mcq-options") ? "mcq" : "");
   const s = ["fill", "essay", "define"].includes(i) ? (() => {
-    const g = [...t.querySelectorAll(".generic-sub-question-block")];
-    const u = g.length ? g.map((y) => y.querySelector(".generic-sub-question-line")) : [...t.querySelectorAll(".essay-sub-question")];
-    return u.filter(Boolean).map((y, x) => ({
+    const u = [...t.querySelectorAll(".generic-sub-question-block")];
+    const y = u.length ? u.map((x) => x.querySelector(".generic-sub-question-line")) : [...t.querySelectorAll(".essay-sub-question")];
+    return y.filter(Boolean).map((x, m) => ({
       text: (() => {
-        const d = y.querySelector(".generic-sub-question-text, .essay-sub-question-text");
+        const d = x.querySelector(".generic-sub-question-text, .essay-sub-question-text");
         if (!d) return "";
-        const m = document.createElement("div");
-        m.innerHTML = d.innerHTML;
-        m.querySelectorAll(".fill-answer").forEach((f) => f.remove());
-        m.querySelectorAll(".fill-blank-dots").forEach((f) => f.replaceWith(document.createTextNode(f.textContent)));
-        replaceVisualNodesForEditor(m);
-        return m.innerText.replace(/^\s*\d+\)\s*/, "").trim();
+        const f = document.createElement("div");
+        f.innerHTML = d.innerHTML;
+        f.querySelectorAll(".fill-answer").forEach((E) => E.remove());
+        f.querySelectorAll(".fill-blank-dots").forEach((E) => E.replaceWith(document.createTextNode(E.textContent)));
+        replaceVisualNodesForEditor(f);
+        return f.innerText.replace(/^\s*\d+\)\s*/, "").trim();
       })() || "",
-      score: y.dataset.subScore && Number(y.dataset.subScore) > 0 ? y.dataset.subScore : "",
-      lines: Number(g[x]?.querySelector(".answer-lines")?.dataset.answerLineCount || y.dataset.subLines || 0),
-      answer: y.querySelector(".fill-answer")?.textContent.trim() || ""
+      score: x.dataset.subScore && Number(x.dataset.subScore) > 0 ? x.dataset.subScore : "",
+      lines: Number(u[m]?.querySelector(".answer-lines")?.dataset.answerLineCount || x.dataset.subLines || 0),
+      answer: x.querySelector(".fill-answer")?.textContent.trim() || ""
     }));
   })() : [];
+  preservedBodySegments = null;
+  if (["fill", "essay", "define"].includes(i)) {
+    const u = document.createElement("div");
+    u.innerHTML = r;
+    if (u.querySelector(".mcq-question, .branch-header")) {
+      const y = [];
+      [...u.childNodes].forEach((x) => {
+        if (x.nodeType === 3) {
+          if (x.textContent.trim()) y.push({ kind: "html", html: escapeHtmlText(x.textContent) });
+          return;
+        }
+        if (x.nodeType !== 1) return;
+        const m = x.querySelectorAll(".generic-sub-question-line, .essay-sub-question").length;
+        const d = x.classList.contains("generic-sub-question-block") || x.classList.contains("essay-sub-question") || x.classList.contains("generic-sub-question-line");
+        if (d || m && !x.querySelector(".mcq-question, .branch-header")) {
+          y.push({ kind: "generic", count: Math.max(1, m) });
+        } else {
+          y.push({ kind: "html", html: x.outerHTML });
+        }
+      });
+      if (y.some((x) => x.kind === "html")) preservedBodySegments = y;
+    }
+  }
   let l = r;
   if (i === "mcq") {
     l = formatMCQBodyForEditor(r);
   } else if (i === "matching" || i === "table" || i === "reading" || i === "composite" || i === "enumerate") {
     l = r;
   } else if (["fill", "essay", "define"].includes(i) && s.length) {
-    l = s.map((g, u) => `${u + 1}) ${g.text}`).join("\n");
+    l = s.map((u, y) => `${y + 1}) ${u.text}`).join("\n");
   } else if (/answer-(box|lines)|sub-question-line|<svg|<img/i.test(r)) {
     l = formatStoredBodyForEditor(r);
   }
@@ -15828,8 +15955,8 @@ function editQuestion(t) {
   if (i === "reading") loadReadingBuilderFromBody(r);
   if (i === "composite") loadCompositeBuilderFromBody(r);
   if (i === "enumerate") loadEnumerateBuilderFromBody(r);
-  const h = [...t.querySelectorAll(".question-body > .answer-lines")].reduce((g, u) => g + Number(u.dataset.answerLineCount || Math.round(parseFloat(u.style.height || "0") / 28)), 0);
-  document.getElementById("answerLineCount").value = ["fill", "essay", "define"].includes(i) ? "0" : String(Math.min(30, Number(t.dataset.answerLines) || h));
+  const g = [...t.querySelectorAll(".question-body > .answer-lines")].reduce((u, y) => u + Number(y.dataset.answerLineCount || Math.round(parseFloat(y.style.height || "0") / 28)), 0);
+  document.getElementById("answerLineCount").value = ["fill", "essay", "define"].includes(i) ? "0" : String(Math.min(30, Number(t.dataset.answerLines) || g));
   const p = !!i;
   document.getElementById("mcqBuilder").style.display = ["mcq", "tf"].includes(i) ? "" : "none";
   document.getElementById("genericSubQuestionBuilder").style.display = ["fill", "essay", "define"].includes(i) ? "" : "none";
@@ -15839,25 +15966,39 @@ function editQuestion(t) {
   document.getElementById("compositeBuilder").style.display = i === "composite" ? "" : "none";
   document.getElementById("enumerateBuilder").style.display = i === "enumerate" ? "" : "none";
   document.getElementById("imageQuestionBuilder").style.display = i === "image" ? "" : "none";
+  const b = document.getElementById("preservedBodyBlocks");
+  if (preservedBodySegments) {
+    const u = document.getElementById("preservedBodyBlocksContent");
+    const y = document.createElement("div");
+    y.innerHTML = preservedBodySegments.filter((x) => x.kind === "html").map((x) => x.html).join("");
+    y.querySelectorAll("[contenteditable]").forEach((x) => x.removeAttribute("contenteditable"));
+    u.replaceChildren(y);
+    document.getElementById("preservedBodyBlocksTitle").innerText = currentLang === "ku" ? "\u0628\u06D5\u0634\u06CE\u0646 \u067E\u0627\u0631\u0627\u0633\u062A\u0646 \u0648\u06D5\u06A9 \u062E\u06C6\u06CC\u0627\u0646" : currentLang === "en" ? "Parts kept as they are" : "\u0623\u062C\u0632\u0627\u0621 \u0645\u062D\u0641\u0648\u0638\u0629 \u0643\u0645\u0627 \u0647\u064A";
+    document.getElementById("preservedBodyBlocksHint").innerText = currentLang === "ku" ? "\u0626\u06D5\u06A4 \u0628\u06D5\u0634\u06D5 \u0698 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE (\u0633\u06D5\u0631\u0646\u0627\u06A4\u06CE\u0646 \u0644\u0642\u0627\u0646 \u0648 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE\u0646 \u0647\u06D5\u06B5\u0628\u0698\u0627\u0631\u062F\u0646\u06CE) \u0648\u06D5\u06A9 \u062E\u06C6 \u062F\u0645\u06CC\u0646\u0646 \u062F\u06D5\u0645\u06CE \u062A\u06C6 \u062F\u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A \u062F\u06A9\u06D5\u06CC." : currentLang === "en" ? "These parts of the question (branch headings and multiple-choice questions) stay exactly as they are when you save." : "\u0647\u0630\u0647 \u0627\u0644\u0623\u062C\u0632\u0627\u0621 \u0645\u0646 \u0627\u0644\u0633\u0624\u0627\u0644 (\u0639\u0646\u0627\u0648\u064A\u0646 \u0627\u0644\u0641\u0631\u0648\u0639 \u0648\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0627\u062E\u062A\u064A\u0627\u0631\u0627\u062A) \u062A\u0628\u0642\u0649 \u0643\u0645\u0627 \u0647\u064A \u0639\u0646\u062F \u0627\u0644\u062D\u0641\u0638.";
+    b.style.display = "";
+  } else {
+    b.style.display = "none";
+    document.getElementById("preservedBodyBlocksContent").innerHTML = "";
+  }
   document.getElementById("qBody").style.display = p ? "none" : "";
   document.getElementById("lblQBody").style.display = p ? "none" : "";
   document.getElementById("helpQBody").style.display = p ? "none" : "";
-  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((g) => document.getElementById(g).style.display = p ? "none" : "");
+  ["lblMathToolbar", "mathToolbarTools", "lblSubQuestionsToolbar", "subQuestionTools", "lblShapesToolbar", "shapeTools"].forEach((u) => document.getElementById(u).style.display = p ? "none" : "");
   document.getElementById("qScore").readOnly = false;
   document.querySelector(".answer-line-control").style.display = ["fill", "essay", "define", "image", "reading", "composite", "enumerate"].includes(i) ? "none" : "";
   if (i === "image") renderImageQuestionBuilderFromText(l);
   if (["mcq", "tf"].includes(i)) {
     loadMCQBuilderFromText(l);
     if (i === "mcq") {
-      const g = [...c.matchAll(new RegExp(`^\\s*\\d+\\s*[)\uFF09.]\\s*${mcqOptionPattern()}`, "gim"))].map((u) => getMCQLabelIndex(u[1]));
-      g.forEach((u, y) => {
-        if (u >= 0 && mcqDraftItems[y]) mcqDraftItems[y].correctIndex = Math.min(u, mcqDraftItems[y].options.length - 1);
+      const u = [...c.matchAll(new RegExp(`^\\s*\\d+\\s*[)\uFF09.]\\s*${mcqOptionPattern()}`, "gim"))].map((y) => getMCQLabelIndex(y[1]));
+      u.forEach((y, x) => {
+        if (y >= 0 && mcqDraftItems[x]) mcqDraftItems[x].correctIndex = Math.min(y, mcqDraftItems[x].options.length - 1);
       });
       renderMCQBuilder();
     } else if (i === "tf") {
-      const g = [...c.matchAll(/^\s*\d+\s*[)）.]\s*(صح|خطأ|ڕاست|خەلەت)/gm)].map((u) => /^(خطأ|خەلەت)$/.test(u[1]) ? 1 : 0);
-      g.forEach((u, y) => {
-        if (mcqDraftItems[y]) mcqDraftItems[y].correctIndex = u;
+      const u = [...c.matchAll(/^\s*\d+\s*[)）.]\s*(صح|خطأ|ڕاست|خەلەت)/gm)].map((y) => /^(خطأ|خەلەت)$/.test(y[1]) ? 1 : 0);
+      u.forEach((y, x) => {
+        if (mcqDraftItems[x]) mcqDraftItems[x].correctIndex = y;
       });
       renderMCQBuilder();
     }
@@ -15865,22 +16006,24 @@ function editQuestion(t) {
   if (["fill", "essay", "define"].includes(i)) {
     if (s.length) {
       genericSubQuestionDraftItems = s;
-      if (h && !genericSubQuestionDraftItems.some((g) => g.lines)) genericSubQuestionDraftItems.at(-1).lines = h;
+      if (g && !genericSubQuestionDraftItems.some((u) => u.lines)) genericSubQuestionDraftItems.at(-1).lines = g;
       renderGenericSubQuestionBuilder();
     } else {
       loadGenericSubQuestionsFromText(l);
-      if (h) {
-        genericSubQuestionDraftItems.at(-1).lines = h;
+      if (g) {
+        genericSubQuestionDraftItems.at(-1).lines = g;
         renderGenericSubQuestionBuilder();
       }
     }
   }
-  document.getElementById("qAns").value = c;
+  qAnsRaw = c;
+  qAnsDisplay = ansToReadableText(c);
+  document.getElementById("qAns").value = qAnsDisplay;
   document.getElementById("questionDifficulty").value = t.dataset.difficulty || "medium";
   document.getElementById("questionUnit").value = t.dataset.unit || "";
-  const b = document.getElementById("addBtn");
-  b.innerText = currentLang === "ku" ? "\u{1F4BE} \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646\u0627 \u062F\u06D5\u0633\u062A\u06A9\u0627\u0631\u06CC\u06CC\u0627\u0646" : "\u{1F4BE} \u062D\u0641\u0638 \u0627\u0644\u062A\u0639\u062F\u064A\u0644\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0633\u0624\u0627\u0644";
-  b.style.background = "#0284c7";
+  const h = document.getElementById("addBtn");
+  h.innerText = currentLang === "ku" ? "\u{1F4BE} \u067E\u0627\u0634\u06D5\u06A9\u06D5\u0648\u062A\u06A9\u0631\u0646\u0627 \u062F\u06D5\u0633\u062A\u06A9\u0627\u0631\u06CC\u06CC\u0627\u0646" : "\u{1F4BE} \u062D\u0641\u0638 \u0627\u0644\u062A\u0639\u062F\u064A\u0644\u0627\u062A \u0639\u0644\u0649 \u0627\u0644\u0633\u0624\u0627\u0644";
+  h.style.background = "#0284c7";
   document.querySelector(".editor-sidebar").scrollTop = 0;
   openQuestionDialog(true);
 }
@@ -15896,8 +16039,8 @@ function saveData() {
     const s = parseScoreValue(i);
     const l = cleanQuestionBodyHtml(n.querySelector(".question-body"));
     const c = n.querySelector(".answer-body");
-    const h = c ? c.innerText.replace(/^(الإجابة النموذجية:\n|بەرسڤا منموونەیی:\n)/, "") : "";
-    e.push({ title: o, score: s, body: l, ans: h, isAuto: r, questionType: n.dataset.questionType || "", difficulty: n.dataset.difficulty || "medium", unit: n.dataset.unit || "", modelOrders: n.dataset.modelOrders || "", matchingModelOrders: n.dataset.matchingModelOrders || "", mcqModelOrders: n.dataset.mcqModelOrders || "", tableLayout: n.dataset.tableLayout || "stacked", tablePassage: (n.dataset.questionType === "table" ? extractTablePassageFromBody(l) : "") || n.dataset.tablePassage || "", tableSplit: readTableSplit(n) });
+    const g = c ? c.innerText.replace(/^(الإجابة النموذجية:\n|بەرسڤا منموونەیی:\n)/, "") : "";
+    e.push({ title: o, score: s, body: l, ans: g, isAuto: r, questionType: n.dataset.questionType || "", difficulty: n.dataset.difficulty || "medium", unit: n.dataset.unit || "", modelOrders: n.dataset.modelOrders || "", matchingModelOrders: n.dataset.matchingModelOrders || "", mcqModelOrders: n.dataset.mcqModelOrders || "", tableLayout: n.dataset.tableLayout || "stacked", tablePassage: (n.dataset.questionType === "table" ? extractTablePassageFromBody(l) : "") || n.dataset.tablePassage || "", tableSplit: readTableSplit(n) });
   });
   saveAppSetting("examQuestions", JSON.stringify(e));
 }
@@ -15971,7 +16114,7 @@ function exportExamToWord() {
             .paper-page .grade-table.end-grade-table th,.paper-page .grade-table.end-grade-table td{font-size:9pt!important}
             .question-title{font-weight:bold;border:1px solid #888;padding:7px;margin-bottom:5px}.question-body{line-height:var(--exam-line-spacing,1.6);padding:5px 9px}.sub-question-line{margin:5px 0;page-break-inside:avoid}.matching-paper{display:flex;gap:12px;margin:8px 0;direction:rtl}.matching-paper-column{width:50%;border:1px solid #8796a0}.matching-paper-heading{background:#edf3f8;padding:5px;text-align:center;font-weight:bold;border-bottom:1px solid #8796a0}.matching-paper-list{list-style:none;margin:0;padding:3px 8px}.matching-paper-item{display:flex;gap:7px;min-height:25px;padding:4px 2px;border-bottom:1px dotted #aaa;line-height:1.5}.matching-item-label{min-width:25px;font-weight:bold}.answer-lines{background-image:radial-gradient(circle at 50% 27px,#777 1px,transparent 1.5px);background-size:8px 28px}
             .mcq-question{margin:7px 0 11px;page-break-inside:avoid}.mcq-options{display:block;margin:3px 0;white-space:normal}.mcq-option{display:inline-block;width:22%;min-height:0;border:0;padding:3px 6px;margin:2px 1.5%;box-sizing:border-box;vertical-align:top}
-            .answer-body{display:none;border:1px solid #888;padding:7px;margin-top:6px;white-space:pre-line}.exam-table{width:100%;border-collapse:collapse;margin:8px 0}.exam-table th,.exam-table td{border:1px solid #555;padding:6px;text-align:center}.exam-table-title{text-align:center;font-weight:bold;margin:8px 0 4px}.exam-table-answer{display:${e ? "inline" : "none"};color:#0369a1;font-weight:bold}.model-answer-inline,.tf-answer,.matching-answer{display:none}body.show-answers .model-answer-inline{display:block;color:#0369a1!important;font-weight:700}body.show-answers .tf-answer,body.show-answers .matching-answer{display:inline;color:#0369a1!important;font-weight:700}body.show-answers .mcq-option.mcq-correct{color:#0369a1!important;font-weight:700}.teacher-signature-row{display:flex;justify-content:space-between;flex-wrap:wrap;margin:16px 4px 8px;padding-top:7px;border-top:1px solid #999}.committee-signature-block{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;flex-basis:100%}.committee-signature-entry{display:flex;justify-content:space-between;gap:6px}.footer-text{border-top:1px solid #555;padding-top:8px;text-align:center}
+            .answer-body{display:none;border:1px solid #888;padding:7px;margin-top:6px;white-space:pre-line}.exam-table{width:100%;border-collapse:collapse;margin:8px 0}.exam-table th,.exam-table td{border:1px solid #555;padding:6px;text-align:center}.exam-table-title{text-align:center;font-weight:bold;margin:8px 0 4px}.exam-table-answer{display:${e ? "inline" : "none"};color:#0369a1;font-weight:bold}.model-answer-inline,.tf-answer,.matching-answer{display:none}body.show-answers .model-answer-inline{display:block;color:#0369a1!important;font-weight:700}body.show-answers .tf-answer,body.show-answers .matching-answer{display:inline;color:#0369a1!important;font-weight:700}body.show-answers .mcq-option.mcq-correct{color:#0369a1!important;font-weight:700}body.show-answers .mcq-option.mcq-correct *,body.show-answers .model-answer-inline *,body.show-answers .reading-short-answer *,body.show-answers .reading-fill-answer *,body.show-answers .fill-answer *,body.show-answers .enumerate-answer *,body.show-answers .exam-table-answer *{color:#0369a1!important}.teacher-signature-row{display:flex;justify-content:space-between;flex-wrap:wrap;margin:16px 4px 8px;padding-top:7px;border-top:1px solid #999}.committee-signature-block{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;flex-basis:100%}.committee-signature-entry{display:flex;justify-content:space-between;gap:6px}.footer-text{border-top:1px solid #555;padding-top:8px;text-align:center}
             img{max-width:100%;height:auto}.svg-shape{max-width:140px}.questions-container{width:100%}
         </style></head><body class="${e ? "show-answers" : ""}">${t.outerHTML}</body></html>`;
   downloadExport(new Blob(["\uFEFF", o], { type: "application/msword;charset=utf-8" }), exportFileName("doc"));
@@ -15987,29 +16130,29 @@ function exportExamToExcel() {
   const s = document.body.classList.contains("show-answers");
   const l = document.getElementById("examTitleType").innerText || r.exam;
   const c = ["daily", "semester"].includes(document.getElementById("examKindInput").value);
-  const h = c ? [[r.classLabel, "................", "", "", "", ""]] : [
+  const g = c ? [[r.classLabel, "................", "", "", "", ""]] : [
     [r.school, document.getElementById("schoolInput").value, r.subject, document.getElementById("subjectInput").value, r.grade, document.getElementById("gradeInput").value],
     [r.academicYear, document.getElementById("academicYearInput").value, "", "", "", ""],
     document.getElementById("showModelInput").checked ? [r.time, document.getElementById("timeInput").value, r.model, document.getElementById("modelInput").value, "", ""] : [r.time, document.getElementById("timeInput").value, "", "", "", ""],
     [r.classLabel, "................", "", "", "", ""],
     [r.date, document.getElementById("dispExamDate").innerText, "", "", "", ""]
   ];
-  const p = h.map((w) => `<tr>${w.map((q, I) => `<td class="${I % 2 === 0 ? "meta-label" : "meta-value"}">${e(q)}</td>`).join("")}</tr>`).join("");
+  const p = g.map((w) => `<tr>${w.map((q, B) => `<td class="${B % 2 === 0 ? "meta-label" : "meta-value"}">${e(q)}</td>`).join("")}</tr>`).join("");
   const b = i.map((w, q) => {
-    const I = w.querySelector(".question-title span:first-child")?.innerText || `${r.question} ${q + 1}`;
-    const B = w.querySelector(".question-title span:last-child")?.innerText || "";
+    const B = w.querySelector(".question-title span:first-child")?.innerText || `${r.question} ${q + 1}`;
+    const I = w.querySelector(".question-title span:last-child")?.innerText || "";
     const A = w.querySelector(".question-body");
     const T = A?.innerText || "";
     const C = [...A?.querySelectorAll(".answer-lines") || []].reduce((L, $) => L + Math.round(parseFloat($.style.height || "0") / 28), 0);
     const k = C ? '<div class="answer-lines" style="height:' + C * 28 + 'px"></div>' : "";
-    return `<tr class="question-title-row"><th colspan="5">${e(I)}</th><th>${e(B)}</th></tr><tr><td class="question-content" colspan="6">${e(T)}${k}</td></tr>`;
+    return `<tr class="question-title-row"><th colspan="5">${e(B)}</th><th>${e(I)}</th></tr><tr><td class="question-content" colspan="6">${e(T)}${k}</td></tr>`;
   }).join("");
-  const g = `<tr class="student-fold-row"><td colspan="6"><b>${t(r.student)}:</b> ______________________________ <small>${t(r.foldNote)}</small></td></tr>`;
+  const h = `<tr class="student-fold-row"><td colspan="6"><b>${t(r.student)}:</b> ______________________________ <small>${t(r.foldNote)}</small></td></tr>`;
   const u = Number(normalizeDigitsToLatin(document.getElementById("totalScoreDisp").innerText).replace(/[^0-9.]/g, "")) || 0;
   const y = !c && document.getElementById("showExamNumberInput").checked && u >= 20;
   const x = y ? `<tr class="student-row"><td class="meta-label" colspan="2">${t(r.examNo)}</td><td colspan="4"></td></tr>` : "";
-  const d = document.getElementById("teacherInput").value.trim();
-  const m = d ? `<tr><td class="meta-label" colspan="2">${t(r.teacher)}</td><td colspan="2">${e(d)}</td><td class="meta-label">${t(r.sign)}</td><td></td></tr>` : "";
+  const m = document.getElementById("teacherInput").value.trim();
+  const d = m ? `<tr><td class="meta-label" colspan="2">${t(r.teacher)}</td><td colspan="2">${e(m)}</td><td class="meta-label">${t(r.sign)}</td><td></td></tr>` : "";
   const f = document.getElementById("committeeInput").value.split(/\r?\n/).map((w) => w.trim()).filter(Boolean).map((w) => `<tr><td class="meta-label" colspan="2">${t(r.committee)}</td><td colspan="2">${e(w)}</td><td class="meta-label">${t(r.sign)}</td><td></td></tr>`).join("");
   const E = c ? "" : `<tr class="grading-header-row"><th>${t(n ? "\u0698\u0645\u0627\u0631\u0627 \u067E\u0631\u0633\u06CC\u0627\u0631\u06CE" : "\u0631\u0642\u0645 \u0627\u0644\u0633\u0624\u0627\u0644")}</th><th>${t(n ? "\u0646\u0645\u0631\u06D5 \u0628 \u0698\u0645\u0627\u0631\u06D5" : "\u0627\u0644\u062F\u0631\u062C\u0629")}</th><th colspan="2">${t(n ? "\u0646\u06A4\u06CC\u0633\u06CC\u0646" : "\u0643\u062A\u0627\u0628\u0629")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u0686\u0627\u06A4\u062F\u06CE\u0631\u06CC" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u0635\u062D\u062D")}</th><th>${t(n ? "\u0626\u06CC\u0645\u0632\u0627 \u067E\u0634\u06A9\u0646\u06D5\u0631" : "\u062A\u0648\u0642\u064A\u0639 \u0627\u0644\u0645\u062F\u0642\u0642")}</th></tr>${i.map((w, q) => `<tr class="grading-score-row"><td>${e(`${n ? "\u067E\u0631\u0633\u06CC\u0627\u0631" : "\u0627\u0644\u0633\u0624\u0627\u0644"} ${formatDigits(q + 1)}`)}</td><td></td><td colspan="2"></td><td></td><td></td></tr>`).join("")}<tr class="grading-total-row"><th>${t(n ? "\u06A9\u06C6" : "\u0627\u0644\u0645\u062C\u0645\u0648\u0639")}</th><td></td><td colspan="2"></td><td></td><td></td></tr>`;
   const S = c ? "" : `<tr><th class="exam-title" colspan="6">${e(l)}</th></tr>`;
@@ -16019,7 +16162,7 @@ function exportExamToExcel() {
             .meta-label{font-weight:bold;background:#edf2f4;width:13%}.meta-value{width:20%}.student-row td{height:30px}.student-fold-row td{height:25px;border-bottom:2px dashed #555}.student-fold-row small{font-weight:normal;font-size:7pt;margin-right:8px}
             .question-title-row th{background:#e9f0f0;text-align:right;font-weight:bold}.question-title-row th:last-child{text-align:center;width:12%}
             .question-content{line-height:${document.getElementById("examLineSpacing").value || "1.6"};height:auto}.answer-lines{background-image:radial-gradient(circle at 50% 27px,#777 1px,transparent 1.5px);background-size:8px 28px}.answer-content{background:#f2f8fa;line-height:1.6}.page-footer{text-align:center;border:0;padding-top:10px}
-        </style></head><body dir="${currentLang === "en" ? "ltr" : "rtl"}"><table>${S}${g}${p}${x}${b || `<tr><td colspan="6">${currentLang === "en" ? "No questions have been added." : n ? "\u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." : "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F."}</td></tr>`}${E}${m}${f}<tr><td class="page-footer" colspan="6">${e(document.getElementById("dispFooter").innerText || "")}</td></tr></table></body></html>`;
+        </style></head><body dir="${currentLang === "en" ? "ltr" : "rtl"}"><table>${S}${h}${p}${x}${b || `<tr><td colspan="6">${currentLang === "en" ? "No questions have been added." : n ? "\u067E\u0631\u0633\u06CC\u0627\u0631 \u0646\u06D5\u0647\u0627\u062A\u06CC\u0646\u06D5 \u0632\u06CE\u062F\u06D5\u06A9\u0631\u0646." : "\u0644\u0645 \u062A\u062A\u0645 \u0625\u0636\u0627\u0641\u0629 \u0623\u0633\u0626\u0644\u0629 \u0628\u0639\u062F."}</td></tr>`}${E}${d}${f}<tr><td class="page-footer" colspan="6">${e(document.getElementById("dispFooter").innerText || "")}</td></tr></table></body></html>`;
   downloadExport(new Blob(["\uFEFF", v], { type: "application/vnd.ms-excel;charset=utf-8" }), exportFileName("xls"));
 }
 function exportExamToFile() {
@@ -16028,13 +16171,13 @@ function exportExamToFile() {
   document.querySelectorAll(".question-item").forEach((s) => {
     const l = s.querySelector(".question-title span:first-child");
     const c = l.innerText;
-    const h = l.getAttribute("data-auto-num");
+    const g = l.getAttribute("data-auto-num");
     const p = s.querySelector(".question-title span:last-child").innerText;
     const b = normalizeDigitsToLatin(p).replace(/[^0-9]/g, "");
-    const g = cleanQuestionBodyHtml(s.querySelector(".question-body"));
+    const h = cleanQuestionBodyHtml(s.querySelector(".question-body"));
     const u = s.querySelector(".answer-body");
     const y = u ? u.innerText.replace(/^(الإجابة النموذجية:\n|بەرسڤا منموونەیی:\n)/, "") : "";
-    e.push({ title: c, score: b, body: g, ans: y, isAuto: h, questionType: s.dataset.questionType || (s.querySelector(".mcq-options") ? "mcq" : ""), difficulty: s.dataset.difficulty || "medium", unit: s.dataset.unit || "", modelOrders: s.dataset.modelOrders || "", matchingModelOrders: s.dataset.matchingModelOrders || "", mcqModelOrders: s.dataset.mcqModelOrders || "", tableLayout: s.dataset.tableLayout || "stacked", tablePassage: (s.dataset.questionType === "table" ? extractTablePassageFromBody(g) : "") || s.dataset.tablePassage || "", tableSplit: readTableSplit(s) });
+    e.push({ title: c, score: b, body: h, ans: y, isAuto: g, questionType: s.dataset.questionType || (s.querySelector(".mcq-options") ? "mcq" : ""), difficulty: s.dataset.difficulty || "medium", unit: s.dataset.unit || "", modelOrders: s.dataset.modelOrders || "", matchingModelOrders: s.dataset.matchingModelOrders || "", mcqModelOrders: s.dataset.mcqModelOrders || "", tableLayout: s.dataset.tableLayout || "stacked", tablePassage: (s.dataset.questionType === "table" ? extractTablePassageFromBody(h) : "") || s.dataset.tablePassage || "", tableSplit: readTableSplit(s) });
   });
   const n = { header: t, questions: e };
   const a = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(n, null, 2));
@@ -16058,17 +16201,17 @@ async function extractTextFromDocx(t) {
   for (let y = 0; y + 46 <= e.length; y++) {
     if (n.getUint32(y, true) !== a) continue;
     const x = n.getUint16(y + 10, true);
-    const d = n.getUint32(y + 20, true);
-    const m = n.getUint16(y + 28, true);
+    const m = n.getUint32(y + 20, true);
+    const d = n.getUint16(y + 28, true);
     const f = n.getUint16(y + 30, true);
     const E = n.getUint16(y + 32, true);
     const S = n.getUint32(y + 42, true);
-    const v = r.decode(e.subarray(y + 46, y + 46 + m));
+    const v = r.decode(e.subarray(y + 46, y + 46 + d));
     if (v === "word/document.xml") {
-      o = { method: x, compressedSize: d, localOffset: S };
+      o = { method: x, compressedSize: m, localOffset: S };
       break;
     }
-    y += 45 + m + f + E;
+    y += 45 + d + f + E;
   }
   if (!o) throw new Error("The selected file is not a readable DOCX document.");
   const i = o.localOffset;
@@ -16076,26 +16219,26 @@ async function extractTextFromDocx(t) {
   const s = n.getUint16(i + 26, true);
   const l = n.getUint16(i + 28, true);
   const c = i + 30 + s + l;
-  const h = e.slice(c, c + o.compressedSize);
+  const g = e.slice(c, c + o.compressedSize);
   let p;
-  if (o.method === 0) p = h;
+  if (o.method === 0) p = g;
   else if (o.method === 8) {
-    const y = new Blob([h]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    const y = new Blob([g]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
     p = new Uint8Array(await new Response(y).arrayBuffer());
   } else throw new Error("Unsupported Word compression format.");
   const b = new DOMParser().parseFromString(new TextDecoder("utf-8").decode(p), "application/xml");
   if (b.querySelector("parsererror")) throw new Error("Could not read the text in this Word document.");
-  const g = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-  const u = [...b.getElementsByTagNameNS(g, "p")].map((y) => {
+  const h = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+  const u = [...b.getElementsByTagNameNS(h, "p")].map((y) => {
     let x = "";
-    const d = (m) => [...m.childNodes].forEach((f) => {
+    const m = (d) => [...d.childNodes].forEach((f) => {
       if (f.nodeType !== Node.ELEMENT_NODE) return;
-      if (f.namespaceURI === g && f.localName === "t") x += f.textContent;
-      else if (f.namespaceURI === g && f.localName === "tab") x += " ";
-      else if (f.namespaceURI === g && (f.localName === "br" || f.localName === "cr")) x += "\n";
-      else d(f);
+      if (f.namespaceURI === h && f.localName === "t") x += f.textContent;
+      else if (f.namespaceURI === h && f.localName === "tab") x += " ";
+      else if (f.namespaceURI === h && (f.localName === "br" || f.localName === "cr")) x += "\n";
+      else m(f);
     });
-    d(y);
+    m(y);
     return x.replace(/[\t ]+/g, " ").trim();
   }).filter(Boolean).slice(0, 2e3);
   if (!u.length) throw new Error("No question text was found in the Word document.");
