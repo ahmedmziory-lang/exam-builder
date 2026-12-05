@@ -13944,11 +13944,25 @@ function formatDigits(t) {
 function applyDigitStyle() {
   const t = document.querySelector(".paper-page");
   if (!t) return;
-  const e = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
-  let n;
-  while (n = e.nextNode()) {
-    if (n.parentElement?.closest("script,style")) continue;
-    n.nodeValue = formatDigits(n.nodeValue);
+  const e = window.getSelection();
+  const n = e && e.rangeCount && t.contains(e.anchorNode) ? { anchorNode: e.anchorNode, anchorOffset: e.anchorOffset, focusNode: e.focusNode, focusOffset: e.focusOffset } : null;
+  const a = document.createTreeWalker(t, NodeFilter.SHOW_TEXT);
+  let o;
+  while (o = a.nextNode()) {
+    if (o.parentElement?.closest("script,style")) continue;
+    const r = formatDigits(o.nodeValue);
+    if (r !== o.nodeValue) o.nodeValue = r;
+  }
+  if (n) {
+    try {
+      const r = (s, l) => Math.max(0, Math.min(l, s.nodeType === 3 ? s.nodeValue.length : s.childNodes.length));
+      const i = document.createRange();
+      i.setStart(n.anchorNode, r(n.anchorNode, n.anchorOffset));
+      i.setEnd(n.focusNode, r(n.focusNode, n.focusOffset));
+      e.removeAllRanges();
+      e.addRange(i);
+    } catch (r) {
+    }
   }
 }
 function updateExamLineSpacing(t, e = true) {
